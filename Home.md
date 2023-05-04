@@ -12,7 +12,11 @@ $$ Y=exp(x) $$
 
 ## Parallel Simulated Annealing
 
-Hyperparameters:
+PSA is a form of SA that was created to address one of SAs weaknesses which is computational efficiency. It does this by utilizing several computer cores to run in parallel and drastically reduce the computational time. While PSA is still a form of SA, the algorithm itself has to be modified to support the use of multiple CPUs
+
+<img width="543" alt="PSAFramework" src="https://user-images.githubusercontent.com/99030108/236271342-34dd31dc-55ce-4526-b7f9-4ea5173f16b8.PNG">
+
+### Hyperparameters:
 
 population_size - Determines the number of iterations of SA each CPU will run in a single generation. The value of this can be changed in the sa_ne_512_project.yaml file for psa problems which is in the sample_8 folder.
 
