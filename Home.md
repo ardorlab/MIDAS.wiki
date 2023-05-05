@@ -18,7 +18,7 @@ PSA is a form of SA that was created to address one of SAs weaknesses which is c
 
 ### Hyperparameters:
 
-population_size - Determines the number of iterations of SA each CPU will run in a single generation. The value of this can be changed in the sa_ne_512_project.yaml file for psa problems which is in the sample_8 folder.
+-population_size - Determines the number of iterations of SA each CPU will run in a single generation. The value of this can be changed in the sa_ne_512_project.yaml file for psa problems which is in the sample_8 folder.
 
 number_of_generations - Determines the number of SA cycles that will be initialized. The value of this can be changed in the sa_ne_512_project.yaml file for psa problems which is in the sample_8 folder. 
 
