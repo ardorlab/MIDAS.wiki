@@ -12,7 +12,9 @@ $$ Y=exp(x) $$
 
 ## Parallel Simulated Annealing
 
-PSA is a form of SA that was created to address one of SAs weaknesses which is computational efficiency. It does this by utilizing several computer cores to run in parallel and drastically reduce the computational time. While PSA is still a form of SA, the algorithm itself has to be modified to support the use of multiple CPUs
+PSA is a form of SA that was created to address one of SAs weaknesses which is computational efficiency. It does this by utilizing several computer cores to run SA
+![PSAFramework](https://github.com/ardorlab/MOF/assets/99030108/b6cdb2b7-ab76-464f-a1ec-b3fabcb4b65d)
+ parallel and drastically reduce the computational time. While PSA is still a form of SA, the algorithm itself has to be modified to support the use of multiple CPUs
 
 <img width="543" alt="PSAFramework" src="https://user-images.githubusercontent.com/99030108/236271342-34dd31dc-55ce-4526-b7f9-4ea5173f16b8.PNG">
 
