@@ -5,7 +5,6 @@ Discuss Architecture
 
 # Optimization Algorithms
 
-$$ Y=exp(x) $$
 ## Genetic Algorithm
 
 ## Simulated Annealing
