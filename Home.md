@@ -47,6 +47,8 @@ $$ s_{i+1} = s_i + \lambda\biggl(\frac{1}{\sigma(s_i)}\biggl)\biggl(\frac{1}{s_i
 
 $$ G(\rho) = \biggl(\frac{4\rho(1-\rho)^2}{(2-\rho)^2}\biggl) $$
 
+"LAM cooling schedule" [[1]](#1).
+
 ### Hyperparameters
 PSA as any meta-heuristic optimization algorithm has various hyperparameters that need to be selected by the user. In the MOF implementation of PSA these are the main ones:
 
@@ -60,7 +62,6 @@ PSA as any meta-heuristic optimization algorithm has various hyperparameters tha
 
 * **quality factor (qualityfactor)** - A parameter used to adjust the cooling rate of the temperature where decreases to this value  slow the cooling rate, and vice versa. The value of this can be changed in the LAM function in the simulatedAnnealing.py file.
 
-"LAM cooling schedule" [[1]](#1).
 
 
 # Optimization Problems
