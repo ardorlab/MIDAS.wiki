@@ -12,11 +12,11 @@ $$ Y=exp(x) $$
 
 ## Parallel Simulated Annealing
 
-PSA is a form of SA that was created to address one of SAs weaknesses which is computational efficiency. It does this by utilizing several computer cores to run SA
-![PSAFramework](https://github.com/ardorlab/MOF/assets/99030108/b6cdb2b7-ab76-464f-a1ec-b3fabcb4b65d)
- parallel and drastically reduce the computational time. While PSA is still a form of SA, the algorithm itself has to be modified to support the use of multiple CPUs
+PSA is a form of SA that was created to address one of SAs weaknesses which is computational efficiency. It does this by utilizing several computer cores to run SA in parallel and drastically reduce the computational time. While PSA is still a form of SA, the algorithm itself has to be modified to support the use of multiple CPUs
 
-<img width="543" alt="PSAFramework" src="https://user-images.githubusercontent.com/99030108/236271342-34dd31dc-55ce-4526-b7f9-4ea5173f16b8.PNG">
+![PSAFramework](https://github.com/ardorlab/MOF/assets/99030108/0e3bac93-c401-4c5d-913a-457308584a60)
+
+As it is implemented into MOF, PSA works by following the above workflow. During initialization, the algorithm will create [A] random solutions. It will then store these solutions as the initial buffer and it will use these solutions to create an initial temperature. The algorithm will then run [Np] SA runs in parallel, which run at a constant temperature. The initial solution for each SA run will be selected from the buffer using a probability, and each run will iterate for [L] code evaluations. After each SA run is finished, The solutions that were found by each SA run are evaluated and the buffer is updated. The buffer is updated by adding the best solutions found by each SA run and removing poor solutions which have been outperformed while maintaining a size of [A]. It is at this time that the temperature value, [Ct], is updated. The algorithm then starts another set of [Np] SA runs in parallel with the updated temperature and buffer. This cycle repeats [T] number of times. A total number of code evaluations is T x Np x L. Once the algorithm is complete, the most optimal solution can be found in the MOF optimization track file.
 
 ### Hyperparameters
 PSA as any meta-heuristic optimization algorithm has various hyperparameters that need to be selected by the user. In the MOF implementation of PSA these are the main ones:
