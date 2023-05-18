@@ -21,32 +21,51 @@ As it is implemented into MOF, PSA works by following the above workflow. During
 ### Equations
 The following are equations used in a PSA run
 
++ Cost / Fitness function - used to evaluate the effectiveness of a given solution. For the sample problems, a fitness function that is determined by the cycle length is used.
+
+$$ c(x) = CL - W_B( \Delta B) -W_{F_{\Delta H}}(\Delta F_{\Delta H})-W_{F_q}(\Delta F_q) $$
+ 
++ Probability function - within each SA run, the active solution may be selected with a probability. The function that defines this probability is the probability function. 
+
+$$ p = exp\Biggl(\frac{-\Delta c(x)}{Ct}\Biggl) $$
+
++ SA initial solution - When starting SA runs in parallel, each run is able to select an initial solution from the buffer using a probability. The probability is determined using the following function.
+
+$$ p_a = \frac{exp\Big(\frac{-C_a}{Ct}\Big)}{\sum\limits_{a=1}^A exp\Big(\frac{-C_a}{Ct}\Big)}$$
+
++ Initial Temperature - At the start of a PSA run, the initial temperature is determined using the following function.
+
+$$ Ct_0 = \alpha \sigma $$
+
+$\alpha$ = initialization parameter 
+
+$\sigma$ = standard deviation of C(x) during initialization 
+
++ LAM temperature update - After a cycle of parallel SA runs, the temperature is updated using the LAM cooling schedule which uses the following functions.
+
+$$ s_{i+1} = s_i + \lambda\biggl(\frac{1}{\sigma(s_i)}\biggl)\biggl(\frac{1}{s_i^2\sigma^2(s_i)}\biggl)G(\rho(s_i)) $$
+
+$$ G(\rho) = \biggl(\frac{4\rho(1-\rho)^2}{(2-\rho)^2}\biggl) $$
+
 ### Hyperparameters
 PSA as any meta-heuristic optimization algorithm has various hyperparameters that need to be selected by the user. In the MOF implementation of PSA these are the main ones:
 
 + **Number of single processor SA iterations (L)** - Determines the number of iterations of SA each CPU will run in a single generation. The value of this can be changed in the yaml file for psa problems through the variable "optimization &rarr; population_size".
 
-+ number_of_generations - Determines the number of SA cycles that will be initialized. The value of this can be changed in the sa_ne_512_project.yaml file for psa problems which is in the sample_8 folder. 
++ **Number of temperature iterations (T)** - Determines the number of SA cycles that will be initialized. The value of this can be changed in the yaml file for psa problems through the variable "optimization &rarr; number_of_generations".
 
-+ buffer_length - Determines how many solutions will be stored in the solution buffer. The value of this can be changed in the sa_ne_512_project.yaml file for psa problems which is in the sample_8 folder.
++ **Buffer size** - Determines how many solutions will be stored in the solution buffer. The value of this can be changed in the yaml file for psa problems through the variable "optimization &rarr; buffer_length".
 
-+ initialization parameter (a) - A parameter used to calculate the starting temperature value when starting a psa run. The value of this can be changed in the InitialTemp function in the simulatedAnnealing.py file.
++ **initialization parameter (a)** - A parameter used to calculate the starting temperature value when starting a psa run. The value of this can be changed in the InitialTemp function in the simulatedAnnealing.py file.
 
-* quality factor (qualityfactor) - A parameter used to adjust the cooling rate of the temperature where decreases to this value  slow the cooling rate, and vice versa. The value of this can be changed in the LAM function in the simulatedAnnealing.py file.
+* **quality factor (qualityfactor)** - A parameter used to adjust the cooling rate of the temperature where decreases to this value  slow the cooling rate, and vice versa. The value of this can be changed in the LAM function in the simulatedAnnealing.py file.
 
-"...the **go to** statement should be abolished..." [[1]](#1).
+"LAM cooling schedule" [[1]](#1).
 
-"test my reference" [[2]](#2).
 
 # Optimization Problems
 
 # References
 <a id="1">[1]</a> 
-Dijkstra, E. W. (1968). 
-Go to statement considered harmful. 
-Communications of the ACM, 11(3), 147-148.
-
-<a id="2">[2]</a> 
-G. K. Delipei. 
-My Thesis. 
-Communications of the ACM, 11(3), 147-148.
+David J. Kropaczek (2008). 
+Concept for Multi-cycle Nuclear Fuel Optimization Based On Parallel Simulated Annealing With Mixing of States
