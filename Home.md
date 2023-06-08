@@ -35,7 +35,6 @@ The performance of SA depends strongly on the cooling schedule. Currently, only 
 
 $$
     T^{i+1} = \alpha T^i
-
 $$
 
 where $T^i$ is the current temperature, $T^{i+1}$ is the new temperature, $i$ is the number of cooling steps, and $\alpha$ is the rate at which the temperature decreases.
