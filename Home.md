@@ -15,7 +15,7 @@ $$
     \mathrm{max.} \quad  f(x) = w_0 f_0(x) - \sum^{m}_i w_i \, \mathrm{max}(0, f_i(x)-a_i)
 $$
 
-These definitions will be used throughout this document to present the various aspects of MOF and its optimization algorithms.
+These definitions will be used throughout this wiki to present the various aspects of MOF and its optimization algorithms.
 
 # MOF Architecture
 
