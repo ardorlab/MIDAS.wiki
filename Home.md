@@ -17,5 +17,5 @@ $$
 
 These definitions will be used throughout this document to present the various aspects of MOF and its optimization algorithms.
 
-# Architecture
+# MOF Architecture
 Discuss Architecture 
