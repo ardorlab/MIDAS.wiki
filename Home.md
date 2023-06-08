@@ -25,11 +25,11 @@ MOF aims at allowing a flexible management of optimization algorithms, optimizat
 
 # References
 <a id="1">[1]</a> 
-B. Andersen, G. Delipei, D. Kropaczek, and J. Hou (2022). 
-MOF: A Modular Framework for Rapid Application of Optimization Methodologies to General Engineering Design Problems
-arXiv:2204.00141
+B. Andersen, G. Delipei, D. Kropaczek, and J. Hou,
+**MOF: A Modular Framework for Rapid Application of Optimization Methodologies to General Engineering Design Problems**,
+arXiv:2204.00141, 2022
 
 <a id="2">[2]</a> 
-G. Delipei, J. Mikouchi-Lopez, P. Rouxelin and J. Hou (2023). 
-Reactor Core Loading Pattern Optimization with Reinforcement Learning
-M&C 2023 (Accepted)
+G. Delipei, J. Mikouchi-Lopez, P. Rouxelin and J. Hou,
+**Reactor Core Loading Pattern Optimization with Reinforcement Learning**,
+The International Conference on Mathematics and Computational Methods Applied to Nuclear Science and Engineering (Accepted), 2023.
