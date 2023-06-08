@@ -22,3 +22,20 @@ These definitions will be used throughout this wiki to present the various aspec
 MOF aims at allowing a flexible management of optimization algorithms, optimization problems and codes.
 
 ![mof](https://github.com/ardorlab/MOF/assets/61293473/9b537c25-4377-47f5-a927-2054c1a2da8d)
+
+# References
+<a id="1">[1]</a> 
+B. Andersen, G. Delipei, D. Kropaczek, and J. Hou (2022). 
+MOF: A Modular Framework for Rapid Application of Optimization Methodologies to General Engineering Design Problems
+<html>
+<body>
+<!--StartFragment-->
+
+https://doi.org/10.48550/arXiv.2204.00141
+--
+
+
+<br class="Apple-interchange-newline"><!--EndFragment-->
+</body>
+</html>
+
