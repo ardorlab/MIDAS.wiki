@@ -1,5 +1,7 @@
 Modular Optimization Framework (MOF) is a flexible tool for nuclear engineering optimization problems.
 
+# General Definitions
+
 The optimization of nuclear engineering problems typically involves maximizing/minimizing some quantity while meeting safety related constraints. The constraint maximization problem can be described in general through the following equation, where $f_0(x)$ is the maximization quantity, $f_i(x)$ is the quantity on which the $i^{th}$ constraint is applied with threshold $\alpha_i$.
 
 $$ \begin{aligned}
@@ -17,8 +19,3 @@ These definitions will be used throughout this document to present the various a
 
 # Architecture
 Discuss Architecture 
-
-# References
-<a id="1">[1]</a> 
-David J. Kropaczek (2008). 
-Concept for Multi-cycle Nuclear Fuel Optimization Based On Parallel Simulated Annealing With Mixing of States
