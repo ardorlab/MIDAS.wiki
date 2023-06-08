@@ -18,7 +18,8 @@ $$
 These definitions will be used throughout this document to present the various aspects of MOF and its optimization algorithms.
 
 # MOF Architecture
-Discuss Architecture 
+
+MOF aims at allowing a flexible management of optimization algorithms, optimization problems and codes.
 
 ![mof](https://github.com/ardorlab/MOF/assets/61293473/448663c3-46b5-432f-b49d-bc7db720e9aa)
 
