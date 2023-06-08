@@ -21,5 +21,4 @@ These definitions will be used throughout this wiki to present the various aspec
 
 MOF aims at allowing a flexible management of optimization algorithms, optimization problems and codes.
 
-![mof](https://github.com/ardorlab/MOF/assets/61293473/448663c3-46b5-432f-b49d-bc7db720e9aa)
-
+![mof](https://github.com/ardorlab/MOF/assets/61293473/9b537c25-4377-47f5-a927-2054c1a2da8d)
