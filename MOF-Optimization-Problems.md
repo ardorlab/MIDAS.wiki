@@ -4,3 +4,11 @@ A quarter core configuration is used for the reactor model with an octant symmet
 <img src="https://github.com/ardorlab/MOF/assets/61293473/df5a38dd-3332-46e0-9a2f-730ffdfdc6e0" width="300" align="center">
 
 The loading patterns are evaluated using the conventional two-step approach employed for PWR neutronics modeling. In the first step the Polaris code is used for the lattice calculations and for generating the macroscopic cross-sections, while in the second step the PARCS code performs the whole-core diffusion calculations. Polaris is a two-dimensional (2D) deterministic neutron transport code from the SCALE 6.2.4 suite. PARCS is a 3D reactor core simulator that is used to solve the steady-state two-group diffusion and perform the macroscopic depletion for the core cycle.
+
+This problem was used in [[1]](#1).
+
+# References
+<a id="1">[1]</a> 
+G. Delipei, J. Mikouchi-Lopez, P. Rouxelin and J. Hou,
+*Reactor Core Loading Pattern Optimization with Reinforcement Learning*,
+The International Conference on Mathematics and Computational Methods Applied to Nuclear Science and Engineering (Accepted), 2023.
