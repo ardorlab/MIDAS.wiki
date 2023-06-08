@@ -85,3 +85,9 @@ SAC is an off-policy algorithm that tries to incorporate the benefits of both DQ
 ## Deep Q Networks (DQN) 
 
 DQN is an off-policy technique that combines Q-Learning with Deep Neural Networks (DNN). In Q-learning, the goal is not to learn the policy but the Q function instead. For every policy $\pi$, the Q function is defined as $Q^{\pi}(a, s)$ and gives a value to every action $a$ at a specific state $s$. This value represents the discounted rewards obtained starting from state $s$, selecting the action $a$ and following the policy $\pi$ thereafter. In DQN, the Q function is approximated by a DNN that is updated along the optimization at specific intervals. Additional techniques such as Experience Replay, that re-use some of the previous interactions, can further improve the DNN learning. DQN can be used for discrete actions only. In this work, the vanilla DQN in stable-baselines3 is used with main hyperparameters being: the DNN architecture ($Net_q$); the learning rate ($\eta$); the discount factor ($\gamma$); the minibatch size ($B$); the number of steps that are collected before the learning starts ($N_{start}$); the number of steps before each model update ($F_{train}$); and the number of steps before the target network is updated ($N_{target}$).
+
+
+# References
+<a id="1">[1]</a> 
+David J. Kropaczek (2008). 
+Concept for Multi-cycle Nuclear Fuel Optimization Based On Parallel Simulated Annealing With Mixing of States
