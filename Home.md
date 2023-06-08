@@ -19,3 +19,5 @@ These definitions will be used throughout this document to present the various a
 
 # MOF Architecture
 Discuss Architecture 
+
+![PSAFramework](https://github.com/ardorlab/MOF/assets/99030108/0e3bac93-c401-4c5d-913a-457308584a60)
