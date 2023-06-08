@@ -1,4 +1,4 @@
-Modular Optimization Framework (MOF) is a flexible tool for nuclear engineering optimization problems.
+Modular Optimization Framework (MOF) is a flexible tool for nuclear engineering optimization problems. More information about MOF and its applications can be found in [[1]] and [[2]]
 
 # General Definitions
 
@@ -27,15 +27,9 @@ MOF aims at allowing a flexible management of optimization algorithms, optimizat
 <a id="1">[1]</a> 
 B. Andersen, G. Delipei, D. Kropaczek, and J. Hou (2022). 
 MOF: A Modular Framework for Rapid Application of Optimization Methodologies to General Engineering Design Problems
-<html>
-<body>
-<!--StartFragment-->
+arXiv:2204.00141
 
-https://doi.org/10.48550/arXiv.2204.00141
---
-
-
-<br class="Apple-interchange-newline"><!--EndFragment-->
-</body>
-</html>
-
+<a id="2">[2]</a> 
+G. Delipei, J. Mikouchi-Lopez, P. Rouxelin and J. Hou (2022). 
+Reactor Core Loading Pattern Optimization with Reinforcement Learning
+M&C 2023 (Accepted)
