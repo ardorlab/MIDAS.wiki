@@ -20,11 +20,29 @@ Discuss Architecture
 
 # Optimization Algorithms
 
-## Genetic Algorithm
+## Genetic Algorithm (GA)
+GA is based on the process of natural selection and the survival of the fittest. Initially, a population $N$ of random solutions $x^0_1 \dots x^0_N$ is generated. These solutions are considered the Generation 0 and can be seen as a chromosome with every $x^0_i \in \mathcal{X}^d$ having $d$ genes. The GA optimization continues with an iterative procedure between *Evaluation*, *Selection* and *Reproduction*. In the *Evaluation* step, every solution is evaluated to compute the corresponding fitness. In the *Selection* step, based on their fitness some solutions are selected to become parents for the next generation. A tournament selection approach is used for this step. In the *Reproduction* step, the selected parent solutions mate using a cross-over operator to produce a child. Mutation of one of the child genes can occur with some probability to allow for increased randomness in the process. A total of $N$ children are obtained that constitute the next Generation $x^1_1 \dots x^1_N$. This procedure is repeated until a predefined number of generations G is reached. The total number of code evaluations, excluding the initial population, is $N \times G$. 
 
-## Simulated Annealing
+## Simulated Annealing (SA)
 
-## Parallel Simulated Annealing
+SA is based on the process of slow cooldown of a system from a high to low temperature to reach a state of minimum energy. SA works by first generating an initial random solution to the optimization problem $x^0$. SA generates new solutions through local random perturbations to the current optimal solution. This is very similar to the mutation process in GA. 
+
+The new solution $x^1$ is accepted based on the acceptance probability function, which is $P_a = 1$ if $f(x^1) > f(x^0)$ and 
+$P_a = \exp \left( -\frac{f(x^0)-f(x^1)}{T} \right)$ otherwise. In this definition, $T$ is the SA temperature that determines the amount of randomness in accepting worse solutions. If the new solution yields a higher objective function value (lower cost), then the new solution is always accepted. If the new solution generates a smaller objective function value (higher cost), then $0 < P_a < 1$ and the new solution is accepted with a probability. The probability depends on the temperature that varies with each iteration based on a decreasing cooling schedule. The initial temperature has a user-defined large value that translates to a large probability of accepting worse solutions at the beginning of the optimization, allowing more solution space to be explored. As the cooling schedule progresses, the temperature decreases, leading to lower probabilities of accepting worse solutions and thus the algorithm mainly explores the solution space region close to the current best solution.
+
+
+The performance of SA depends strongly on the cooling schedule. Currently, only the exponentially decreasing cooling schedule is available in MOF:
+
+$$
+    T^{i+1} = \alpha T^i
+
+$$
+
+where $T^i$ is the current temperature, $T^{i+1}$ is the new temperature, $i$ is the number of cooling steps, and $\alpha$ is the rate at which the temperature decreases.
+
+The above described SA process is repeated until the desired number of SA iterations $N$ is reached. The total number of code evaluations, excluding the initial population, is $N$.
+
+## Parallel Simulated Annealing (PSA)
 
 PSA is a form of SA that was created to address one of SAs weaknesses which is computational efficiency. It does this by utilizing several computer cores to run SA in parallel and drastically reduce the computational time. While PSA is still a form of SA, the algorithm itself has to be modified to support the use of multiple CPUs
 
