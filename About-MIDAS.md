@@ -5,6 +5,7 @@ The Modularly Integrated Design Assistance Suite (MIDAS) is a robust optimizatio
 MOF aims at allowing a flexible management of optimization algorithms, optimization problems and codes.
 
 ![mof](https://github.com/ardorlab/MOF/assets/61293473/9b537c25-4377-47f5-a927-2054c1a2da8d)
+![MIDAS Flowchart](https://github.com/user-attachments/assets/60530a50-64f9-428a-8bf7-77baed4dcab1)
 
 # General Definitions
 
