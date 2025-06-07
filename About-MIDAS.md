@@ -39,5 +39,14 @@ The International Conference on Mathematics and Computational Methods Applied to
 <a id="3">[3]</a> 
 J Mikouchi-Lopez, G Delipei and J Hou,
 *Development and evaluation of parallel simulated annealing algorithm for reactor core optimization problems*,
-Nuclear Science and Technology Open Research 2024, 
-https://doi.org/10.12688/nuclscitechnolopenres.17464.2
+Nuclear Science and Technology Open Research, 2024.
+
+<a id="4">[4]</a> 
+J C. Luque-Gutierrez, J Mikouchi-Lopez and J Hou,
+*Investigation on Dimension Reduction Techniques for Visualization of Reactor Core Design Space*,
+American Nuclear Society Advances in Nuclear Fuel Management conference (accepted), 2025.
+
+<a id="5">[5]</a> 
+J Mikouchi-Lopez, J C. Luque-Gutierrez, M Edney and J Hou,
+*A Parametric Study of Genetic Algorithm using IPWR Core Design*,
+American Nuclear Society Advances in Nuclear Fuel Management conference (accepted), 2025.
