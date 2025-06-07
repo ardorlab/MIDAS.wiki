@@ -1,5 +1,11 @@
 The Modularly Integrated Design Assistance Suite (MIDAS) is a robust optimization tool for solving nuclear engineering optimization problems. It was first conceived in 2018 for LWR fuel lattice optimization. Afterward, it grew in both optimization approaches and application space as it as it expanded to PWR loading pattern optimization problems. It adopted its current name, MIDAS, and has since been continuously developed, with new techniques and applications added regularly. Currently, it supports optimizations for LWR fuel lattices and core designs. The optimization suite has several algorithms currently available including traditional meta heuristic, and machine learning techniques. MIDAS can interface with widely used reactor design tools, such as PARCS and Polaris, and due to the modular design of the code new interfaces can be easily implemented. More information about MIDAS and its applications can be found in [[1]](#1) and [[2]](#2)
 
+# MOF Architecture
+
+MOF aims at allowing a flexible management of optimization algorithms, optimization problems and codes.
+
+![mof](https://github.com/ardorlab/MOF/assets/61293473/9b537c25-4377-47f5-a927-2054c1a2da8d)
+
 # General Definitions
 
 The optimization of nuclear engineering problems typically involves maximizing/minimizing some quantity while meeting safety related constraints. The constraint maximization problem can be described in general through the following equation, where $f_0(x)$ is the maximization quantity, $f_i(x)$ is the quantity on which the $i^{th}$ constraint is applied with threshold $\alpha_i$.
@@ -17,11 +23,6 @@ $$
 
 These definitions will be used throughout this wiki to present the various aspects of MOF and its optimization algorithms.
 
-# MOF Architecture
-
-MOF aims at allowing a flexible management of optimization algorithms, optimization problems and codes.
-
-![mof](https://github.com/ardorlab/MOF/assets/61293473/9b537c25-4377-47f5-a927-2054c1a2da8d)
 
 # References
 <a id="1">[1]</a> 
