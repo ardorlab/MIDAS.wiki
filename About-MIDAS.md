@@ -35,3 +35,9 @@ arXiv:2204.00141, 2022
 G. Delipei, J. Mikouchi-Lopez, P. Rouxelin and J. Hou,
 *Reactor Core Loading Pattern Optimization with Reinforcement Learning*,
 The International Conference on Mathematics and Computational Methods Applied to Nuclear Science and Engineering (Accepted), 2023.
+
+<a id="3">[3]</a> 
+J Mikouchi-Lopez, G Delipei and J Hou,
+*Development and evaluation of parallel simulated annealing algorithm for reactor core optimization problems*,
+Nuclear Science and Technology Open Research 2024, 
+https://doi.org/10.12688/nuclscitechnolopenres.17464.2
