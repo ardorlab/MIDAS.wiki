@@ -2,7 +2,7 @@ The Modularly Integrated Design Assistance Suite (MIDAS) is a robust optimizatio
 
 # MIDAS Flowchart and Architecture
 
-MIDAS aims at allowing a flexible management of optimization algorithms, optimization problems and codes. 
+MIDAS aims at allowing a flexible management of optimization algorithms, optimization problems and codes. All classes in MIDAS are modular allowing for easy implementation of new optimization algorithms and applications.
 
 <!-- ![mof](https://github.com/ardorlab/MOF/assets/61293473/9b537c25-4377-47f5-a927-2054c1a2da8d) -->
 <img src="https://github.com/user-attachments/assets/75294057-8af6-4704-b7f4-e84280f22997" width="500">
