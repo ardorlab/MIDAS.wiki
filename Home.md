@@ -1,4 +1,4 @@
-Modular Optimization Framework (MOF) is a flexible tool for nuclear engineering optimization problems. More information about MOF and its applications can be found in [[1]](#1) and [[2]](#2)
+The Modularly Integrated Design Assistance Suite (MIDAS) is a robust optimization tool for solving nuclear engineering optimization problems. It was first conceived in 2018 for LWR fuel lattice optimization. Afterward, it grew in both optimization approaches and application space as it as it expanded to PWR loading pattern optimization problems. It adopted its current name, MIDAS, and has since been continuously developed, with new techniques and applications added regularly. Currently, it supports optimizations for LWR fuel lattices and core designs. The optimization suite has several algorithms currently available including traditional meta heuristic, and machine learning techniques. MIDAS can interface with widely used reactor design tools, such as PARCS and Polaris, and due to the modular design of the code new interfaces can be easily implemented. More information about MIDAS and its applications can be found in [[1]](#1) and [[2]](#2)
 
 # General Definitions
 
