@@ -7,8 +7,6 @@ MIDAS aims at allowing a flexible management of optimization algorithms, optimiz
 <!-- ![mof](https://github.com/ardorlab/MOF/assets/61293473/9b537c25-4377-47f5-a927-2054c1a2da8d) -->
 <img src="https://github.com/user-attachments/assets/75294057-8af6-4704-b7f4-e84280f22997" width="500">
 
-
-
 # General Definitions
 
 The optimization of nuclear engineering problems typically involves maximizing/minimizing some quantity while meeting safety related constraints. The constraint maximization problem can be described in general through the following equation, where $f_0(x)$ is the maximization quantity, $f_i(x)$ is the quantity on which the $i^{th}$ constraint is applied with threshold $\alpha_i$.
