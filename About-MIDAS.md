@@ -50,3 +50,8 @@ American Nuclear Society Advances in Nuclear Fuel Management conference (accepte
 J Mikouchi-Lopez, J C. Luque-Gutierrez, M Edney and J Hou,
 *A Parametric Study of Genetic Algorithm using IPWR Core Design*,
 American Nuclear Society Advances in Nuclear Fuel Management conference (accepted), 2025.
+
+<a id="6">[6]</a> 
+B Andersen, 
+*Development and assessment of multi-objective optimization utilizing genetic algorithms for nuclear fuel assembly design*,
+M.S. thesis, North Carolina State University, Department of Nuclear Engineering, 2018.
