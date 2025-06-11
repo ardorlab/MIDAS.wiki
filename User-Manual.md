@@ -1,0 +1,155 @@
+# Introduction 
+
+**As of 6/10/2025, the manual is valid only for the 'devel' branch of MIDAS**
+
+Settings provided as strings are automatically converted to lowercase and whitespaces will be changed to   
+underscores by the MIDAS input parser. For example, if the optimizer setting is set to "Genetic Algorithm",  
+MIDAS will interpret it as 'genetic_algorithm'. This behavior is designed to enhance user flexibility   
+when constructing YAML input files. In this manual, setting options will be given in the format MIDAS   
+interprets for clarity and to avoid confusion.
+
+# **General Block**
+The 'General' block  provides information regarding the type of optimization to be conducted, file handling,  
+and data post processing.  
+
+## _optimizer_
+The optimizer option specifies the optimization method.  
+
+**-Options-**  
+>genetic_algorithm  
+>bayesian_optimization 
+
+**-Default-**  
+>genetic_algorithm 
+
+**-Notes-**  
+>Different optimizers require specific input settings in the "optimization" block.
+
+**-Input Example-**  
+>general:  
+>&nbsp; optimizer: genetic_algorithm
+
+## _code\_type_
+The code type option specifies which code MIDAS will interface with during an optimization.  
+
+**-Options-**  
+>parcs342  
+>parcs343  
+>nuscale_database  
+>trace50p5  
+>polaris624
+
+**-Default-**  
+>parcs343
+
+**-Notes-**  
+>The code type determines the nature of the optimization problem based on the capabilities of the code  
+>selected. For example, parcs343 can only handle loading patterns, so the problem must a be loading  
+>pattern optimization.
+
+**-Input Example-**
+>general:  
+>&nbsp; code_type: parcs343
+
+## _calc\_type_
+The calc type option specifies the type of optimization problem to be conducted by MIDAS.  
+
+**-Options-**  
+>single_cycle  
+>eq_cycle  
+>lattice_physics  
+
+**-Default-**  
+>single_cycle
+
+**-Notes-**  
+>N/A
+
+**-Input Example-**
+>general:  
+>&nbsp; calc_type: single_cycle
+
+## _results\_directory\_name_
+This setting specifies the directory for storing output files created by external softwares during the  
+optimization. Within the results directory, secondary directories will be created which correspond to  
+specific individuals. The secondary directories will store the input and output files as specified by  
+the _clear\_results_ setting.
+
+**-Options-**  
+>any_string
+
+**-Default-**  
+>output_files
+
+**-Notes-**  
+>N/A
+
+**-Input Example-**
+>general:  
+>&nbsp; results_directory_name: output_files
+
+## _clear\_results_
+This setting specifies how files created during the optimization will be handled.  
+TODO describe what each setting does.
+
+**-Options-**  
+>all  
+>all_but_best  
+>none  
+>keep  
+>keep_all  
+
+**-Default-**  
+>all_but_best  
+
+**-Notes-**  
+>N/A
+
+**-Input Example-**
+>general:  
+>&nbsp; clear_results: all_but_best  
+
+## _convergence\_plots_
+This setting instructions MIDAS to create 2D convergence plots.  
+TODO describe what types of plots are created.  
+
+**-Options-**  
+>True  
+>False  
+
+**-Default-**  
+>True 
+
+**-Notes-**  
+>N/A
+
+**-Input Example-**
+>general:  
+>&nbsp; convergence_plots: True  
+
+## _debug\_mode_
+Allows MIDAS to run in debug mode. Debug mode will... TODO 
+
+**-Options-**  
+>True  
+>False  
+
+**-Default-**  
+>False
+
+**-Notes-**  
+>N/A
+
+**-Input Example-**
+>general:  
+>&nbsp; debug_mode: False
+
+# **Optimization Block** 
+
+# **Algorithm Block** 
+
+# **Assembly Options Block**
+
+# **Decision Variables Block ** 
+
+# **Code Data Block **
