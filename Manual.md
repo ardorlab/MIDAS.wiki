@@ -1,8 +1,25 @@
 # Introduction 
 
-**As of 6/10/2025 the manual is valid only for the devel branch of MIDAS**
+**As of 6/10/2025, the manual is valid only for the 'devel' branch of MIDAS**
+
+Settings provided as strings are automatically converted to lowercase and whitespaces will be changed to underscores by the MIDAS input parser. For example, if the optimizer setting is set to "Genetic Algorithm", MIDAS will interpret it as 'genetic_algorithm'. This behavior is designed to enhance user flexibility when constructing YAML input files. In this manual, setting options will be given in the format MIDAS interprets for clarity and to avoid confusion.
 
 # General
+The 'General' block  provides information regarding the type of optimization to be conducted, file handling, and data post processing.  
+
+### optimizer 
+The optimizer option specifies the optimization method.  
+
+#### Options  
+genetic_algorithm  
+bayesian_optimization 
+
+#### Default
+genetic_algorithm 
+
+#### Input Example 
+general:
+  optimizer: genetic_algorithm
 
 # Optimization
 
