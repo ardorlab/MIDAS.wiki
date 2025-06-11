@@ -43,8 +43,9 @@ polaris624
 parcs343
 
 ### -Notes-  
-The code type determines the nature of the optimization problem based on the capabilities of the code selected.  
-For example, parcs343 can only handle loading patterns, so the problem must a be loading pattern optimization.
+The code type determines the nature of the optimization problem based on the capabilities of the code  
+selected. For example, parcs343 can only handle loading patterns, so the problem must a be loading pattern  
+optimization.
 
 ### -Input Example-
 general:  
