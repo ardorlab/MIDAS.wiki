@@ -109,6 +109,24 @@ TODO describe what each setting does.
 >general:  
 >&nbsp; clear_results: all_but_best  
 
+## _statistics\_plots_
+This setting instructions MIDAS to create 2D statistics plots.  
+TODO describe what types of plots are created.  
+
+**-Options-**  
+>True  
+>False  
+
+**-Default-**  
+>True 
+
+**-Notes-**  
+>N/A
+
+**-Input Example-**
+>general:  
+>&nbsp; statistics_plots: True  
+
 ## _convergence\_plots_
 This setting instructions MIDAS to create 2D convergence plots.  
 TODO describe what types of plots are created.  
@@ -126,6 +144,24 @@ TODO describe what types of plots are created.
 **-Input Example-**
 >general:  
 >&nbsp; convergence_plots: True  
+
+## _set\_seed_
+This setting provides MIDAS with a seed for the internal random number generator. If a seed is not  
+provided, a seed is created by the internal python libraries. 
+
+**-Options-**  
+>any integer  
+>None
+
+**-Default-**  
+>None 
+
+**-Notes-**  
+>N/A
+
+**-Input Example-**
+>general:  
+>&nbsp; set_seed: 2025  
 
 ## _debug\_mode_
 Allows MIDAS to run in debug mode. Debug mode will... TODO 
