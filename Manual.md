@@ -12,7 +12,7 @@ interprets for clarity and to avoid confusion.
 The 'General' block  provides information regarding the type of optimization to be conducted, file   
 handling, and data post processing.  
 
-## optimizer 
+## _Optimizer_
 The optimizer option specifies the optimization method.  
 
 ### Options  
