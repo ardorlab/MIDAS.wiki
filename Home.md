@@ -1,10 +1,20 @@
 # MIDAS
 
-The Modularly Integrated Design Assistance Suite (MIDAS) is a robust optimization tool for solving nuclear engineering optimization problems. It was first conceived in 2018 for LWR fuel lattice optimization. Afterward, it grew in both optimization approaches and application space as it as it expanded to PWR loading pattern optimization problems. It adopted its current name, MIDAS, and has since been continuously developed, with new techniques and applications added regularly. Currently, it supports optimizations for LWR fuel lattices and core designs. The optimization suite has several algorithms currently available including traditional meta heuristic, and machine learning techniques. MIDAS can interface with widely used reactor design tools, such as PARCS and Polaris, and due to the modular design of the code new interfaces can be easily implemented. More information about MIDAS and its applications can be found in our references.
+The Modularly Integrated Design Assistance Suite (MIDAS) is a robust optimization tool for solving nuclear  
+engineering optimization problems. It was first conceived in 2018 for LWR fuel lattice optimization. Afterward,  
+it grew in both optimization approaches and application space as it as it expanded to PWR loading pattern  
+optimization problems. It adopted its current name, MIDAS, and has since been continuously developed, with  
+new techniques and applications added regularly. Currently, it supports optimizations for LWR fuel lattices  
+and core designs. The optimization suite has several algorithms currently available including traditional meta  
+heuristic, and machine learning techniques. MIDAS can interface with widely used reactor design tools, such as  
+PARCS and Polaris, and due to the modular design of the code new interfaces can be easily implemented. More  
+information about MIDAS and its applications can be found in our references.
 
 # MIDAS Flowchart and Architecture
 
-MIDAS aims at allowing a flexible management of optimization algorithms, optimization problems and codes. All classes in MIDAS are modular allowing for easy implementation of new optimization algorithms and applications.
+MIDAS aims at allowing a flexible management of optimization algorithms, optimization problems and codes.  
+All classes in MIDAS are modular allowing for easy implementation of new optimization algorithms and  
+applications.
 
 <!-- ![mof](https://github.com/ardorlab/MOF/assets/61293473/9b537c25-4377-47f5-a927-2054c1a2da8d) -->
 <img src="https://github.com/user-attachments/assets/75294057-8af6-4704-b7f4-e84280f22997" width="500">
