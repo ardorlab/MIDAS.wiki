@@ -8,7 +8,7 @@ MIDAS will interpret it as 'genetic_algorithm'. This behavior is designed to enh
 when constructing YAML input files. In this manual, setting options will be given in the format MIDAS   
 interprets for clarity and to avoid confusion.
 
-# **General**
+# **General Block**
 The 'General' block  provides information regarding the type of optimization to be conducted, file handling,  
 and data post processing.  
 
@@ -52,12 +52,12 @@ The code type option specifies which code MIDAS will interface with during an op
 >&nbsp; code_type: parcs343
 
 
-# Optimization
+# **Optimization Block** 
 
-# Algorithm 
+# **Algorithm Block** 
 
-# Assembly Options 
+# **Assembly Options Block**
 
-# Decision Variables 
+# **Decision Variables Block ** 
 
-# Code Data
+# **Code Data Block **
