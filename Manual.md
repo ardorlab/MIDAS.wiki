@@ -14,14 +14,11 @@ and data post processing.
 
 ## _Optimizer_
 The optimizer option specifies the optimization method.  
-
 ### Options  
 genetic_algorithm  
 bayesian_optimization 
-
 ### Default
 genetic_algorithm 
-
 ### Input Example 
 general:
   optimizer: genetic_algorithm
