@@ -12,17 +12,17 @@ interprets for clarity and to avoid confusion.
 The 'General' block  provides information regarding the type of optimization to be conducted, file   
 handling, and data post processing.  
 
-### optimizer 
+## optimizer 
 The optimizer option specifies the optimization method.  
 
-#### Options  
+### Options  
 genetic_algorithm  
 bayesian_optimization 
 
-#### Default
+### Default
 genetic_algorithm 
 
-#### Input Example 
+### Input Example 
 general:
   optimizer: genetic_algorithm
 
