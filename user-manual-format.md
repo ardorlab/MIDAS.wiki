@@ -1,11 +1,5 @@
 # **Yaml Block**
-Description of black
-**bold**
-_italicized_
-&nbsp; indent
-> blockquote 
-
-if there is a long string keep the line length no longer than 
+Description of block  
 
 ## setting
 description of setting and explanation of theory if needed 
@@ -18,8 +12,19 @@ description of setting and explanation of theory if needed
 >blah 
 
 **-Notes-**  
->useful information  
+> relevant information  
 
 **-Input Example-**  
 >blah:  
 >&nbsp; blah: blah  
+
+# **Markdown Tips**
+**bold**  
+_italicized_  
+&nbsp; indent  
+> blockquote   
+
+If there is a long string keep the line length no longer than ------------------------------------------
+
+Use two spaces to cleanly start a new line.  
+Like this.   
