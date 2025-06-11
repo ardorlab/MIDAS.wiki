@@ -9,8 +9,8 @@ when constructing YAML input files. In this manual, setting options will be give
 interprets for clarity and to avoid confusion.
 
 # **General**
-The 'General' block  provides information regarding the type of optimization to be conducted, file   
-handling, and data post processing.  
+The 'General' block  provides information regarding the type of optimization to be conducted, file handling,  
+and data post processing.  
 
 ## _Optimizer_
 The optimizer option specifies the optimization method.  
