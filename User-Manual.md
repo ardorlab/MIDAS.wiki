@@ -70,10 +70,9 @@ The calc type option specifies the type of optimization problem to be conducted 
 >&nbsp; calc_type: single_cycle
 
 ## _results\_directory\_name_
-This setting specifies the directory for storing output files created by external softwares during the  
-optimization. Within the results directory, secondary directories will be created which correspond to  
-specific individuals. The secondary directories will store the input and output files as specified by  
-the _clear\_results_ setting.
+This setting specifies the directory for storing output files created by external softwares during the optimization.  
+Within the results directory, secondary directories will be created which correspond to specific individuals.  
+The secondary directories will store the input and output files as specified by the _clear\_results_ setting.
 
 **-Options-**  
 >any_string
@@ -146,8 +145,8 @@ TODO describe what types of plots are created.
 >&nbsp; convergence_plots: True  
 
 ## _set\_seed_
-This setting provides MIDAS with a seed for the internal random number generator. If a seed is not  
-provided, a seed is created by the internal python libraries. 
+This setting provides MIDAS with a seed for the internal random number generator. If a seed is not provided,  
+a seed is created by the internal python libraries. 
 
 **-Options-**  
 >any integer  
