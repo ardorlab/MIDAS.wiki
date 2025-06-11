@@ -8,7 +8,7 @@ MIDAS will interpret it as 'genetic_algorithm'. This behavior is designed to enh
 when constructing YAML input files. In this manual, setting options will be given in the format MIDAS   
 interprets for clarity and to avoid confusion.
 
-# General
+# **General**
 The 'General' block  provides information regarding the type of optimization to be conducted, file   
 handling, and data post processing.  
 
