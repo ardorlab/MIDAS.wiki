@@ -19,15 +19,37 @@ The optimizer option specifies the optimization method.
 genetic_algorithm  
 bayesian_optimization 
 
-### -Default-
+### -Default-  
 genetic_algorithm 
 
-### -Note-
+### -Notes-  
 Different optimizers require specific input settings in the "optimization" block.
 
-### -Input Example- 
+### -Input Example-
 general:  
 &nbsp; optimizer: genetic_algorithm
+
+## _Code\_Type_
+The code type option specifies which code MIDAS will interface with during an optimization.  
+
+### -Options-  
+parcs342  
+parcs343  
+nuscale_database  
+trace50p5  
+polaris624
+
+### -Default-  
+parcs343
+
+### -Notes-  
+The code type determines the nature of the optimization problem based on the capabilities of the code selected.  
+For example, parcs343 can only handle loading patterns, so the problem must a be loading pattern optimization.
+
+### -Input Example-
+general:  
+&nbsp; code_type: parcs343
+
 
 # Optimization
 
