@@ -24,7 +24,7 @@ genetic_algorithm
 
 ### Input Example 
 general:  
-  optimizer: genetic_algorithm
+   optimizer: genetic_algorithm
 
 # Optimization
 
