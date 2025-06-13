@@ -180,7 +180,7 @@ $$
     \quad  f(\bar{x}) = w_0 f_0(\bar{x}) - \sum^{m}_i w_i \, \mathrm{max}(0, f_i(\bar{x})-a_i)
 $$
 
-In this equation, the $\bar{x}$ is the generated solution (individual) where $\bar{x} \in \mathcal{X}^g$ and $\bar{x}=[x_1, \dots x_g]$ where $g$ is the  
+In this equation, $\bar{x}$ is the generated solution (individual) where $\bar{x} \in \mathcal{X}^g$ and $\bar{x}=[x_1, \dots x_g]$ where $g$ is the  
 number of genes in the individual. The $f$ values represent the objectives of the solution which are typically  
 evaluated using and external solver (e.g. a loading pattern would be evaluated by PARCS). $f_0$ represents  
 the target objective which is to be maximized and $f_i$ are design constraints which are to be met during the  
