@@ -157,16 +157,18 @@ Allows MIDAS to run in debug mode. Debug mode will... TODO
 The 'Optimization' block provides settings which are universally required by all of the available optimizers  
 and the form of the objective function to be utilized during the optimization.  
 
-Within MIDAS, the genetic algorithm metaphor is used universally across all of the available optimizers. Settings  
-which have identical functions and are given different names depending on the optimization algorithm are  
-referred to using the genetic algorithm nomenclature. Common examples are:  
+Within MIDAS, the genetic algorithm metaphor is used universally across all of the available optimizers.  
+When different optimization algorithms use distinct terminology for equivalent concepts, the genetic  
+algorithm nomenclature is adopted for clarity and consistency. Key examples are:   
 * individual - a unique solution to the optimization problem which has been generated through the  
   optimization process  
-* gene - a unique attribute of a individual (e.g. a single fuel assembly and its location)  
-* chromosome - all of the attributes of an individual in a standardized format (e.g. a loading pattern)  
-* generation - an iteration in the main loop of the optimizer where the optimizer creates a population  
-* population - all of the individuals created in a single generation  
-* fitness - an objective function which is used to evaluate the performance of an individual  
+* gene - an attribute of an individual (e.g. a single fuel assembly and its location)  
+* chromosome - the unique set of genes which together define an individual (e.g. a loading pattern)  
+* generation - an iteration in the main loop of the optimizer where a population in created    
+* population - all of the individuals created in a given generation  
+* fitness - the value of the objective function used to evaluate the performance of an individual  
+
+
 
 
 ## _number\_of\_generations_
