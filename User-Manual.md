@@ -16,11 +16,8 @@ and data post processing.
 The optimizer option specifies the optimization method.  
 
 **-Options-**  
->genetic_algorithm  
+>genetic_algorithm &nbsp; &nbsp; &nbsp; &nbsp;<-- default  
 >bayesian_optimization 
-
-**-Default-**  
->genetic_algorithm 
 
 **-Notes-**  
 >Different optimizers require specific input settings in the "optimization" block.
@@ -34,13 +31,10 @@ The code type option specifies which code MIDAS will interface with during an op
 
 **-Options-**  
 >parcs342  
->parcs343  
+>parcs343  &nbsp; &nbsp; &nbsp; &nbsp;<-- default  
 >nuscale_database  
 >trace50p5  
 >polaris624
-
-**-Default-**  
->parcs343
 
 **-Notes-**  
 >The code type determines the nature of the optimization problem based on the capabilities of the code  
@@ -55,12 +49,9 @@ The code type option specifies which code MIDAS will interface with during an op
 The calc type option specifies the type of optimization problem to be conducted by MIDAS.  
 
 **-Options-**  
->single_cycle  
+>single_cycle  &nbsp; &nbsp; &nbsp; &nbsp;<-- default  
 >eq_cycle  
 >lattice_physics  
-
-**-Default-**  
->single_cycle
 
 **-Notes-**  
 >N/A
@@ -75,10 +66,8 @@ Within the results directory, secondary directories will be created which corres
 The secondary directories will store the input and output files as specified by the _clear\_results_ setting.
 
 **-Options-**  
->any_string
-
-**-Default-**  
->output_files
+>strings  
+>'output_files' &nbsp; &nbsp; &nbsp; &nbsp;<-- default  
 
 **-Notes-**  
 >N/A
@@ -93,13 +82,10 @@ TODO describe what each setting does.
 
 **-Options-**  
 >all  
->all_but_best  
+>all_but_best  &nbsp; &nbsp; &nbsp; &nbsp;<-- default  
 >none  
 >keep  
->keep_all  
-
-**-Default-**  
->all_but_best  
+>keep_all   
 
 **-Notes-**  
 >N/A
@@ -113,11 +99,8 @@ This setting instructions MIDAS to create 2D statistics plots.
 TODO describe what types of plots are created.  
 
 **-Options-**  
->True  
+>True  &nbsp; &nbsp; &nbsp; &nbsp;<-- default  
 >False  
-
-**-Default-**  
->True 
 
 **-Notes-**  
 >N/A
@@ -131,11 +114,8 @@ This setting instructions MIDAS to create 2D convergence plots.
 TODO describe what types of plots are created.  
 
 **-Options-**  
->True  
+>True  &nbsp; &nbsp; &nbsp; &nbsp;<-- default  
 >False  
-
-**-Default-**  
->True 
 
 **-Notes-**  
 >N/A
@@ -150,10 +130,7 @@ a seed is created by the internal python libraries.
 
 **-Options-**  
 >any integer  
->None
-
-**-Default-**  
->None 
+>None  &nbsp; &nbsp; &nbsp; &nbsp;<-- default  
 
 **-Notes-**  
 >N/A
@@ -167,10 +144,7 @@ Allows MIDAS to run in debug mode. Debug mode will... TODO
 
 **-Options-**  
 >True  
->False  
-
-**-Default-**  
->False
+>False  &nbsp; &nbsp; &nbsp; &nbsp;<-- default  
 
 **-Notes-**  
 >N/A
