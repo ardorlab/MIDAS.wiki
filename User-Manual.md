@@ -174,7 +174,7 @@ as a fitness function or cost function) must be defined by the user. The objecti
 maximizing/minimizing some quantity while meeting specified constraints. Objective functions can have any   
 functional form, however MIDAS opts to employ a linear combination of the objectives with weights for each  
 objective. Because minimization problems can easily be transformed into maximization problems MIDAS is only  
-capable of handling maximization problems. A form of the objective function is shown below.  
+capable of handling maximization problems. A form of the objective function can be represented as
 
 $$
     \quad  f(\bar{x}) = w_0 f_0(\bar{x}) - \sum^{m}_i w_i \, \mathrm{max}(0, f_i(\bar{x})-a_i)
