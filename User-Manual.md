@@ -16,7 +16,7 @@ and data post processing.
 The optimizer option specifies the optimization method.  
 
 **-Options-**  
->genetic_algorithm &nbsp; &nbsp; &nbsp; &nbsp;<-- default  
+>genetic_algorithm &nbsp; &nbsp; &nbsp; &nbsp; $\leftarrow$ default  
 >bayesian_optimization 
 
 **-Notes-**  
@@ -31,7 +31,7 @@ The code type option specifies which code MIDAS will interface with during an op
 
 **-Options-**  
 >parcs342  
->parcs343  &nbsp; &nbsp; &nbsp; &nbsp;<-- default  
+>parcs343  &nbsp; &nbsp; &nbsp; &nbsp; $\leftarrow$ default  
 >nuscale_database  
 >trace50p5  
 >polaris624
@@ -49,7 +49,7 @@ The code type option specifies which code MIDAS will interface with during an op
 The calc type option specifies the type of optimization problem to be conducted by MIDAS.  
 
 **-Options-**  
->single_cycle  &nbsp; &nbsp; &nbsp; &nbsp;<-- default  
+>single_cycle  &nbsp; &nbsp; &nbsp; &nbsp; $\leftarrow$ default  
 >eq_cycle  
 >lattice_physics  
 
@@ -67,7 +67,7 @@ The secondary directories will store the input and output files as specified by 
 
 **-Options-**  
 >strings  
->'output_files' &nbsp; &nbsp; &nbsp; &nbsp;<-- default  
+>'output_files' &nbsp; &nbsp; &nbsp; &nbsp; $\leftarrow$ default  
 
 **-Notes-**  
 >N/A
@@ -82,7 +82,7 @@ TODO describe what each setting does.
 
 **-Options-**  
 >all  
->all_but_best  &nbsp; &nbsp; &nbsp; &nbsp;<-- default  
+>all_but_best  &nbsp; &nbsp; &nbsp; &nbsp; $\leftarrow$ default  
 >none  
 >keep  
 >keep_all   
@@ -99,7 +99,7 @@ This setting instructions MIDAS to create 2D statistics plots.
 TODO describe what types of plots are created.  
 
 **-Options-**  
->True  &nbsp; &nbsp; &nbsp; &nbsp;<-- default  
+>True  &nbsp; &nbsp; &nbsp; &nbsp; $\leftarrow$ default  
 >False  
 
 **-Notes-**  
@@ -114,7 +114,7 @@ This setting instructions MIDAS to create 2D convergence plots.
 TODO describe what types of plots are created.  
 
 **-Options-**  
->True  &nbsp; &nbsp; &nbsp; &nbsp;<-- default  
+>True  &nbsp; &nbsp; &nbsp; &nbsp; $\leftarrow$ default  
 >False  
 
 **-Notes-**  
@@ -130,7 +130,7 @@ a seed is created by the internal python libraries.
 
 **-Options-**  
 >any integer  
->None  &nbsp; &nbsp; &nbsp; &nbsp;<-- default  
+>None  &nbsp; &nbsp; &nbsp; &nbsp; $\leftarrow$ default  
 
 **-Notes-**  
 >N/A
@@ -144,7 +144,7 @@ Allows MIDAS to run in debug mode. Debug mode will... TODO
 
 **-Options-**  
 >True  
->False  &nbsp; &nbsp; &nbsp; &nbsp;<-- default  
+>False  &nbsp; &nbsp; &nbsp; &nbsp; $\leftarrow$ default  
 
 **-Notes-**  
 >N/A
