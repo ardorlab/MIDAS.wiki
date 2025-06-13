@@ -5,7 +5,7 @@ Description of block
 description of setting and explanation of theory if needed 
 
 **-Options-**  
->blah   &nbsp; &nbsp; &nbsp; &nbsp;<-- default  
+>blah   &nbsp; &nbsp; &nbsp; &nbsp; $\leftarrow$ default  
 >blah  
 
 **-Notes-**  
