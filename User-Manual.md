@@ -169,21 +169,28 @@ algorithm nomenclature is adopted for clarity and consistency. Key examples are:
 * fitness - the value of the objective function used to evaluate the performance of an individual  
 
 
+In order for MIDAS to evaluate the performance of an individual, a objective function (commonly referred to  
+as a fitness function or cost function) must be defined by the user. The objective function typically involves  
+maximizing/minimizing some quantity while meeting specified constraints. Objective functions can have any   
+functional form, however MIDAS opts to employ a linear combination of the objectives with weights for each  
+objective. Because minimization problems can easily be transformed into maximization problems MIDAS is only  
+capable of handling maximization problems. A form of the objective function is shown below.  
+
+$$
+    \quad  f(\bar{x}) = w_0 f_0(\bar{x}) - \sum^{m}_i w_i \, \mathrm{max}(0, f_i(\bar{x})-a_i)
+$$
+
+In this equation, the $\bar{x}$ is the generated solution (individual) where $\bar{x} \in \mathcal{X}^g$ and $\bar{x}=[x_1, \dots x_g]$ where $g$ is the  
+number of genes in the individual. The $f$ values represent the objectives of the solution which are typically  
+evaluated using and external solver (e.g. a loading pattern would be evaluated by PARCS). $f_0$ represents  
+the target objective which is to be maximized and $f_i$ are design constraints which are to be met during the  
+optimization. $a_i$ are the constraint targets and the $w$ values are weights both of which are provided by the user. 
 
 
-## _number\_of\_generations_
-Allows MIDAS to run in debug mode. Debug mode will... TODO 
-
-**-Options-**  
->True  
->False  &nbsp; &nbsp; &nbsp; &nbsp;<-- default  
-
-**-Notes-**  
->N/A
-
-**-Input Example-**
->general:  
->&nbsp; debug_mode: False
+For a typical four-loop PWR, $g=193$ if no symmetry is assumed. If an octant symmetry is assumed then it  
+can be reduced to $g=31$. Each loading pattern can take values from the discrete set $\mathcal{X}^g$ that depends  
+on the available inventory of fuel assemblies. A typical target variable for this case would be the cycle length  
+and examples of design constraints would be power peaking factors and maximum boron concentration.  
 
 
 # **Algorithm Block** 
