@@ -278,12 +278,48 @@ chromosome shape is defined within MIDAS and is informed by common modeling prac
 >octant  
 
 **-Notes-**  
-> octant core symmetry is not available for equilibrium cycle calculations.
+> octant core symmetry is currently not available for equilibrium cycle calculations.
 
 **-Input Example-**  
 >optimization:  
 >&nbsp; solution_symmetry: octant
 
+## _termination\_criteria_
+This setting allows the user to define the termination criteria to be used by MIDAS during the optimization.  
+When specifying the termination criteria the user must also provide the number of termination generations.  
+The number of termination generations determines the number of consecutive generations where the condition  
+for termination must be consecutively satisfied before the optimization is cancelled. MIDAS will prioritize  
+the condition for termination that appears first during the optimization. For example, if the user specifies  
+the 'number_of_generations' to be 10 and 10 generations have been completed but the termination criteria  
+has not been met then the optimization will cancel. If the user specifically wants the termination criteria  
+to be the final condition for termination then 'number_of_generations' should be set to a very large number.  
+
+There are three termination criteria available in MIDAS. 'none' allows MIDAS to optimize for the entire number  
+of generations given by the user. 'consecutive' tells MIDAS to cancel the optimization if the best fitness value  
+found during the optimization does not improve over a set number of termination generations. 'spearman' takes  
+the assembly average burnup values across the core and averages each assembly value across the entire population.  
+A Spearman rank coefficient is then calculated by comparing the current generation's burnup set against the  
+previous generation's. If the Spearman rank coefficient does not improve over a set number of termination  
+generations then the optimization will be canceled. 
+
+**-Options-**  
+>none  
+>consecutive  
+>spearman  
+
+**-Default-**  
+>method: none  
+>termination generations: 0  
+
+**-Notes-**  
+> The spearman termination criteria is only available for the nuscale_database and is generally not  
+> recommended  by the developers.
+
+**-Input Example-**  
+>optimization:  
+>&nbsp; termination_criteria:  
+>&nbsp; &nbsp; method: consecutive  
+>&nbsp; &nbsp; termination_generations: 5  
 
 # **Algorithm Block** 
 
