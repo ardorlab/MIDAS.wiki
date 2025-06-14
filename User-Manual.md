@@ -218,11 +218,77 @@ can be reduced to $g=31$. Each loading pattern can take values from the discrete
 on the available inventory of fuel assemblies. A typical target variable for this case would be the cycle length  
 and examples of design constraints would be power peaking factors and maximum boron concentration.  
 
+## _population\_size_
+This setting allows the user to define the number of individuals generated in a given generation.  
+
+**-Options-**  
+>integers  
+
+**-Default-**  
+>1  
+
+**-Notes-**  
+>N/A  
+
+**-Input Example-**  
+>optimization:  
+>&nbsp; population_size: 50  
+
+
+## _number\_of\_generations_
+This setting allows the user to define the number of generations in the optimization.  
+
+The 'calculate\_from\_genes' option allows MIDAS to... TODO
+
+**-Options-**  
+>integers  
+>calculate\_from\_genes
+
+**-Default-**  
+>1  
+
+**-Notes-**  
+>N/A  
+
+**-Input Example-**  
+>optimization:  
+>&nbsp; number_of_generations: 50  
+
+or  
+
+>optimization:  
+>&nbsp; number_of_generations: calculate\_from\_genes  
+
+## _solution\_symmetry_
+This setting tells MIDAS which symmetry to use when generating individuals. Introducing symmetries into the  
+optimization will reduce the number of genes carried by a chromosome which drastically reduces the size of  
+the design space. The reduction in design space decreases the strain on the optimizer and is generally a  
+beneficial practice as asymmetric individuals tend to have poor performance.  
+
+The effect of symmetry on the size and shape of a chromosome is dependent on the problem being solved. For  
+instance a quarter of a PWR core has a different shape than a quarter of a BWR core. In these cases the  
+chromosome shape is defined within MIDAS and is informed by common modeling practices.  
+
+**-Options-**  
+>full  
+>quarter  
+>octant  
+
+**-Default-**  
+>octant  
+
+**-Notes-**  
+> octant core symmetry is not available for equilibrium cycle calculations.
+
+**-Input Example-**  
+>optimization:  
+>&nbsp; solution_symmetry: octant
+
 
 # **Algorithm Block** 
 
 # **Assembly Options Block**
 
-# **Decision Variables Block ** 
+# **Decision Variables Block** 
 
-# **Code Data Block **
+# **Code Data Block**
