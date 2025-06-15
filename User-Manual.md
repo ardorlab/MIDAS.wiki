@@ -303,13 +303,16 @@ previous generation's. If the Spearman rank coefficient does not improve over a 
 generations then the optimization will be canceled. 
 
 **-Options-**  
->none  
->consecutive  
->spearman  
+>method:  
+>&nbsp; none  
+>&nbsp; consecutive  
+>&nbsp; spearman  
+> termination_generations:  
+>&nbsp; integers
 
 **-Default-**  
 >method: none  
->termination generations: 0  
+>termination_generations: 0  
 
 **-Notes-**  
 > The spearman termination criteria is only available for the nuscale_database and is generally not  
@@ -320,6 +323,50 @@ generations then the optimization will be canceled.
 >&nbsp; termination_criteria:  
 >&nbsp; &nbsp; method: consecutive  
 >&nbsp; &nbsp; termination_generations: 5  
+
+## _objectives_
+This setting allows the user to define the optimization objectives as well as their weights and objective  
+targets.  
+
+**-Options-**  
+>objective:  
+>&nbsp; max_boron  
+>&nbsp; pinpowerpeaking  
+>&nbsp; fdeltah  
+>&nbsp; cycle_length  
+>&nbsp; assembly_burnup   
+>&nbsp; cost_fuelcycle  
+>&nbsp; av_fuelenrichment  
+>&nbsp; maxcladtemp  
+>&nbsp; maxfueltemp  
+>&nbsp; maxgapq  
+>&nbsp; peak_reactivity  
+>&nbsp; max_critical_exposure  
+>goal:  
+>&nbsp; maximize  
+>&nbsp; minimize  
+>&nbsp; meet_target  
+>&nbsp; greater_than_target  
+>&nbsp; less_than_target  
+>target:  
+>&nbsp; floats  
+>weight:  
+>&nbsp; floats  
+>settings:  
+>&nbsp; scope:  
+>&nbsp; &nbsp; full_core  
+>&nbsp; &nbsp; feed_batch_only  
+
+
+**-Default-**  
+>1  
+
+**-Notes-**  
+>N/A  
+
+**-Input Example-**  
+>optimization:  
+>&nbsp; population_size: 50  
 
 # **Algorithm Block** 
 
