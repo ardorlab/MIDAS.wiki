@@ -370,18 +370,18 @@ $$
 $$
 
 **-Options-**   
-> max_boron  
-> pinpowerpeaking  
-> fdeltah  
-> cycle_length  
-> assembly_burnup   
-> cost_fuelcycle  
-> av_fuelenrichment  
-> maxcladtemp  
-> maxfueltemp  
-> maxgapq  
-> peak_reactivity  
-> max_critical_exposure  
+> max_boron &nbsp; &nbsp; &nbsp; (parcs343, parcs342, nuscale_database)  
+> pinpowerpeaking &nbsp; &nbsp; &nbsp; (parcs343, parcs342, polaris624, nuscale_database)  
+> fdeltah &nbsp; &nbsp; &nbsp; (parcs343, parcs342, nuscale_database)  
+> cycle_length &nbsp; &nbsp; &nbsp; (parcs343, parcs342, nuscale_database)  
+> assembly_burnup &nbsp; &nbsp; &nbsp; (nuscale_database)  
+> cost_fuelcycle &nbsp; &nbsp; &nbsp; (parcs343, parcs342)  
+> av_fuelenrichment &nbsp; &nbsp; &nbsp; (parcs343, parcs342)  
+> maxcladtemp &nbsp; &nbsp; &nbsp; (trace50p5)  
+> maxfueltemp &nbsp; &nbsp; &nbsp; (trace50p5)  
+> maxgapq &nbsp; &nbsp; &nbsp; (trace50p5)  
+> peak_reactivity &nbsp; &nbsp; &nbsp; (polaris624)  
+> max_critical_exposure &nbsp; &nbsp; &nbsp; (polaris624)  
 >goal:  
 >&nbsp; maximize  
 >&nbsp; minimize  
@@ -406,7 +406,14 @@ $$
 
 **-Input Example-**  
 >optimization:  
->&nbsp; population_size: 50  
+>&nbsp; objectives:  
+>&nbsp; &nbsp; cycle_length:  
+>&nbsp; &nbsp; &nbsp; goal: maximize  
+>&nbsp; &nbsp; &nbsp; weight: 1.0  
+>&nbsp; &nbsp; max_boron:  
+>&nbsp; &nbsp; &nbsp; goal: less_than_target  
+>&nbsp; &nbsp; &nbsp; target: 1300  
+>&nbsp; &nbsp; &nbsp; weight: 1.0   
 
 # **Algorithm Block** 
 
