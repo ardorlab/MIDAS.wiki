@@ -329,26 +329,59 @@ This setting allows the user to define the optimization objectives as well as th
 When specifying the objective, MIDAS requires 5 inputs, the constraint itself, the goal, the target,and the weight.  
 All of the available objectives are listed below however some constraints are code specific. The handling of the  
 objective in the objective function depends on the specified goal. The 'greater_than_target' and 'less_than_target'  
-options will only apply a penalty to the fitness of an individual if the specified objective violates the goal  
-relative to the target while the 'maximize' or 'minimize' options will always apply a penalty to the fitness.  
-Most commonly, target objectives us the 'maximize' or 'minimize' options while design constraints typically use  
-the 'greater_than_target' or 'less_than_target' options. The weight inputs are problem specific and are up to the  
-discretion of the user but common practice is to set the weight so that each objective contributes equally towards  
+options will only apply a penalty to the fitness of an individual if the objective value violates the goal relative  
+to the target while the 'maximize' or 'minimize' options will always apply a penalty to the fitness. Most commonly,  
+target objectives us the 'maximize' or 'minimize' options while design constraints typically use the  
+'greater_than_target' or 'less_than_target' options. The weight inputs are problem specific and are up to the  
+discretion of the user but standard practice is to set the weight so that each objective contributes equally towards  
 the fitness value. The settings ... TODO 
 
+The contribution of the objective goals on the fitness value is shown below.  
+maximize:  
+
+$$
+  f(\bar{x}) += \mathrm{value} * w_i
+$$
+
+minimize:  
+
+$$
+  f(\bar{x}) -= \mathrm{value} * w_i
+$$
+
+meet_target:  
+
+$$
+  f(\bar{x}) -= \mathrm{abs}(\mathrm{target} - \mathrm{value} ) * w_i
+$$
+
+
+greater_than_target:  
+
+$$
+  f(\bar{x}) -= (\mathrm{target} - \mathrm{value}) * w_i \ \  \mathrm{if} \ \  (\mathrm{target} - \mathrm{value}) > 0.0 \ \  \mathrm{else} \ \ 0.0
+$$
+
+
+less_than_target:  
+
+$$
+  f(\bar{x}) -= (\mathrm{value} - \mathrm{target}) * w_i \ \  \mathrm{if} \ \  (\mathrm{value} - \mathrm{target}) > 0.0 \ \  \mathrm{else} \ \ 0.0
+$$
+
 **-Options-**   
-max_boron  
-pinpowerpeaking  
-fdeltah  
-cycle_length  
-assembly_burnup   
-cost_fuelcycle  
-av_fuelenrichment  
-maxcladtemp  
-maxfueltemp  
-maxgapq  
-peak_reactivity  
-max_critical_exposure  
+> max_boron  
+> pinpowerpeaking  
+> fdeltah  
+> cycle_length  
+> assembly_burnup   
+> cost_fuelcycle  
+> av_fuelenrichment  
+> maxcladtemp  
+> maxfueltemp  
+> maxgapq  
+> peak_reactivity  
+> max_critical_exposure  
 >goal:  
 >&nbsp; maximize  
 >&nbsp; minimize  
