@@ -325,23 +325,30 @@ generations then the optimization will be canceled.
 >&nbsp; &nbsp; termination_generations: 5  
 
 ## _objectives_
-This setting allows the user to define the optimization objectives as well as their weights and objective  
-targets.  
+This setting allows the user to define the optimization objectives as well as their weights and objective targets.  
+When specifying the objective, MIDAS requires 5 inputs, the constraint itself, the goal, the target,and the weight.  
+All of the available objectives are listed below however some constraints are code specific. The handling of the  
+objective in the objective function depends on the specified goal. The 'greater_than_target' and 'less_than_target'  
+options will only apply a penalty to the fitness of an individual if the specified objective violates the goal  
+relative to the target while the 'maximize' or 'minimize' options will always apply a penalty to the fitness.  
+Most commonly, target objectives us the 'maximize' or 'minimize' options while design constraints typically use  
+the 'greater_than_target' or 'less_than_target' options. The weight inputs are problem specific and are up to the  
+discretion of the user but common practice is to set the weight so that each objective contributes equally towards  
+the fitness value. The settings ... TODO 
 
-**-Options-**  
->objective:  
->&nbsp; max_boron  
->&nbsp; pinpowerpeaking  
->&nbsp; fdeltah  
->&nbsp; cycle_length  
->&nbsp; assembly_burnup   
->&nbsp; cost_fuelcycle  
->&nbsp; av_fuelenrichment  
->&nbsp; maxcladtemp  
->&nbsp; maxfueltemp  
->&nbsp; maxgapq  
->&nbsp; peak_reactivity  
->&nbsp; max_critical_exposure  
+**-Options-**   
+max_boron  
+pinpowerpeaking  
+fdeltah  
+cycle_length  
+assembly_burnup   
+cost_fuelcycle  
+av_fuelenrichment  
+maxcladtemp  
+maxfueltemp  
+maxgapq  
+peak_reactivity  
+max_critical_exposure  
 >goal:  
 >&nbsp; maximize  
 >&nbsp; minimize  
@@ -359,7 +366,7 @@ targets.
 
 
 **-Default-**  
->1  
+>None  
 
 **-Notes-**  
 >N/A  
