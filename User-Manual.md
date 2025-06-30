@@ -415,7 +415,10 @@ $$
 >&nbsp; &nbsp; &nbsp; target: 1300  
 >&nbsp; &nbsp; &nbsp; weight: 1.0   
 
-# **Algorithm Block** 
+# **Algorithm Block ** 
+The 'Algorithm' block provides algorithm specific settings which are required by the specified optimizer.  
+  
+Settings specific to certain algorithms will be designated by parenthesis next to the setting name. 
 
 # **Assembly Options Block**
 
