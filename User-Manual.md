@@ -420,6 +420,35 @@ The 'Algorithm' block provides algorithm specific settings which are required by
   
 Settings specific to certain algorithms will be designated by parenthesis next to the setting name. 
 
+## _selection (GA)_
+This setting allows the user to define the parent selection method used in the genetic algorithm optimizer.  
+
+When selecting parents to mate, MIDAS will pick two parents from the previous generation using one of the  
+predefined methods. The mating pair will then be used to create the necessary number of children accounting for  
+population size and elitism. 
+
+More information on the parent selection methods can be found in... TODO
+
+TODO... check valid
+
+**-Options-**  
+>tournament  
+>roulette  
+>random  
+>ktournament  
+>truncation  
+>sus  
+
+**-Default-**  
+>tournament    
+
+**-Notes-**  
+>N/A  
+
+**-Input Example-**  
+>selection:  
+>&nbsp; method: tournament
+
 # **Assembly Options Block**
 
 # **Decision Variables Block** 
