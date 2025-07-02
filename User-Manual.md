@@ -553,6 +553,31 @@ or
 
 >mutation_rate: 0.3, 0.6  
 
+## _elites (GA)_
+This setting allows the user to define elitism behavior in the genetic algorithm optimizer. Elitism allows for high  
+performing individuals to be copied to the next generation. This option will ensure that good genes remain in the  
+gene pool, but the elite individuals will displace child solutions.  
+
+The user can define the number of elites by giving an integer that represents the number of elite individuals copied  
+in each generation, or the user can define the number of elites using a float between 0 and 1. MIDAS will read the  
+the float option as the percentage of the population which are elite individuals.
+
+**-Options-**  
+>floats
+>integers
+
+**-Default-**  
+>0   
+
+**-Notes-**  
+
+**-Input Example-**  
+>elites: 5  
+
+or 
+
+>elites: 0.5    
+
 # **Assembly Options Block**
 
 # **Decision Variables Block** 
