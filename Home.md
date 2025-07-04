@@ -16,10 +16,13 @@ MIDAS aims at allowing a flexible management of optimization algorithms, optimiz
 All classes in MIDAS are modular allowing for easy implementation of new optimization algorithms and  
 applications.
 
+
 <!-- ![mof](https://github.com/ardorlab/MOF/assets/61293473/9b537c25-4377-47f5-a927-2054c1a2da8d) -->
+<img src="https://github.com/user-attachments/assets/632c3eba-240b-4bae-83cf-a3d721e7afb2" width="500">
 <img src="https://github.com/user-attachments/assets/75294057-8af6-4704-b7f4-e84280f22997" width="500">
 
 # References
+
 <a id="1">[1]</a> 
 B. Andersen, G. Delipei, D. Kropaczek, and J. Hou,
 *MOF: A Modular Framework for Rapid Application of Optimization Methodologies to General Engineering Design Problems*,
