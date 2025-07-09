@@ -1,6 +1,6 @@
 # Introduction 
 
-**As of 6/10/2025, the manual is valid only for the 'devel' branch of MIDAS**
+**As of 6/10/2025, the user manual is valid only for the 'devel' branch of MIDAS**
 
 Settings provided as strings are automatically converted to lowercase and whitespaces will be changed to   
 underscores by the MIDAS input parser. For example, if the optimizer setting is set to "Genetic Algorithm",  
@@ -579,6 +579,58 @@ or
 >elites: 0.5    
 
 # **Assembly Options Block**
+The 'assembly_options' block provides information regarding the user defined assembly types used in loading pattern  
+optimizations.  
+
+Each type of assembly used in the optimization must be explicitly defined within this block and cross-section files  
+must be provided by the user. For each axial fuel region or radial reflector defined in this block, the name of  
+the associated cross-section file must be provided in the 'serial' section (file extensions are provided in the  
+'calculation' block). 
+
+## _reflectors_
+This setting allows the user to define reflectors in the core geometry. The type of reflectors that can be defined  
+using this setting includes radial and axial reflectors, or the reflector type can be set to 'all' to allow one  
+cross-section file to be used for all reflectors in the geometry.  
+
+When defining the reflectors, the user must define the reflector name, type of reflector, and the associated files  
+(serial). When constructing input files for the core simulator, MIDAS will define one node for the top and bottom  
+reflectors. 
+
+**-Options-**  
+>name:  
+>&nbsp; strings  
+>refl_type:  
+>&nbsp; all  
+>&nbsp; radial  
+>&nbsp; top  
+>&nbsp; bot  
+>serial:  
+>&nbsp; strings
+
+**-Default-**  
+>None    
+
+**-Notes-**  
+>N/A  
+
+**-Input Example-**  
+>reflectors:  
+>&nbsp; rad_refl_name:  
+>&nbsp; &nbsp; refl_type: radial  
+>&nbsp; &nbsp; serial: rad_refl_file  
+
+or  
+
+>reflectors:  
+>&nbsp; rad_refl_name:  
+>&nbsp; &nbsp; refl_type: radial  
+>&nbsp; &nbsp; serial: rad_refl_file  
+>&nbsp; top_refl_name:  
+>&nbsp; &nbsp; refl_type: top  
+>&nbsp; &nbsp; serial: top_refl_file  
+>&nbsp; bot_refl_name:  
+>&nbsp; &nbsp; refl_type: bot  
+>&nbsp; &nbsp; serial: bot_refl_file  
 
 # **Decision Variables Block** 
 
