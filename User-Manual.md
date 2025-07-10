@@ -579,8 +579,8 @@ or
 >elites: 0.5    
 
 # **Assembly Options Block**
-The 'assembly_options' block provides information regarding the user defined assembly types used in loading pattern  
-optimizations.  
+The 'assembly_options' block provides information regarding the user defined assembly types used in loading  
+pattern optimizations.  
 
 Each type of assembly used in the optimization must be explicitly defined within this block and cross-section files  
 must be provided by the user. For each axial fuel region or radial reflector defined in this block, the name of  
@@ -631,6 +631,39 @@ or
 >&nbsp; bot_refl_name:  
 >&nbsp; &nbsp; refl_type: bot  
 >&nbsp; &nbsp; serial: bot_refl_file  
+
+## _blankets_
+This setting allows the user to define axial blankets in the defined assemblies. Axial blankets occupy one node  
+(TODO: confirm this) on the top and bottom of the assembly geometry between the axial reflectors and the main fuel  
+region.  
+
+When defining the blankets, the user must define the blanket name and the associated cross-section file name  
+(serial). Optionally, the enrichment and heavy metal loading of the blanket may be defined here if needed for  
+other MIDAS functionality. The enrichment can be provided as weight fraction or weight percent, and the heavy  
+metal loading must be provided in kilograms.  
+
+**-Options-**  
+>name:  
+>&nbsp; strings   
+>serial:  
+>&nbsp; strings  
+>enrichment:  
+>&nbsp; floats  
+>hm_loading:  
+>&nbsp; floats  
+
+**-Default-**  
+>None    
+
+**-Notes-**  
+>N/A  
+
+**-Input Example-**  
+>blankets:  
+>&nbsp; blanket_name:  
+>&nbsp; &nbsp; serial: blanket_file  
+>&nbsp; &nbsp; enrichment: 1.50  
+>&nbsp; &nbsp; hm_loading: 1000  
 
 # **Decision Variables Block** 
 
