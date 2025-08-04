@@ -706,6 +706,16 @@ fuel within PARCS.
 >&nbsp; &nbsp; enrichment: 1.50  
 >&nbsp; &nbsp; hm_loading: 1000  
 
+# **Rod Options Block**
+The 'rod_options' block provides information regarding the user defined fuel pins used in assembly lattice  
+optimizations.  
+
+To run lattice optimizations, the user must have access to a lattice physics solver and ENDFs. Currently only  
+Polaris is supported in MIDAS.
+
+TODO complete this section
+
+
 # **Decision Variables Block** 
 
 # **Code Data Block**
