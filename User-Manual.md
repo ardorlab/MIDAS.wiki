@@ -717,5 +717,21 @@ TODO complete this section
 
 
 # **Decision Variables Block** 
+The 'decision_variables' block is used to provide MIDAS with information regarding the decision variables and  
+the solution space of the problem being solved.  
+ 
+## _parameters (Loading Pattern Optimization)_
+This setting allows the user to define the valid locations in which a defined assembly can be placed within the  
+core geometry and the maximum number of each assembly type within the loading pattern.
+
+When defining the parameters for a particular assembly type, the name of the parameter must be the same as the  
+assembly type of interest. Location maps are provided by the user as a list where 0 represents an invalid  
+location and 1 represents a valid location. The number of elements in the list is determined by the solution  
+space defined in the 'code_data' block and the 'solution_symmetry' setting found in the 'optimization' block.  
+MIDAS is capable of interpreting and handling BWR and PWR geometries (note that the example below shows the  
+quarter core map of a 193 assembly core where the quarter contains 49 assemblies.) The user can provide  
+different location maps for each assembly type but they must ensure that each map has the same number of  
+elements.
+ 
 
 # **Code Data Block**
