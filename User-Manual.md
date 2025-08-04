@@ -665,6 +665,47 @@ metal loading must be provided in kilograms.
 >&nbsp; &nbsp; enrichment: 1.50  
 >&nbsp; &nbsp; hm_loading: 1000  
 
+## _fuel_
+This setting allows the user to define the main fuel region in the defined assemblies. MIDAS currently only  
+allows for one fuel region per assembly (apart from blankets and reflectors).  
+
+When defining the fuel region, the user must define the fuel name, the fuel type (how the assembly is represented  
+in the core simulator), and the associated cross-section file name (serial). Optionally, defined blankets can be  
+linked to a fuel type, and  the enrichment and heavy metal loading of the fuel may be defined here if needed for  
+other MIDAS functionality. The enrichment can be provided as weight fraction or weight percent, and the heavy metal  
+loading must be provided in kilograms.  
+
+**-Options-**  
+>name:  
+>&nbsp; strings   
+>type:  
+>&nbsp; integers  
+>serial:  
+>&nbsp; strings  
+>blanket:  
+>&nbsp; strings  
+>enrichment:  
+>&nbsp; floats  
+>hm_loading:  
+>&nbsp; floats  
+
+**-Default-**    
+>None
+
+**-Notes-**  
+The type of a fuel correlates to the assembly definition within the simulator. For instance if the type is '10' and  
+PARCS is the core simulator of choice, then '10' will be used to define the assembly which contains the associated  
+fuel within PARCS.
+
+**-Input Example-**  
+>fuel:  
+>&nbsp; fuel_name:  
+>&nbsp; &nbsp; type: 10  
+>&nbsp; &nbsp; serial: fuel_file  
+>&nbsp; &nbsp; blanket: blanket_name  
+>&nbsp; &nbsp; enrichment: 1.50  
+>&nbsp; &nbsp; hm_loading: 1000  
+
 # **Decision Variables Block** 
 
 # **Code Data Block**
