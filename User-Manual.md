@@ -731,7 +731,42 @@ space defined in the 'code_data' block and the 'solution_symmetry' setting found
 MIDAS is capable of interpreting and handling BWR and PWR geometries (note that the example below shows the  
 quarter core map of a 193 assembly core where the quarter contains 49 assemblies.) The user can provide  
 different location maps for each assembly type but they must ensure that each map has the same number of  
-elements.
- 
+elements.  
+
+**-Options-**  
+>name:  
+>&nbsp; strings   
+>map:  
+>&nbsp; list of 1s and 0s  
+>constraint:  
+>&nbsp; type:   
+>&nbsp; &nbsp; max_quantity  
+>&nbsp; &nbsp; less_than_variable  
+>&nbsp; value:
+>&nbsp; &nbsp; integers      
+
+**-Default-**    
+>None
+
+**-Notes-**  
+The value setting in the constraints should always be the full core value regardless of the defined symmetry.  
+
+**-Input Example-**  
+>parameters:  
+>&nbsp; fuel_name:  
+>&nbsp; &nbsp; map:  
+>&nbsp; &nbsp; [1,  
+>&nbsp; &nbsp; 1, 1, 1, 1, 1, 1, 1, 1,  
+>&nbsp; &nbsp; 1, 1, 1, 1, 1, 1, 1, 1,  
+>&nbsp; &nbsp; 1, 1, 1, 1, 1, 1, 1, 1,  
+>&nbsp; &nbsp; 1, 1, 1, 1, 1, 1, 1,  
+>&nbsp; &nbsp; 1, 1, 1, 1, 1, 1, 1,  
+>&nbsp; &nbsp; 1, 1, 1, 1, 1, 1,  
+>&nbsp; &nbsp; 1, 1, 1, 1]  
+>&nbsp; &nbsp; constraint:  
+>&nbsp; &nbsp; &nbsp; type: max_quantity  
+>&nbsp; &nbsp; &nbsp; value: 100  
+
+
 
 # **Code Data Block**
