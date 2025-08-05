@@ -445,8 +445,9 @@ TODO... check valid
 >N/A  
 
 **-Input Example-**  
->selection:  
->&nbsp; method: tournament  
+>algorithm:  
+>&nbsp; selection:  
+>&nbsp; &nbsp; method: tournament  
 
 
 ## _reproducer_
@@ -496,20 +497,23 @@ More information on the parent crossover methods can be found in... TODO
 >N/A  
 
 **-Input Example-**  
->crossover:  
->&nbsp; method: one_point  
+>algorithm:  
+>&nbsp; crossover:  
+>&nbsp; &nbsp; method: one_point  
 
 or  
 
->crossover:  
->&nbsp; method: uniform  
->&nbsp; crossover_rate: 0.5  
+>algorithm:  
+>&nbsp; crossover:  
+>&nbsp; &nbsp; method: uniform  
+>&nbsp; &nbsp; crossover_rate: 0.5  
 
 or  
 
->crossover:  
->&nbsp; method: random_element  
->&nbsp; num_swaps: 2  
+>algorithm:  
+>&nbsp; crossover:  
+>&nbsp; &nbsp; method: random_element  
+>&nbsp; &nbsp; num_swaps: 2  
 
 ## _mutation_type (GA)_
 This setting allows the user to define how individuals are mutated in the genetic algorithm optimizer. "Mutate by  
@@ -528,7 +532,8 @@ Currently "mutate by gene" is the only available mutation type option.
 >N/A  
 
 **-Input Example-**  
->mutation_type: mutate_by_gene  
+>algorithm:  
+>&nbsp; mutation_type: mutate_by_gene  
 
 ## _mutation_rate (GA)_
 This setting allows the user to define the probability of mutation in the genetic algorithm optimizer. Two options  
@@ -547,11 +552,13 @@ generation.
 >Dynamically updating mutation rates are generally not recommended when using a termination criteria.  
 
 **-Input Example-**  
->mutation_rate: 0.5  
+>algorithm:  
+>&nbsp; mutation_rate: 0.5  
 
 or    
 
->mutation_rate: 0.3, 0.6  
+>algorithm:  
+>&nbsp; mutation_rate: 0.3, 0.6  
 
 ## _elites (GA)_
 This setting allows the user to define elitism behavior in the genetic algorithm optimizer. Elitism allows for high  
@@ -572,11 +579,13 @@ the float option as the percentage of the population which are elite individuals
 **-Notes-**  
 
 **-Input Example-**  
->elites: 5  
+>algorithm:  
+>&nbsp; elites: 5  
 
 or 
 
->elites: 0.5    
+>algorithm:  
+>&nbsp; elites: 0.5  
 
 # **Options Block**
 The options block provides MIDAS with information regarding the user defined genes which can be utilized during  
