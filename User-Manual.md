@@ -770,11 +770,14 @@ The value setting in the constraints should always be the full core value regard
 ## _batches (Loading Pattern Optimization / equilibrium core)_
 This setting allows the user to define the fuel batches used by MIDAS when constructing equilibrium cores. When  
 defining a batch, the user must provide a location map along with the maximum number of assemblies in the batch.  
-A unique entry must be made for each batch.
+A unique entry must be made for each batch and the name of said batch must be 'batch n' where n is an integer.
+
+When entering the number of assemblies per batch, the user can either give an integer or point to a value from  
+a previous batch as shown in the example.
 
 **-Options-**  
 >name:  
->&nbsp; strings   
+>&nbsp; batch_n   
 >map:  
 >&nbsp; list of 1s and 0s  
 >constraint:  
@@ -784,5 +787,39 @@ A unique entry must be made for each batch.
 >&nbsp; value:
 >&nbsp; &nbsp; integers      
 
+**-Default-**    
+>None
+
+**-Notes-**  
+
+**-Input Example-**  
+>batches:  
+>&nbsp; batch_0:  
+>&nbsp; &nbsp; map:  
+>&nbsp; &nbsp; [1,  
+>&nbsp; &nbsp; 1, 1, 1, 1, 1, 1, 1, 1,  
+>&nbsp; &nbsp; 1, 1, 1, 1, 1, 1, 1, 1,  
+>&nbsp; &nbsp; 1, 1, 1, 1, 1, 1, 1, 1,  
+>&nbsp; &nbsp; 1, 1, 1, 1, 1, 1, 1,  
+>&nbsp; &nbsp; 1, 1, 1, 1, 1, 1, 1,  
+>&nbsp; &nbsp; 1, 1, 1, 1, 1, 1,  
+>&nbsp; &nbsp; 1, 1, 1, 1]  
+>&nbsp; &nbsp; constraint:  
+>&nbsp; &nbsp; &nbsp; type: max_quantity  
+>&nbsp; &nbsp; &nbsp; value: 100  
+>&nbsp; batch_1:  
+>&nbsp; &nbsp; map:  
+>&nbsp; &nbsp; [1,  
+>&nbsp; &nbsp; 1, 1, 1, 1, 1, 1, 1, 1,  
+>&nbsp; &nbsp; 1, 1, 1, 1, 1, 1, 1, 1,  
+>&nbsp; &nbsp; 1, 1, 1, 1, 1, 1, 1, 1,  
+>&nbsp; &nbsp; 1, 1, 1, 1, 1, 1, 1,  
+>&nbsp; &nbsp; 1, 1, 1, 1, 1, 1, 1,  
+>&nbsp; &nbsp; 1, 1, 1, 1, 1, 1,  
+>&nbsp; &nbsp; 1, 1, 1, 1]  
+>&nbsp; &nbsp; constraint:  
+>&nbsp; &nbsp; &nbsp; type: less_than_variable  
+>&nbsp; &nbsp; &nbsp; value: batch_0  
+ 
 
 # **Code Data Block**
