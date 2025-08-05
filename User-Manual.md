@@ -636,23 +636,25 @@ reflectors.
 >N/A  
 
 **-Input Example-**  
->reflectors:  
->&nbsp; rad_refl_name:  
->&nbsp; &nbsp; refl_type: radial  
->&nbsp; &nbsp; serial: rad_refl_file  
+>assembly_options:  
+>&nbsp; reflectors:  
+>&nbsp; &nbsp; rad_refl_name:  
+>&nbsp; &nbsp; &nbsp; refl_type: radial  
+>&nbsp; &nbsp; &nbsp; serial: rad_refl_file  
 
 or  
 
->reflectors:  
->&nbsp; rad_refl_name:  
->&nbsp; &nbsp; refl_type: radial  
->&nbsp; &nbsp; serial: rad_refl_file  
->&nbsp; top_refl_name:  
->&nbsp; &nbsp; refl_type: top  
->&nbsp; &nbsp; serial: top_refl_file  
->&nbsp; bot_refl_name:  
->&nbsp; &nbsp; refl_type: bot  
->&nbsp; &nbsp; serial: bot_refl_file  
+>assembly_options:  
+>&nbsp; reflectors:  
+>&nbsp; &nbsp; rad_refl_name:  
+>&nbsp; &nbsp; &nbsp; refl_type: radial  
+>&nbsp; &nbsp; &nbsp; serial: rad_refl_file  
+>&nbsp; &nbsp; top_refl_name:  
+>&nbsp; &nbsp; &nbsp; refl_type: top  
+>&nbsp; &nbsp; &nbsp; serial: top_refl_file  
+>&nbsp; &nbsp; bot_refl_name:  
+>&nbsp; &nbsp; &nbsp; refl_type: bot  
+>&nbsp; &nbsp; &nbsp; serial: bot_refl_file  
 
 ## _blankets (assembly_options)_
 This setting allows the user to define axial blankets in the defined assemblies. Axial blankets occupy one node  
@@ -680,12 +682,13 @@ metal loading must be provided in kilograms.
 **-Notes-**  
 >N/A  
 
-**-Input Example-**  
->blankets:  
->&nbsp; blanket_name:  
->&nbsp; &nbsp; serial: blanket_file  
->&nbsp; &nbsp; enrichment: 1.50  
->&nbsp; &nbsp; hm_loading: 1000  
+**-Input Example-**
+>assembly_options:    
+>&nbsp; blankets:  
+>&nbsp; &nbsp; blanket_name:  
+>&nbsp; &nbsp; &nbsp; serial: blanket_file  
+>&nbsp; &nbsp; &nbsp; enrichment: 1.50  
+>&nbsp; &nbsp; &nbsp; hm_loading: 1000  
 
 ## _fuel (assembly_options)_
 This setting allows the user to define the main fuel region in the defined assemblies. MIDAS currently only  
@@ -720,13 +723,14 @@ PARCS is the core simulator of choice, then '10' will be used to define the asse
 fuel within PARCS.
 
 **-Input Example-**  
->fuel:  
->&nbsp; fuel_name:  
->&nbsp; &nbsp; type: 10  
->&nbsp; &nbsp; serial: fuel_file  
->&nbsp; &nbsp; blanket: blanket_name  
->&nbsp; &nbsp; enrichment: 1.50  
->&nbsp; &nbsp; hm_loading: 1000  
+>assembly_options:  
+>&nbsp; fuel:  
+>&nbsp; &nbsp; fuel_name:  
+>&nbsp; &nbsp; &nbsp; type: 10  
+>&nbsp; &nbsp; &nbsp; serial: fuel_file  
+>&nbsp; &nbsp; &nbsp; blanket: blanket_name  
+>&nbsp; &nbsp; &nbsp; enrichment: 1.50  
+>&nbsp; &nbsp; &nbsp; hm_loading: 1000  
 
 
 # **Decision Variables Block** 
