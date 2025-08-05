@@ -767,6 +767,22 @@ The value setting in the constraints should always be the full core value regard
 >&nbsp; &nbsp; &nbsp; type: max_quantity  
 >&nbsp; &nbsp; &nbsp; value: 100  
 
+## _batches (Loading Pattern Optimization / equilibrium core)_
+This setting allows the user to define the fuel batches used by MIDAS when constructing equilibrium cores. When  
+defining a batch, the user must provide a location map along with the maximum number of assemblies in the batch.  
+A unique entry must be made for each batch.
+
+**-Options-**  
+>name:  
+>&nbsp; strings   
+>map:  
+>&nbsp; list of 1s and 0s  
+>constraint:  
+>&nbsp; type:   
+>&nbsp; &nbsp; max_quantity  
+>&nbsp; &nbsp; less_than_variable  
+>&nbsp; value:
+>&nbsp; &nbsp; integers      
 
 
 # **Code Data Block**
