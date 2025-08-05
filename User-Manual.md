@@ -769,20 +769,21 @@ elements.
 The value setting in the constraints should always be the full core value regardless of the defined symmetry.  
 
 **-Input Example-**  
->parameters:  
->&nbsp; fuel_name:  
->&nbsp; &nbsp; map:  
->&nbsp; &nbsp; [1,  
->&nbsp; &nbsp; 1, 1, 1, 1, 1, 1, 1, 1,  
->&nbsp; &nbsp; 1, 1, 1, 1, 1, 1, 1, 1,  
->&nbsp; &nbsp; 1, 1, 1, 1, 1, 1, 1, 1,  
->&nbsp; &nbsp; 1, 1, 1, 1, 1, 1, 1,  
->&nbsp; &nbsp; 1, 1, 1, 1, 1, 1, 1,  
->&nbsp; &nbsp; 1, 1, 1, 1, 1, 1,  
->&nbsp; &nbsp; 1, 1, 1, 1]  
->&nbsp; &nbsp; constraint:  
->&nbsp; &nbsp; &nbsp; type: max_quantity  
->&nbsp; &nbsp; &nbsp; value: 100  
+>decision_variables:  
+>&nbsp; parameters:  
+>&nbsp; &nbsp; fuel_name:  
+>&nbsp; &nbsp; &nbsp; map:  
+>&nbsp; &nbsp; &nbsp; [1,  
+>&nbsp; &nbsp; &nbsp; 1, 1, 1, 1, 1, 1, 1, 1,  
+>&nbsp; &nbsp; &nbsp; 1, 1, 1, 1, 1, 1, 1, 1,  
+>&nbsp; &nbsp; &nbsp; 1, 1, 1, 1, 1, 1, 1, 1,  
+>&nbsp; &nbsp; &nbsp; 1, 1, 1, 1, 1, 1, 1,  
+>&nbsp; &nbsp; &nbsp; 1, 1, 1, 1, 1, 1, 1,  
+>&nbsp; &nbsp; &nbsp; 1, 1, 1, 1, 1, 1,  
+>&nbsp; &nbsp; &nbsp; 1, 1, 1, 1]  
+>&nbsp; &nbsp; &nbsp; constraint:  
+>&nbsp; &nbsp; &nbsp; &nbsp; type: max_quantity  
+>&nbsp; &nbsp; &nbsp; &nbsp; value: 100  
 
 ## _batches (Loading Pattern Optimization / equilibrium core)_
 This setting allows the user to define the fuel batches used by MIDAS when constructing equilibrium cores. This  
@@ -812,33 +813,34 @@ a previous batch as shown in the example.
 **-Notes-**  
 
 **-Input Example-**  
->batches:  
->&nbsp; batch_0:  
->&nbsp; &nbsp; map:  
->&nbsp; &nbsp; [1,  
->&nbsp; &nbsp; 1, 1, 1, 1, 1, 1, 1, 1,  
->&nbsp; &nbsp; 1, 1, 1, 1, 1, 1, 1, 1,  
->&nbsp; &nbsp; 1, 1, 1, 1, 1, 1, 1, 1,  
->&nbsp; &nbsp; 1, 1, 1, 1, 1, 1, 1,  
->&nbsp; &nbsp; 1, 1, 1, 1, 1, 1, 1,  
->&nbsp; &nbsp; 1, 1, 1, 1, 1, 1,  
->&nbsp; &nbsp; 1, 1, 1, 1]  
->&nbsp; &nbsp; constraint:  
->&nbsp; &nbsp; &nbsp; type: max_quantity  
->&nbsp; &nbsp; &nbsp; value: 100  
->&nbsp; batch_1:  
->&nbsp; &nbsp; map:  
->&nbsp; &nbsp; [1,  
->&nbsp; &nbsp; 1, 1, 1, 1, 1, 1, 1, 1,  
->&nbsp; &nbsp; 1, 1, 1, 1, 1, 1, 1, 1,  
->&nbsp; &nbsp; 1, 1, 1, 1, 1, 1, 1, 1,  
->&nbsp; &nbsp; 1, 1, 1, 1, 1, 1, 1,  
->&nbsp; &nbsp; 1, 1, 1, 1, 1, 1, 1,  
->&nbsp; &nbsp; 1, 1, 1, 1, 1, 1,  
->&nbsp; &nbsp; 1, 1, 1, 1]  
->&nbsp; &nbsp; constraint:  
->&nbsp; &nbsp; &nbsp; type: less_than_variable  
->&nbsp; &nbsp; &nbsp; value: batch_0  
+>decision_variables:  
+>&nbsp; batches:  
+>&nbsp; &nbsp; batch_0:  
+>&nbsp; &nbsp; &nbsp; map:  
+>&nbsp; &nbsp; &nbsp; [1,  
+>&nbsp; &nbsp; &nbsp; 1, 1, 1, 1, 1, 1, 1, 1,  
+>&nbsp; &nbsp; &nbsp; 1, 1, 1, 1, 1, 1, 1, 1,  
+>&nbsp; &nbsp; &nbsp; 1, 1, 1, 1, 1, 1, 1, 1,  
+>&nbsp; &nbsp; &nbsp; 1, 1, 1, 1, 1, 1, 1,  
+>&nbsp; &nbsp; &nbsp; 1, 1, 1, 1, 1, 1, 1,  
+>&nbsp; &nbsp; &nbsp; 1, 1, 1, 1, 1, 1,  
+>&nbsp; &nbsp; &nbsp; 1, 1, 1, 1]  
+>&nbsp; &nbsp; &nbsp; constraint:  
+>&nbsp; &nbsp; &nbsp; &nbsp; type: max_quantity  
+>&nbsp; &nbsp; &nbsp; &nbsp; value: 100  
+>&nbsp; &nbsp; batch_1:  
+>&nbsp; &nbsp; &nbsp; map:  
+>&nbsp; &nbsp; &nbsp; [1,  
+>&nbsp; &nbsp; &nbsp; 1, 1, 1, 1, 1, 1, 1, 1,  
+>&nbsp; &nbsp; &nbsp; 1, 1, 1, 1, 1, 1, 1, 1,  
+>&nbsp; &nbsp; &nbsp; 1, 1, 1, 1, 1, 1, 1, 1,  
+>&nbsp; &nbsp; &nbsp; 1, 1, 1, 1, 1, 1, 1,  
+>&nbsp; &nbsp; &nbsp; 1, 1, 1, 1, 1, 1, 1,  
+>&nbsp; &nbsp; &nbsp; 1, 1, 1, 1, 1, 1,  
+>&nbsp; &nbsp; &nbsp; 1, 1, 1, 1]  
+>&nbsp; &nbsp; &nbsp; constraint:  
+>&nbsp; &nbsp; &nbsp; &nbsp; type: less_than_variable  
+>&nbsp; &nbsp; &nbsp; &nbsp; value: batch_0  
 
 # **Calculation Block**
 The 'calculation' block is used to provide MIDAS with information needed to run the physics simulator that is  
