@@ -820,6 +820,19 @@ a previous batch as shown in the example.
 >&nbsp; &nbsp; constraint:  
 >&nbsp; &nbsp; &nbsp; type: less_than_variable  
 >&nbsp; &nbsp; &nbsp; value: batch_0  
- 
 
 # **Code Data Block**
+The code data block is used to provide MIDAS with information needed to run the physics simulator that is utilized   
+during the optimization. Any code specific information that is not provided in the 'decision_variable' or 'options'  
+blocks will be provided here.  
+
+To specify which code the information is relevant to, the user must initialize the block as 'code_data' where 'code'  
+is replaced by the specific simulator name. block initializations that are currently supported by MIDAS are listed  
+below:  
+
+* 'parcs_data'  
+* 'polaris_data'  
+* 'trace_data'  
+* 'nucale_data'  
+
+Note that when utilizing PARCS-TRACE coupled simulations, a 'parcs_data' and a 'trace_data' block is required.  
