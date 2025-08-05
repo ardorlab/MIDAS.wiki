@@ -578,16 +578,29 @@ or
 
 >elites: 0.5    
 
-# **Assembly Options Block**
-The 'assembly_options' block provides information regarding the user defined assembly types used in loading  
-pattern optimizations.  
+# **Options Block**
+The options block provides MIDAS with information regarding the user defined genes which can be utilized during  
+the optimizations.  
 
-Each type of assembly used in the optimization must be explicitly defined within this block and cross-section files  
-must be provided by the user. For each axial fuel region or radial reflector defined in this block, the name of  
-the associated cross-section file must be provided in the 'serial' section (file extensions are provided in the  
-'calculation' block). 
+The options block cannot be initialized with 'options' and instead must be initialized for the type of problem being  
+solved. To specify the problem type, the user must initialize the block as 'gene_type_options' where 'gene_type' is  
+replaced by the specific type of gene handled in the optimization. Block initializations that are currently supported  
+by MIDAS are listed below:  
 
-## _reflectors_
+* 'assembly_options'  
+* 'rod_options'  
+
+For loading pattern optimizations, the 'assembly_options' initialization must be used. Each type of assembly  
+used in the optimization must be explicitly defined within this block and cross-section files must be provided by  
+the user. For each axial fuel region or radial reflector defined in this block, the name of the associated  
+cross-section file must be provided in the 'serial' section (file extensions are provided in the 'calculation' block).  
+
+For assembly lattice optimizations, the 'rod_options' initialization must be used. To run lattice optimizations,  
+the user must have access to a lattice physics solver and ENDFs. Currently only Polaris is supported in MIDAS.  
+TODO fill out lattice optimization options.  
+
+
+## _reflectors (assembly_options)_
 This setting allows the user to define reflectors in the core geometry. The type of reflectors that can be defined  
 using this setting includes radial and axial reflectors, or the reflector type can be set to 'all' to allow one  
 cross-section file to be used for all reflectors in the geometry.  
@@ -632,7 +645,7 @@ or
 >&nbsp; &nbsp; refl_type: bot  
 >&nbsp; &nbsp; serial: bot_refl_file  
 
-## _blankets_
+## _blankets (assembly_options)_
 This setting allows the user to define axial blankets in the defined assemblies. Axial blankets occupy one node  
 (TODO: confirm this) on the top and bottom of the assembly geometry between the axial reflectors and the main fuel  
 region.  
@@ -665,7 +678,7 @@ metal loading must be provided in kilograms.
 >&nbsp; &nbsp; enrichment: 1.50  
 >&nbsp; &nbsp; hm_loading: 1000  
 
-## _fuel_
+## _fuel (assembly_options)_
 This setting allows the user to define the main fuel region in the defined assemblies. MIDAS currently only  
 allows for one fuel region per assembly (apart from blankets and reflectors).  
 
@@ -705,15 +718,6 @@ fuel within PARCS.
 >&nbsp; &nbsp; blanket: blanket_name  
 >&nbsp; &nbsp; enrichment: 1.50  
 >&nbsp; &nbsp; hm_loading: 1000  
-
-# **Rod Options Block**
-The 'rod_options' block provides information regarding the user defined fuel pins used in assembly lattice  
-optimizations.  
-
-To run lattice optimizations, the user must have access to a lattice physics solver and ENDFs. Currently only  
-Polaris is supported in MIDAS.
-
-TODO complete this section
 
 
 # **Decision Variables Block** 
@@ -821,11 +825,12 @@ a previous batch as shown in the example.
 >&nbsp; &nbsp; &nbsp; type: less_than_variable  
 >&nbsp; &nbsp; &nbsp; value: batch_0  
 
-# **Code Data Block**
-The code data block is used to provide MIDAS with information needed to run the physics simulator that is utilized   
-during the optimization. Any code specific information that is not provided in the 'decision_variable' or 'options'  
-blocks will be provided here.  
+# **Calculation Block**
+The 'calculation' block is used to provide MIDAS with information needed to run the physics simulator that is  
+utilized  during the optimization. Any code specific information that is not provided in the 'decision_variable'  
+or 'options' blocks will be provided here.  
 
+The calculation block cannot be initialized with 'calculation' and instead must be initialized for a specific code.  
 To specify which code the information is relevant to, the user must initialize the block as 'code_data' where 'code'  
 is replaced by the specific simulator name. block initializations that are currently supported by MIDAS are listed  
 below:  
