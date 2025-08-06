@@ -460,7 +460,7 @@ TODO...
 >    
 
 **-Notes-**  
->  
+>N/A  
 
 **-Input Example-**  
 >  
@@ -577,6 +577,7 @@ the float option as the percentage of the population which are elite individuals
 >0   
 
 **-Notes-**  
+>N/A  
 
 **-Input Example-**  
 >algorithm:  
@@ -718,9 +719,9 @@ loading must be provided in kilograms.
 >None
 
 **-Notes-**  
-The type of a fuel correlates to the assembly definition within the simulator. For instance if the type is '10' and  
-PARCS is the core simulator of choice, then '10' will be used to define the assembly which contains the associated  
-fuel within PARCS.
+>The type of a fuel correlates to the assembly definition within the simulator. For instance if the type is '10' and  
+>PARCS is the core simulator of choice, then '10' will be used to define the assembly which contains the associated  
+>fuel within PARCS.
 
 **-Input Example-**  
 >assembly_options:  
@@ -766,7 +767,7 @@ elements.
 >None
 
 **-Notes-**  
-The value setting in the constraints should always be the full core value regardless of the defined symmetry.  
+>The value setting in the constraints should always be the full core value regardless of the defined symmetry.  
 
 **-Input Example-**  
 >decision_variables:  
@@ -811,6 +812,7 @@ a previous batch as shown in the example.
 >None
 
 **-Notes-**  
+>N/A  
 
 **-Input Example-**  
 >decision_variables:  
@@ -858,3 +860,21 @@ below:
 * 'nucale_data'  
 
 Note that when utilizing PARCS-TRACE coupled simulations, a 'parcs_data' and a 'trace_data' block is required.  
+
+## _core\_type (parcs_data)_
+The optimizer option specifies the type of core which is being be optimized for loading pattern optimizations. This  
+informs MIDAS on how to handle core symmetries.  
+
+**-Options-**  
+>PWR  
+>BWR  
+
+**-Default-**
+>PWR  
+
+**-Notes-**  
+>N/A  
+
+**-Input Example-**  
+>parcs_data:  
+>&nbsp; core\_type: BWR  
