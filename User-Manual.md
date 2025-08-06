@@ -965,3 +965,38 @@ simulator.
 **-Input Example-**  
 >parcs_data:  
 >&nbsp; core\_symmetry: quarter  
+
+## _xs\_library\_path (parcs_data)_
+This setting specifies the path to the cross-section library to be used by the selected core simulator. The path  
+provided must be the path relative to the location of the constructed input file.  
+
+**-Options-**  
+>strings  
+
+**-Default-**  
+>./  
+
+**-Notes-**  
+>N/A  
+
+**-Input Example-**  
+>parcs_data:  
+>&nbsp; xs\_library\_path: ../../LIBRARY  
+
+## _xs\_extension (parcs_data)_
+This setting specifies the extension of the cross-section libraries used. The type of extension is dependent on  
+the core simulator used in the optimization.    
+
+**-Options-**  
+>strings  
+
+**-Default-**  
+>''  
+
+**-Notes-**  
+>N/A  
+
+**-Input Example-**  
+>parcs_data:  
+>&nbsp; xs\_extension: PMAXS  
+
