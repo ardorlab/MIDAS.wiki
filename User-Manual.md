@@ -862,8 +862,8 @@ below:
 Note that when utilizing PARCS-TRACE coupled simulations, a 'parcs_data' and a 'trace_data' block is required.  
 
 ## _core\_type (parcs_data)_
-The optimizer option specifies the type of core which is being be optimized for loading pattern optimizations. This  
-informs MIDAS on how to handle core symmetries.  
+The core_type option specifies the type of core which is being be optimized for loading pattern optimizations.  
+This informs MIDAS on how to handle core symmetries.  
 
 **-Options-**  
 >PWR  
@@ -878,3 +878,90 @@ informs MIDAS on how to handle core symmetries.
 **-Input Example-**  
 >parcs_data:  
 >&nbsp; core\_type: BWR  
+
+## _exec\_walltime (parcs_data)_
+The executive walltime setting specifies the expected duration (in seconds) of a solution evaluation using the  
+user specified code/simulator. When running MIDAS, it is best practice to overestimate the executive walltime.  
+
+**-Options-**  
+>integers  
+
+**-Default-**  
+>600  
+
+**-Notes-**  
+>N/A  
+
+**-Input Example-**  
+>parcs_data:  
+>&nbsp; exec\_walltime: 100  
+
+## _num\_rows (parcs_data)_
+This setting specifies the number of rows in the generated loading patterns. This setting must always be the  
+full core value regardless of solution symmetries.  
+
+**-Options-**  
+>integers  
+
+**-Default-**  
+>17  
+
+**-Notes-**  
+>N/A  
+
+**-Input Example-**  
+>parcs_data:  
+>&nbsp; num\_rows: 17  
+
+## _num\_cols (parcs_data)_
+This setting specifies the number of columns in the generated loading patterns. This setting must always be the  
+full core value regardless of solution symmetries.  
+
+**-Options-**  
+>integers  
+
+**-Default-**  
+>17  
+
+**-Notes-**  
+>N/A  
+
+**-Input Example-**  
+>parcs_data:  
+>&nbsp; num\_cols: 17  
+
+## _number\_assemblies (parcs_data)_
+This setting specifies the total number of assemblies in the generated loading patterns. This setting must always  
+be the full core value regardless of solution symmetries. The 'number\_assemblies' along with 'num\_cols' and  
+'num\_rows' allows MIDAS to construct the core shape based on standard LWR cores.
+
+**-Options-**  
+>integers  
+
+**-Default-**  
+>193  
+
+**-Notes-**  
+>N/A  
+
+**-Input Example-**  
+>parcs_data:  
+>&nbsp; num\_cols: 193  
+
+## _core\_symmetry (parcs_data)_
+This setting specifies the core symmetry used when MIDAS constructs the input file for the user selected core  
+simulator. 
+
+**-Options-**  
+>full  
+>quarter  
+
+**-Default-**  
+>full  
+
+**-Notes-**  
+>N/A  
+
+**-Input Example-**  
+>parcs_data:  
+>&nbsp; core\_symmetry: quarter  
