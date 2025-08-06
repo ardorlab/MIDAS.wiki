@@ -450,7 +450,7 @@ TODO... check valid
 >&nbsp; &nbsp; method: tournament  
 
 
-## _reproducer_
+## _reproducer (GA)_
 TODO...
 
 **-Options-**  
