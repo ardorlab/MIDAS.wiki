@@ -1004,3 +1004,52 @@ libraries used. The type of extension is dependent on the core simulator used in
 >parcs_data:  
 >&nbsp; xs\_extension: PMAXS  
 
+## _power_
+This setting is used in the 'parcs_data' initialization and specifies the core thermal power.  
+
+**-Options-**  
+>floats  
+
+**-Default-**  
+>3800.0  
+
+**-Notes-**  
+>The user must be careful to ensure that the appropriate units are used for the simulator and the value  
+>is correct for symmetry specified in the 'core_symmetry' setting.  
+
+**-Input Example-**  
+>parcs_data:  
+>&nbsp; power: 4500.0  
+
+## _flow_
+This setting is used in the 'parcs_data' initialization and specifies the core mass flow rate.      
+
+**-Options-**  
+>floats  
+
+**-Default-**  
+>18231.89  
+
+**-Notes-**  
+>The user must be careful to ensure that the appropriate units are used for the simulator and the value  
+>is correct for symmetry specified in the 'core_symmetry' setting.  
+
+**-Input Example-**  
+>parcs_data:  
+>&nbsp; flow: 10000.0  
+
+## _inlet\_temperature_
+This setting is used in the 'parcs_data' initialization and specifies the coolant inlet temperature.      
+
+**-Options-**  
+>floats  
+
+**-Default-**  
+>565.0  
+
+**-Notes-**  
+>N/A
+
+**-Input Example-**  
+>parcs_data:  
+>&nbsp; inlet_temperature: 565.0  
