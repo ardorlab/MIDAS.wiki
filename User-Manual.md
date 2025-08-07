@@ -1053,3 +1053,92 @@ This setting is used in the 'parcs_data' initialization and specifies the coolan
 **-Input Example-**  
 >parcs_data:  
 >&nbsp; inlet_temperature: 565.0  
+
+## _th\_fdbk_
+This setting is used in the 'parcs_data' initialization and is used to enable or disable PARCS' internal  
+thermal hydraulic solver. The TH solver used is the simple mass/energy solver internal to PARCS.     
+
+**-Options-**  
+>True  
+>False  
+
+**-Default-**  
+>True  
+
+**-Notes-**  
+>N/A  
+
+**-Input Example-**  
+>parcs_data:  
+>&nbsp; th_fdbk: True  
+
+## _pin\_power\_recon_
+This setting is used in the 'parcs_data' initialization and is used to enable or disable PARCS' pin  
+power reconstruction functionality.     
+
+**-Options-**  
+>True  
+>False  
+
+**-Default-**  
+>True  
+
+**-Notes-**  
+>N/A  
+
+**-Input Example-**  
+>parcs_data:  
+>&nbsp; pin_power_recon: True  
+
+## _num\_axial\_nodes_
+This setting is used in the 'parcs_data' initialization and is used to tell MIDAS the number of axial  
+nodes to define when constructing a PARCS input file. The number of nodes should include the main fuel  
+region of the assembly as well as the blankets and reflector regions.      
+
+**-Options-**  
+>integers  
+
+**-Default-**  
+>19  
+
+**-Notes-**  
+>N/A  
+
+**-Input Example-**  
+>parcs_data:  
+>&nbsp; num_axial_nodes: 19  
+
+## _axial\_nodes_
+This setting is used in the 'parcs_data' initialization and is used to define the axial lengrh (cm) of  
+the axial nodes. Users must present the axial nodes using a comman separated string where each element  
+is the axial length of the corresponding node, and the number of nodes must be equal to the value of 
+'num_axial_nodes'. The first and last elements will correspond to the reflector regions of the assembly,  
+the second and second to last elemets will correspond to the blanket regions of the assembly, and  
+everything in between will corrspond to the main fuel region.     
+
+The below example defines an assembly with 5 nodes where the reflectors are 10cm long, the blankets are  
+20cm long, and the main fuel region is 100cm long.  
+
+10.0, 20.0, 100.0, 20.0, 10.0
+
+A shorthand for repeated strings can be utilized using N*L. Where N (integer) is the number of repeated  
+nodes and L is the length of the node (cm). The below example defines an assembly with 14 nodes where  
+the main fuel region is divided into 10 nodes of 10cm.  
+
+10.0, 20.0, 10*10.0, 20.0, 10.0 
+
+TODO I believe the default may not work. check
+
+**-Options-**  
+>strings  
+
+**-Default-**  
+>[16.12, "15*25.739", 16.12]  
+
+**-Notes-**  
+>N/A  
+
+**-Input Example-**  
+>parcs_data:  
+>&nbsp; axial_nodes: 16.12, 20.32, 15*25.739, 20.32, 16.12  
+
