@@ -862,9 +862,9 @@ below:
 
 Note that when utilizing PARCS-TRACE coupled simulations, a 'parcs_data' and a 'trace_data' block is required.  
 
-## _core\_type (parcs_data)_
-The core_type option specifies the type of core which is being be optimized for loading pattern optimizations.  
-This informs MIDAS on how to handle core symmetries.  
+## _core\_type_
+The core_type option is used in the 'parcs_data' initialization and specifies the type of core which is being  
+be optimized for loading pattern optimizations. This informs MIDAS on how to handle core symmetries.  
 
 **-Options-**  
 >PWR  
@@ -880,9 +880,10 @@ This informs MIDAS on how to handle core symmetries.
 >parcs_data:  
 >&nbsp; core\_type: BWR  
 
-## _exec\_walltime (parcs_data)_
-The executive walltime setting specifies the expected duration (in seconds) of a solution evaluation using the  
-user specified code/simulator. When running MIDAS, it is best practice to overestimate the executive walltime.  
+## _exec\_walltime_
+The executive walltime setting option is used in the 'parcs_data' initialization and specifies the expected  
+duration (in seconds) of a solution evaluation using the user specified code/simulator. When running MIDAS,  
+it is best practice to overestimate the executive walltime.  
 
 **-Options-**  
 >integers  
@@ -897,9 +898,9 @@ user specified code/simulator. When running MIDAS, it is best practice to overes
 >parcs_data:  
 >&nbsp; exec\_walltime: 100  
 
-## _num\_rows (parcs_data)_
-This setting specifies the number of rows in the generated loading patterns. This setting must always be the  
-full core value regardless of solution symmetries.  
+## _num\_rows_
+This setting option is used in the 'parcs_data' initialization and specifies the number of rows in the  
+generated loading patterns. This setting must always be the full core value regardless of solution symmetries.  
 
 **-Options-**  
 >integers  
@@ -914,9 +915,9 @@ full core value regardless of solution symmetries.
 >parcs_data:  
 >&nbsp; num\_rows: 17  
 
-## _num\_cols (parcs_data)_
-This setting specifies the number of columns in the generated loading patterns. This setting must always be the  
-full core value regardless of solution symmetries.  
+## _num\_cols_
+This setting is used in the 'parcs_data' initialization and specifies the number of columns in the generated  
+loading patterns. This setting must always be the full core value regardless of solution symmetries.  
 
 **-Options-**  
 >integers  
@@ -931,10 +932,11 @@ full core value regardless of solution symmetries.
 >parcs_data:  
 >&nbsp; num\_cols: 17  
 
-## _number\_assemblies (parcs_data)_
-This setting specifies the total number of assemblies in the generated loading patterns. This setting must always  
-be the full core value regardless of solution symmetries. The 'number\_assemblies' along with 'num\_cols' and  
-'num\_rows' allows MIDAS to construct the core shape based on standard LWR cores.
+## _number\_assemblies_
+This setting is used in the 'parcs_data' initialization and specifies the total number of assemblies in the  
+generated loading patterns. This setting must always be the full core value regardless of solution symmetries.  
+The 'number\_assemblies' along with 'num\_cols' and 'num\_rows' allows MIDAS to construct the core shape  
+based on standard LWR cores.
 
 **-Options-**  
 >integers  
@@ -949,9 +951,9 @@ be the full core value regardless of solution symmetries. The 'number\_assemblie
 >parcs_data:  
 >&nbsp; num\_cols: 193  
 
-## _core\_symmetry (parcs_data)_
-This setting specifies the core symmetry used when MIDAS constructs the input file for the user selected core  
-simulator. 
+## _core\_symmetry_
+This setting is used in the 'parcs_data' initialization and specifies the core symmetry used when MIDAS  
+constructs the input file for the user selected core simulator. 
 
 **-Options-**  
 >full  
@@ -967,9 +969,10 @@ simulator.
 >parcs_data:  
 >&nbsp; core\_symmetry: quarter  
 
-## _xs\_library\_path (parcs_data)_
-This setting specifies the path to the cross-section library to be used by the selected core simulator. The path  
-provided must be the path relative to the location of the constructed input file.  
+## _xs\_library\_path_
+This setting is used in the 'parcs_data' initialization and specifies the path to the cross-section library  
+to be used by the selected core simulator. The path provided must be the path relative to the location of  
+the constructed input file.  
 
 **-Options-**  
 >strings  
@@ -984,9 +987,9 @@ provided must be the path relative to the location of the constructed input file
 >parcs_data:  
 >&nbsp; xs\_library\_path: ../../LIBRARY  
 
-## _xs\_extension (parcs_data)_
-This setting specifies the extension of the cross-section libraries used. The type of extension is dependent on  
-the core simulator used in the optimization.    
+## _xs\_extension_
+This setting is used in the 'parcs_data' initialization and specifies the extension of the cross-section  
+libraries used. The type of extension is dependent on the core simulator used in the optimization.    
 
 **-Options-**  
 >strings  
