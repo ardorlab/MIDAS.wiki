@@ -1142,3 +1142,41 @@ TODO I believe the default may not work. check
 >parcs_data:  
 >&nbsp; axial_nodes: 16.12, 20.32, 15*25.739, 20.32, 16.12  
 
+
+## _boc\_core\_exposure_
+This setting is used in the 'parcs_data' initialization and is used to tell MIDAS the begining of  
+cycle core exposure (MWD/MTU) used when constucting the PARCS input files.  
+
+**-Options-**  
+>floats  
+
+**-Default-**  
+>0.0  
+
+**-Notes-**  
+>N/A  
+
+**-Input Example-**  
+>parcs_data:  
+>&nbsp; boc_core_exposure: 0.0  
+
+## _depletion\_steps_
+This setting is used in the 'parcs_data' initialization and is used to tell MIDAS the number of  
+depletion steps and the duration of each step in days. Users must present the depeltion steps  
+using a comman separated string simimlar to the 'axial_nodes' setting. The shorthand for repeated  
+strings can be utilized similar to the 'axial_nodes' setting.  
+
+TODO I believe the default may not work. check  
+
+**-Options-**  
+>strings  
+
+**-Default-**  
+>[1, 1, 30, 30, 30, 30, 30, 30]  
+
+**-Notes-**  
+>N/A  
+
+**-Input Example-**  
+>parcs_data:  
+>&nbsp; depletion_steps: 1, 1, 2\*14, 3\*30, 4\*60, 2\*120, 100  
