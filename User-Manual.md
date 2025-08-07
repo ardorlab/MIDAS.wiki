@@ -610,10 +610,10 @@ the user must have access to a lattice physics solver and ENDFs. Currently only 
 TODO fill out lattice optimization options.  
 
 
-## _reflectors (assembly_options)_
-This setting allows the user to define reflectors in the core geometry. The type of reflectors that can be defined  
-using this setting includes radial and axial reflectors, or the reflector type can be set to 'all' to allow one  
-cross-section file to be used for all reflectors in the geometry.  
+## _reflectors_
+This setting is unique to the 'assembly_options' initialization and allows the user to define reflectors in the core   
+geometry. The type of reflectors that can be defined using this setting includes radial and axial reflectors, or  
+the reflector type can be set to 'all' to allow one cross-section file to be used for all reflectors in the geometry.  
 
 When defining the reflectors, the user must define the reflector name, type of reflector, and the associated files  
 (serial). When constructing input files for the core simulator, MIDAS will define one node for the top and bottom  
@@ -657,10 +657,10 @@ or
 >&nbsp; &nbsp; &nbsp; refl_type: bot  
 >&nbsp; &nbsp; &nbsp; serial: bot_refl_file  
 
-## _blankets (assembly_options)_
-This setting allows the user to define axial blankets in the defined assemblies. Axial blankets occupy one node  
-(TODO: confirm this) on the top and bottom of the assembly geometry between the axial reflectors and the main fuel  
-region.  
+## _blankets_
+This setting is unique to the 'assembly_options' initialization and allows the user to define axial blankets in  
+the defined assemblies. Axial blankets occupy one node (TODO: confirm this) on the top and bottom of the assembly  
+geometry between the axial reflectors and the main fuel region.  
 
 When defining the blankets, the user must define the blanket name and the associated cross-section file name  
 (serial). Optionally, the enrichment and heavy metal loading of the blanket may be defined here if needed for  
@@ -691,9 +691,9 @@ metal loading must be provided in kilograms.
 >&nbsp; &nbsp; &nbsp; enrichment: 1.50  
 >&nbsp; &nbsp; &nbsp; hm_loading: 1000  
 
-## _fuel (assembly_options)_
-This setting allows the user to define the main fuel region in the defined assemblies. MIDAS currently only  
-allows for one fuel region per assembly (apart from blankets and reflectors).  
+## _fuel_
+This setting is unique to the 'assembly_options' initialization and allows the user to define the main fuel region of  
+the defined assemblies. MIDAS currently only allows for one fuel region per assembly (apart from blankets and reflectors).  
 
 When defining the fuel region, the user must define the fuel name, the fuel type (how the assembly is represented  
 in the core simulator), and the associated cross-section file name (serial). Optionally, defined blankets can be  
@@ -738,9 +738,10 @@ loading must be provided in kilograms.
 The 'decision_variables' block is used to provide MIDAS with information regarding the decision variables and  
 the solution space of the problem being solved.  
  
-## _parameters (Loading Pattern Optimization)_
-This setting allows the user to define the valid locations in which a defined assembly can be placed within the  
-core geometry and the maximum number of each assembly type within the loading pattern.
+## _parameters_
+This setting is used for loading pattern optimizations and allows the user to define the valid locations in  
+which a defined assembly can be placed within the core geometry and the maximum number of each assembly type  
+within the loading pattern.
 
 When defining the parameters for a particular assembly type, the name of the parameter must be the same as the  
 assembly type of interest. Location maps are provided by the user as a list where 0 represents an invalid  
@@ -786,12 +787,12 @@ elements.
 >&nbsp; &nbsp; &nbsp; &nbsp; type: max_quantity  
 >&nbsp; &nbsp; &nbsp; &nbsp; value: 100  
 
-## _batches (Loading Pattern Optimization / equilibrium core)_
-This setting allows the user to define the fuel batches used by MIDAS when constructing equilibrium cores. This  
-setting is required for equilibrium core optimizations and single cycle optimizations but not for fresh fuel core  
-optimizations. When defining a batch, the user must provide a location map along with the maximum number of  
-assemblies in the batch. A unique entry must be made for each batch and the name of said batch must be 'batch n'  
-where n is an integer.
+## _batches_
+This setting is used for equilibrium core loading pattern optimizations and allows the user to define the fuel  
+batches used by MIDAS when constructing equilibrium cores. This setting is required for equilibrium core  
+optimizations and single cycle optimizations but not for fresh fuel core optimizations. When defining a batch,  
+the user must provide a location map along with the maximum number of assemblies in the batch. A unique entry  
+must be made for each batch and the name of said batch must be 'batch n' where n is an integer.
 
 When entering the number of assemblies per batch, the user can either give an integer or point to a value from  
 a previous batch as shown in the example.
