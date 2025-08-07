@@ -1111,10 +1111,10 @@ region of the assembly as well as the blankets and reflector regions.
 ## _axial\_nodes_
 This setting is used in the 'parcs_data' initialization and is used to define the axial lengrh (cm) of  
 the axial nodes. Users must present the axial nodes using a comman separated string where each element  
-is the axial length of the corresponding node, and the number of nodes must be equal to the value of 
+is the axial length of the corresponding node, and the number of nodes must be equal to the value of  
 'num_axial_nodes'. The first and last elements will correspond to the reflector regions of the assembly,  
 the second and second to last elemets will correspond to the blanket regions of the assembly, and  
-everything in between will corrspond to the main fuel region.     
+everything in between will corrspond to the main fuel region.  
 
 The below example defines an assembly with 5 nodes where the reflectors are 10cm long, the blankets are  
 20cm long, and the main fuel region is 100cm long.  
