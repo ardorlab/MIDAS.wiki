@@ -570,8 +570,8 @@ in each generation, or the user can define the number of elites using a float be
 the float option as the percentage of the population which are elite individuals.
 
 **-Options-**  
->floats
->integers
+>floats  
+>integers  
 
 **-Default-**  
 >0   
