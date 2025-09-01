@@ -18,6 +18,7 @@ The optimizer option specifies the optimization method.
 **-Options-**  
 >genetic_algorithm  
 >bayesian_optimization  
+>simulated_annealing  
 
 **-Default-**
 >genetic_algorithm  
