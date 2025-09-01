@@ -220,7 +220,8 @@ on the available inventory of fuel assemblies. A typical target variable for thi
 and examples of design constraints would be power peaking factors and maximum boron concentration.  
 
 ## _population\_size_
-This setting allows the user to define the number of individuals generated in a given generation.  
+This setting allows the user to define the number of individuals generated in a given generation. When running  
+a simulatted annealing optimization, the population\_size is overridden and set to 1.  
 
 **-Options-**  
 >integers  
@@ -237,7 +238,8 @@ This setting allows the user to define the number of individuals generated in a 
 
 
 ## _number\_of\_generations_
-This setting allows the user to define the number of generations in the optimization.  
+This setting allows the user to define the number of generations in the optimization. The number of generations  
+informs the number of iterations for all of the optimization algorithms including SA and BO.   
 
 The 'calculate\_from\_genes' option allows MIDAS to... TODO
 
