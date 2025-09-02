@@ -645,6 +645,24 @@ This setting allows the user to define the intial temperature used in a SA optim
 >algorithm:  
 >&nbsp; temperature: 50  
 
+## _perturbation_type (SA)_
+This setting allows the user to define how individuals are perturbed in the simulated annealing optimizer. "Mutate by  
+gene" will randomly select a gene index within the chromosome and randomly change the gene at that position into  
+one of the other available gene options. The perturbation method is the same as GAs mutations. 
+
+**-Options-**  
+>perturb_by_gene  
+
+**-Default-**  
+>perturb_by_gene  
+
+**-Notes-**  
+>N/A  
+
+**-Input Example-**  
+>algorithm:  
+>&nbsp; perturbation_type: perturb_by_gene  
+
 # **Options Block**
 The options block provides MIDAS with information regarding the user defined genes which can be utilized during  
 the optimizations.  
