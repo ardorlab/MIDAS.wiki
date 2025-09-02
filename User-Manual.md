@@ -591,6 +591,44 @@ or
 >algorithm:  
 >&nbsp; elites: 0.5  
 
+## _cooling\_schedule (SA)_
+This setting allows the user to define the cooling schedule utilized by the simulated annealing optimizer. The  
+cooling schedule updates the temperature value after each iteration of SA. The equations used for the respective  
+cooling schedules are as follows: 
+
+exponential_decrease:  
+
+$$
+  T_{g} = T_{g-1} * \alpha
+$$
+
+linear_update:  
+
+$$
+  T_{g} = T_{0} + \frac{T_{0}}{total \\ generations} \times (current \\ generation + 1)
+$$
+
+log_update:  
+
+$$
+  T_{g} = \frac{T_0}{log_{10}(2+current \\ generation)}
+$$
+
+**-Options-**  
+>exponential_decrease  
+>linear_update  
+>log_update    
+
+**-Default-**  
+>exponential_decrease  
+
+**-Notes-**  
+>N/A  
+
+**-Input Example-**  
+>algorithm:  
+>&nbsp; cooling_schedule: exponential_decrease  
+
 # **Options Block**
 The options block provides MIDAS with information regarding the user defined genes which can be utilized during  
 the optimizations.  
