@@ -1130,22 +1130,54 @@ This setting is used in the 'parcs_data' initialization and specifies the coolan
 >&nbsp; inlet_temperature: 565.0  
 
 ## _th\_fdbk_
-This setting is used in the 'parcs_data' initialization and is used to enable or disable PARCS' internal  
-thermal hydraulic solver. The TH solver used is the simple mass/energy solver internal to PARCS.     
+This setting is used in the 'parcs_data' initialization and is used to enable or disable thermal hydraulic  
+feedback in the PARCS solver. There are two options available to the user, PARCS' internal feedback  
+solver and PATHS which is external to PARCS but is part of the PARCS package. When using PATHS the  
+user must provide the location of the PATHS input file. MIDAS does not reconstruct the PATHS input  
+file and instead points to the provided input file. It is up to the user to ensure that the PATHS input  
+is correct.  
+
+If apply is set to 'False' no feedback is included to the calculation. If apply is set to 'True' and loc  
+is not provided, or is given as 'None', the PARCS internal solver is used.  If apply is set to 'True' and  
+loc is provided Paths will be used as the TH feedback solver.  
 
 **-Options-**  
->True  
->False  
+>apply:  
+>&nbsp; True   
+>&nbsp; False   
+>loc:  
+>&nbsp; strings  
+>&nbsp; None  
 
 **-Default-**  
->True  
+>apply:  
+>&nbsp; True   
+>loc:  
+>&nbsp; None    
 
 **-Notes-**  
 >N/A  
 
 **-Input Example-**  
 >parcs_data:  
->&nbsp; th_fdbk: True  
+>&nbsp; th_fdbk:  
+>&nbsp; &nbsp; apply: False  
+>&nbsp; &nbsp; loc: None  
+
+or  
+
+>parcs_data:  
+>&nbsp; th_fdbk:  
+>&nbsp; &nbsp; apply: False  
+>&nbsp; &nbsp; loc: None  
+
+or  
+
+>parcs_data:  
+>&nbsp; th_fdbk:  
+>&nbsp; &nbsp; apply: False  
+>&nbsp; &nbsp; loc: ./directory/paths.inp  
+
 
 ## _pin\_power\_recon_
 This setting is used in the 'parcs_data' initialization and is used to enable or disable PARCS' pin  
