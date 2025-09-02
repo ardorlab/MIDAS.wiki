@@ -623,11 +623,27 @@ $$
 >exponential_decrease  
 
 **-Notes-**  
->N/A  
+>alpha is currently hard coded to 0.95. This will be updated in a future release.    
 
 **-Input Example-**  
 >algorithm:  
 >&nbsp; cooling_schedule: exponential_decrease  
+
+## _temperature (SA)_
+This setting allows the user to define the intial temperature used in a SA optimization.  
+
+**-Options-**  
+>floats  
+
+**-Default-**  
+>100  
+
+**-Notes-**  
+>N/A  
+
+**-Input Example-**  
+>algorithm:  
+>&nbsp; temperature: 50  
 
 # **Options Block**
 The options block provides MIDAS with information regarding the user defined genes which can be utilized during  
