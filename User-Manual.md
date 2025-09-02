@@ -70,6 +70,60 @@ The calc type option specifies the type of optimization problem to be conducted 
 >general:  
 >&nbsp; calc_type: single_cycle
 
+## _input\_template_
+This option is only available for PARCS343 calculations and currently only supports single cycle  
+optimizations.   
+
+This option allows the user to provide a template input file for PARCS343 optimizations. This gives the  
+users the ability to run any PARCS343 related optimization they wish even if MIDAS is unable to handle  
+the specific calculation type. Minimal edits are made to the template file except for when writing the  
+core configuration or when updating the th_fdbk option. The th_fdbk option should be provided in the  
+YAML file regardless if a template is used. All other information regarding the problem being solved that  
+has been provided in the YAML file is ignored. IT IS UP TO THE USER TO ENSURE THAT THE TEMPLATE HAS  
+BEEN SET UP CORRECTLY.  
+
+To set up the template file for an optimization the core map which is usually provided under the  
+'RAD_CONF' flag in PARCS should be left blank. At least one line should be left between the 'RAD_CONF'  
+flag and the next flag in the input.  An example is shown below: 
+
+"""  
+GEOM  
+...  
+&nbsp; RAD_CONF  
+
+&nbsp;  assy_type ...  
+"""  
+
+
+**-Options-**  
+>apply:  
+>&nbsp; True   
+>&nbsp; False   
+>loc:  
+>&nbsp; strings  
+
+**-Default-**  
+>apply:  
+>&nbsp; False   
+>loc:  
+>&nbsp; ''  
+
+**-Notes-**  
+>MIDAS checks for basic PARCS input rewuirements but does not check the accuracy of the PARCS input.    
+
+**-Input Example-**  
+>general:  
+>&nbsp; input_template:  
+>&nbsp; &nbsp; apply: False   
+
+or  
+
+>general:  
+>&nbsp; input_template:  
+>&nbsp; &nbsp; apply: True  
+>&nbsp; &nbsp; loc: ./directory/template.inp  
+
+
 ## _results\_directory\_name_
 This setting specifies the directory for storing output files created by external softwares during the optimization.  
 Within the results directory, secondary directories will be created which correspond to specific individuals.  
@@ -1134,8 +1188,8 @@ This setting is used in the 'parcs_data' initialization and is used to enable or
 feedback in the PARCS solver. There are two options available to the user, PARCS' internal feedback  
 solver and PATHS which is external to PARCS but is part of the PARCS package. When using PATHS the  
 user must provide the location of the PATHS input file. MIDAS does not reconstruct the PATHS input  
-file and instead points to the provided input file. It is up to the user to ensure that the PATHS input  
-is correct.  
+file and instead points to the provided input file. IT IS UP TO THE USER TO ENSURE THAT THE PATHS  
+INPUT IS CORRECT.  
 
 If apply is set to 'False' no feedback is included to the calculation. If apply is set to 'True' and loc  
 is not provided, or is given as 'None', the PARCS internal solver is used.  If apply is set to 'True' and  
