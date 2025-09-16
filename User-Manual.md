@@ -645,6 +645,22 @@ or
 >algorithm:  
 >&nbsp; elites: 0.5  
 
+## _temperature (SA)_
+This setting allows the user to define the intial temperature used in a SA optimization.  
+
+**-Options-**  
+>floats  
+
+**-Default-**  
+>100  
+
+**-Notes-**  
+>N/A  
+
+**-Input Example-**  
+>algorithm:  
+>&nbsp; temperature: 50  
+
 ## _cooling\_schedule (SA)_
 This setting allows the user to define the cooling schedule utilized by the simulated annealing optimizer. The  
 cooling schedule updates the temperature value after each iteration of SA. The equations used for the respective  
@@ -676,46 +692,54 @@ $$
 **-Default-**  
 >exponential_decrease  
 
-**-Notes-**  
->alpha is currently hard coded to 0.95. This will be updated in a future release.    
+**-Notes-**     
 
 **-Input Example-**  
 >algorithm:  
 >&nbsp; cooling_schedule: exponential_decrease  
 
-## _temperature (SA)_
-This setting allows the user to define the intial temperature used in a SA optimization.  
+## _update\_factor (SA)_
+This setting allows the user to define the update factor, $$\alpha$$, used in the 'exponential_decrease' cooling schedule.  
 
 **-Options-**  
->floats  
+>floats (1.0 > $$\alpha$$ > 0.0)  
 
 **-Default-**  
->100  
+>0.95  
 
 **-Notes-**  
 >N/A  
 
 **-Input Example-**  
 >algorithm:  
->&nbsp; temperature: 50  
+>&nbsp; update_factor: 0.95  
 
 ## _perturbation_type (SA)_
-This setting allows the user to define how individuals are perturbed in the simulated annealing optimizer. "Mutate by  
-gene" will randomly select a gene index within the chromosome and randomly change the gene at that position into  
-one of the other available gene options. The perturbation method is the same as GAs mutations. 
+This setting allows the user to define how individuals are perturbed in the simulated annealing optimizer.  
+"perturb_by_gene" will randomly select a gene index within the chromosome and randomly change the gene at that  
+position into one of the other available gene options. The perturbation method works in the same as fassion as  
+GAs mutations. 
 
 **-Options-**  
->perturb_by_gene  
+>method:  
+>&nbsp; perturb_by_genes  
+>num_perturbations:  
+>&nbsp; integers  
 
 **-Default-**  
->perturb_by_gene  
+>method:  
+>&nbsp; perturb_by_genes  
+>num_perturbations:  
+>&nbsp; 1  
 
 **-Notes-**  
 >N/A  
 
 **-Input Example-**  
 >algorithm:  
->&nbsp; perturbation_type: perturb_by_gene  
+>&nbsp; perturbation_type:  
+>&nbsp; &nbsp; method: perturb_by_gene  
+>&nbsp; &nbsp; num_perturbations: 2  
 
 # **Options Block**
 The options block provides MIDAS with information regarding the user defined genes which can be utilized during  
