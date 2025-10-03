@@ -661,10 +661,12 @@ This setting allows the user to define the intial temperature used in a SA optim
 >algorithm:  
 >&nbsp; temperature: 50  
 
-## _cooling\_schedule (SA)_
-This setting allows the user to define the cooling schedule utilized by the simulated annealing optimizer. The  
-cooling schedule updates the temperature value after each iteration of SA. The equations used for the respective  
-cooling schedules are as follows: 
+## _cooling\_schedule (SA / PSA)_
+This setting allows the user to define the cooling schedule utilized by the simulated annealing and parallel simulated  
+annealing optimizers optimizer. For SA, the cooling schedule updates the temperature value after each iteration. For PSA,  
+the cooling schedule updates the global temperature. Each thread starts its individual optimization from this global  
+temperature and it gets updated with every buffer update. All cooling schedules can be used by both algorithms except for  
+the 'lam' cooling schedule which is specific to PSA. The equations used for the respective cooling schedules are as follows:  
 
 exponential_decrease:  
 
@@ -684,10 +686,15 @@ $$
   T_{g} = \frac{T_0}{log_{10}(2+current \\ generation)}
 $$
 
+lam:  
+Concept for multi-cycle nuclear fuel optimization based on parallel simulated annealing with mixing of states  
+-David J. Kropaczek  
+
 **-Options-**  
 >exponential_decrease  
 >linear_update  
->log_update    
+>log_update  
+>lam  
 
 **-Default-**  
 >exponential_decrease  
