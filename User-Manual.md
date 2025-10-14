@@ -663,10 +663,10 @@ This setting allows the user to define the intial temperature used in a SA optim
 
 ## _cooling\_schedule (SA / PSA)_
 This setting allows the user to define the cooling schedule utilized by the simulated annealing and parallel simulated  
-annealing optimizers optimizer. For SA, the cooling schedule updates the temperature value after each iteration. For PSA,  
-the cooling schedule updates the global temperature. Each thread starts its individual optimization from this global  
-temperature and it gets updated with every buffer update. All cooling schedules can be used by both algorithms except for  
-the 'lam' cooling schedule which is specific to PSA. The equations used for the respective cooling schedules are as follows:  
+annealing optimizers. For SA, the cooling schedule updates the temperature value after each iteration. For PSA, the cooling  
+schedule updates the global temperature. Each thread starts its individual optimization from this global temperature  
+and it gets updated with every buffer update. All cooling schedules can be used by both algorithms except for the 'lam'  
+cooling schedule which is specific to PSA. The equations used for the respective cooling schedules are as follows:  
 
 exponential_decrease:  
 
@@ -747,6 +747,30 @@ GAs mutations.
 >&nbsp; perturbation_type:  
 >&nbsp; &nbsp; method: perturb_by_gene  
 >&nbsp; &nbsp; num_perturbations: 2  
+
+## _secondary\_cooling\_schedule (PSA)_
+This setting allows the user to define the cooling schedule utilized by the individual simulated annealing threads in a  
+parallel simulated annealing optimization. Each thread has a local temperature value, when a SA thread starts each local  
+temperature is set to the global value and the local temperatures decreases throughout the SA execution based on the  
+secondary cooling schedule selected. After a thread completes an SA execution, the local temperatures are reset to the  
+updated global value. All cooling schedules can be used for the secondary cooling schedule except for the 'lam' cooling  
+schedule which is specific for global teperatures in the PSA algorithm.  
+
+**-Options-**  
+>exponential_decrease  
+>linear_update  
+>log_update  
+>none  
+
+**-Default-**  
+>exponential_decrease  
+
+**-Notes-**     
+>N/A  
+
+**-Input Example-**  
+>algorithm:  
+>&nbsp; secondary_cooling_schedule: exponential_decrease 
 
 # **Options Block**
 The options block provides MIDAS with information regarding the user defined genes which can be utilized during  
