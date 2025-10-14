@@ -789,7 +789,26 @@ Concept for multi-cycle nuclear fuel optimization based on parallel simulated an
 
 **-Input Example-**  
 >algorithm:  
->&nbsp; quality_factor: 1.5    
+>&nbsp; quality_factor: 1.5  
+
+## _scaling\_factor (PSA)_
+This setting allows the user to define the scaling factor used in the lam cooling schedule.  
+More information about the scaling factor can be found in:  
+Concept for multi-cycle nuclear fuel optimization based on parallel simulated annealing with mixing of states  
+-David J. Kropaczek  
+
+**-Options-**  
+>floats (2.0 > factor > 1.0)  
+
+**-Default-**  
+>1.5  
+
+**-Notes-**  
+>N/A  
+
+**-Input Example-**  
+>algorithm:  
+>&nbsp; scaling_factor: 1.5  
 
 # **Options Block**
 The options block provides MIDAS with information regarding the user defined genes which can be utilized during  
