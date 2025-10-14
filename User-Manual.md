@@ -217,6 +217,36 @@ a seed is created by the internal python libraries.
 >general:  
 >&nbsp; set_seed: 2025  
 
+## _initial\_population_
+This setting allows the user to provide MIDAS with an initial population of inidividuals as a starting point  
+in the optimization. The user provides all of the solutions in a csv file which contains MIDAS interpretable  
+chromosomes. If the user provides fewer solutions than the population_size the rest of the initial population  
+will be randomly generated.  
+
+The easiest way for a user to provide MIDAS with interpretable chromosomes is to use chromosomes created by  
+MIDAS in previous optimizations and printed in the optimizer_results.csv. Users can also use the  
+solution_to_chromosome tool to convert solutions into MIDAS interpretable chromsomes (coming in a future  
+update).  
+
+When providing chromosomes in a csv file, users should have one chromosme per row starting on the first row  
+and the chromsome should start in the left most cell. No other information should be given in the csv other  
+than the chromosomes themselves. The format of the chromosomes is exactly as they appear in the  
+optimizer_results.csv, and the label for each gene in the chromosome must be defined in the yaml input file. 
+
+**-Options-**  
+>path to csv  
+
+**-Default-**  
+>None 
+
+**-Notes-**  
+>The easiest way for errors to occur when using the functionality is when the user provided chromsomes are  
+>not the correct length for the problem being optimzed.
+
+**-Input Example-**
+>general:  
+>&nbsp; initial_population: ./provided_chromosomes.csv  
+
 ## _debug\_mode_
 Allows MIDAS to run in debug mode. Debug mode will... TODO 
 
