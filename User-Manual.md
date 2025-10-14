@@ -810,6 +810,30 @@ Concept for multi-cycle nuclear fuel optimization based on parallel simulated an
 >algorithm:  
 >&nbsp; scaling_factor: 1.5  
 
+## _buffer\_size (PSA)_
+This setting allows the user to define the size of the buffer used in PSA optimizations. The buffer holds solutions  
+to the optimization problem being solved. When a thread begins a SA execution it selects a solution from the buffer  
+to act as the starting point. The selection process is fitness weighted so individuals in the buffer which have a  
+higher fitness value are more likely to be selected as the starting point. Once all of the threads have completed  
+their execution, the best solutions from the execution are used to update the solutions in the buffer. The solutions  
+in the buffer with the lowest fitness values are replaced with the new solutions, and if one of the SA threads is not  
+able to create a solution with a fitness value higher than the lowest fitness in the buffer than no replacements are  
+made. The maximum number of replacements that can take place in one buffer update is equal to the number of threads  
+(cpus) used in the PSA optimization.
+
+**-Options-**  
+>integers   
+
+**-Default-**  
+>10  
+
+**-Notes-**  
+>N/A  
+
+**-Input Example-**  
+>algorithm:  
+>&nbsp; buffer_size: 15  
+
 # **Options Block**
 The options block provides MIDAS with information regarding the user defined genes which can be utilized during  
 the optimizations.  
