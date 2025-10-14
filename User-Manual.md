@@ -828,7 +828,7 @@ made. The maximum number of replacements that can take place in one buffer updat
 >10  
 
 **-Notes-**  
->N/A  
+>The buffer size replaces the population size when generating the initial population of individuals  
 
 **-Input Example-**  
 >algorithm:  
