@@ -770,7 +770,26 @@ schedule which is specific for global teperatures in the PSA algorithm.
 
 **-Input Example-**  
 >algorithm:  
->&nbsp; secondary_cooling_schedule: exponential_decrease 
+>&nbsp; secondary_cooling_schedule: exponential_decrease  
+
+## _quality\_factor (PSA)_
+This setting allows the user to define the quality factor used in the lam cooling schedule.  
+More information about the quality factor can be found in:  
+Concept for multi-cycle nuclear fuel optimization based on parallel simulated annealing with mixing of states  
+-David J. Kropaczek  
+
+**-Options-**  
+>floats (2.0 > factor > 1.0)  
+
+**-Default-**  
+>1.1  
+
+**-Notes-**  
+>N/A  
+
+**-Input Example-**  
+>algorithm:  
+>&nbsp; quality_factor: 1.5    
 
 # **Options Block**
 The options block provides MIDAS with information regarding the user defined genes which can be utilized during  
