@@ -721,7 +721,7 @@ This setting allows the user to define the update factor, $$\alpha$$, used in th
 >algorithm:  
 >&nbsp; update_factor: 0.95  
 
-## _perturbation_type (SA)_
+## _perturbation_type (SA / PSA)_
 This setting allows the user to define how individuals are perturbed in the simulated annealing optimizer.  
 "perturb_by_gene" will randomly select a gene index within the chromosome and randomly change the gene at that  
 position into one of the other available gene options. The perturbation method works in the same as fassion as  
