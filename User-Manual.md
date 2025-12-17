@@ -186,8 +186,12 @@ TODO describe what types of plots are created.
 >&nbsp; statistics_plots: True  
 
 ## _convergence\_plots_
-This setting instructs MIDAS to create 2D convergence plots.  
-TODO describe what types of plots are created.  
+This setting instructs MIDAS to create a 2D convergence plot.  
+The convergence plot shows the fitness of the best performing individual up to a certain generation over the full  
+optimization.  
+
+If the best fitness value per generation up to generation 4 is 1, 4, 2, 12, 15 then the the convergence plot will  
+show 1, 4, 4, 12, 15.
 
 **-Options-**  
 >True  
