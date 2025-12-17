@@ -169,7 +169,8 @@ MIDAS to not delete any output files or sub-directories.
 
 ## _statistics\_plots_
 This setting instructs MIDAS to create 2D statistics plots.  
-TODO describe what types of plots are created.  
+Three plots are created showing the optimization performance including the best fitness per generation, the average  
+fitness per generation, and the fitness standard deviation per generation.   
 
 **-Options-**  
 >True  
