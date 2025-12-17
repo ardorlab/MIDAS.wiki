@@ -168,7 +168,7 @@ MIDAS to not delete any output files or sub-directories.
 >&nbsp; clear_results: all_but_best  
 
 ## _statistics\_plots_
-This setting instructions MIDAS to create 2D statistics plots.  
+This setting instructs MIDAS to create 2D statistics plots.  
 TODO describe what types of plots are created.  
 
 **-Options-**  
@@ -186,7 +186,7 @@ TODO describe what types of plots are created.
 >&nbsp; statistics_plots: True  
 
 ## _convergence\_plots_
-This setting instructions MIDAS to create 2D convergence plots.  
+This setting instructs MIDAS to create 2D convergence plots.  
 TODO describe what types of plots are created.  
 
 **-Options-**  
