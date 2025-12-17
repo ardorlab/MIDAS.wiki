@@ -143,8 +143,12 @@ The secondary directories will store the input and output files as specified by 
 >&nbsp; results_directory_name: output_files
 
 ## _clear\_results_
-This setting specifies how files created during the optimization will be handled.  
-TODO describe what each setting does.
+This setting specifies how files and sub-directories created during the optimization will be handled.  
+'all' will delete all sub-directories and their contents that are created during the optimization process.  
+'all_but_best' deletes all sub-directories and their contents except for the sub-directory which pertains  
+to the best performing individual in each generation. The settings 'none', 'keep', and 'keep_all' will inform  
+MIDAS to not delete any output files or sub-directories.
+ 
 
 **-Options-**  
 >all  
@@ -157,7 +161,7 @@ TODO describe what each setting does.
 >all_but_best  
 
 **-Notes-**  
->N/A
+>sub-directories created during a particular generation will only be deleted after that generation has completed.  
 
 **-Input Example-**
 >general:  
