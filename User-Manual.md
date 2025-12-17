@@ -216,7 +216,7 @@ a seed is created by the internal python libraries.
 
 **-Notes-**  
 >MIDAS internally sets the seed for the random and numpy python libraries. If future developments warrant using  
->random processes from other libraries than the seed will not work properly. The seed for any libraries that are  
+>random processes from other libraries then the seed will not work properly. The seed for any libraries that are  
 >added can be specified in midasmain.py.   
 
 **-Input Example-**
