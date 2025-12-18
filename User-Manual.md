@@ -524,9 +524,8 @@ When selecting parents to mate, MIDAS will pick two parents from the previous ge
 predefined methods. The mating pair will then be used to create the necessary number of children accounting for  
 population size and elitism. 
 
-More information on the parent selection methods can be found in... TODO
-
-TODO... check valid
+More information on the parent selection methods can be found in:  
+Jebari, Khalid. (2013). Selection Methods for Genetic Algorithms. International Journal of Emerging Sciences.  
 
 **-Options-**  
 >tournament  
@@ -546,7 +545,13 @@ TODO... check valid
 >algorithm:  
 >&nbsp; selection:  
 >&nbsp; &nbsp; method: tournament  
+  
+or  
 
+>algorithm:  
+>&nbsp; selection:  
+>&nbsp; &nbsp; method: ktournament  
+>&nbsp; &nbsp; k: 8  
 
 ## _reproducer (GA)_
 TODO...
