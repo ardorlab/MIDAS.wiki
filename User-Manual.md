@@ -210,7 +210,9 @@ show 1, 4, 4, 12, 15.
 
 ## _set\_seed_
 This setting provides MIDAS with a seed for the internal random number generator. If a seed is not provided,  
-a seed is created by the internal python libraries. 
+a seed is created by the internal python libraries. Due to the multiprocessing environment required for PSA  
+optimizations, repeatable optimizations are not possible with PSA. Running other algorithms in parallel will  
+not be affected by this.  
 
 **-Options-**  
 >integers  
