@@ -1066,6 +1066,48 @@ or
 >&nbsp; &nbsp; radii: 0.438 0.447 0.5130  
 >&nbsp; &nbsp; materials: FUEL.1 GAP.1 CLAD.1  
 
+## _compositions_
+This setting is unique to the 'rod_options' initialization and allows the user to define the material compositions  
+used in the lattice. The compositions can be defined in any form that polaris accepts as long as the inputs remain  
+consistent.  
+
+When defining the composition, the user must define the composition type and the atomic specifications given in the  
+format specified in the composition type. The settings used to define the compositions should be provided in the  
+same formats as would be expected in a standard Polaris input file.  
+
+**-Options-**  
+>name:  
+>&nbsp; strings   
+>type:  
+>&nbsp; NUM, WT, FORM, CONC, LW, UOX, ENRU, UN, USI  
+>values:  
+>&nbsp; strings  
+
+**-Default-**    
+>None
+
+**-Notes-**  
+>N/A
+
+**-Input Example-**  
+>compositions:  
+>&nbsp; natural_uranium:  
+>&nbsp; &nbsp; type: WT  
+>&nbsp; &nbsp; values: U235=0.710 U238=-100  
+
+or  
+
+>compositions:  
+>&nbsp; natural_uranium:  
+>&nbsp; &nbsp; type: WT  
+>&nbsp; &nbsp; values: U235=0.710 U238=-100  
+>&nbsp; gadolinia:  
+>&nbsp; &nbsp; type: FORM  
+>&nbsp; &nbsp; values: Gd=2 O=3  
+>&nbsp; natural_uranium_with_gad:  
+>&nbsp; &nbsp; type: WT  
+>&nbsp; &nbsp; values: gadolinia=4.0 natural_uranium=-100  
+
 # **Decision Variables Block** 
 The 'decision_variables' block is used to provide MIDAS with information regarding the decision variables and  
 the solution space of the problem being solved.  
