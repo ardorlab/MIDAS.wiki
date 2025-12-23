@@ -1027,6 +1027,44 @@ loading must be provided in kilograms.
 >&nbsp; &nbsp; &nbsp; enrichment: 1.50  
 >&nbsp; &nbsp; &nbsp; hm_loading: 1000  
 
+## _rod\_geometries_
+This setting is unique to the 'rod_options' initialization and allows the user to define the types of rods which appear  
+in the lattice geometry. This setting is used for both fuel pins and intrumentation/water rods.  
+
+When defining the rod, the user must define the geometry type (the name assigned to the geometry in polaris), the  
+material radii in order from smallest to largest, and the materials used in the rod in order of raddii. The radii  
+and materials options should be provided in the same formats as would be expected in a standard Polaris input file.  
+
+**-Options-**  
+>name:  
+>&nbsp; strings   
+>type:  
+>&nbsp; alphanumeric characters  
+>radii:  
+>&nbsp; n floats  
+>materials:  
+>&nbsp; n strings  
+
+**-Default-**    
+>None
+
+**-Notes-**  
+>N/A
+
+**-Input Example-**  
+>rod_options:  
+>&nbsp; instrument_tube:  
+>&nbsp; &nbsp; type: A  
+>&nbsp; &nbsp; radii: 0.438 0.447  
+>&nbsp; &nbsp; materials: COOL.1 CLAD.1 COOL.1  
+
+or  
+
+>rod_options:  
+>&nbsp; fuel:  
+>&nbsp; &nbsp; type: B  
+>&nbsp; &nbsp; radii: 0.438 0.447 0.5130  
+>&nbsp; &nbsp; materials: FUEL.1 GAP.1 CLAD.1  
 
 # **Decision Variables Block** 
 The 'decision_variables' block is used to provide MIDAS with information regarding the decision variables and  
