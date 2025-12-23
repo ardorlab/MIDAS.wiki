@@ -1068,7 +1068,7 @@ or
 
 ## _compositions_
 This setting is unique to the 'rod_options' initialization and allows the user to define the material compositions  
-used in the lattice. The compositions can be defined in any form that polaris accepts as long as the inputs remain  
+used in the lattice. The compositions can be defined in any form that Polaris accepts as long as the inputs remain  
 consistent.  
 
 When defining the composition, the user must define the composition type and the atomic specifications given in the  
@@ -1107,6 +1107,49 @@ or
 >&nbsp; natural_uranium_with_gad:  
 >&nbsp; &nbsp; type: WT  
 >&nbsp; &nbsp; values: gadolinia=4.0 natural_uranium=-100  
+
+## _materials_
+This setting is unique to the 'rod_options' initialization and allows the user to define the materials used in the  
+lattice. The materials are comprised of the compositions defined elsewhere in 'rod_options', and any materials defined  
+in the 'materials' sub-setting of 'rod_geometries' must be also defined here (unless it is a default predefined material  
+in Polaris).
+
+When defining the materials, the user must provide the material composition from the 'compositions' setting, the  
+material density, if the material is burnable, and the material temperature can be optionally provided here however  
+the 'bulk_temperatures' setting can be used to globally set the material temperatures.  
+
+**-Options-**  
+>name:  
+>&nbsp; strings   
+>comp:  
+>&nbsp; strings  
+>dens:  
+>&nbsp; floats  
+>fueltype:  
+>&nbsp; boolean  
+>temp:  
+>&nbsp; floats  
+
+**-Default-**    
+>None
+
+**-Notes-**  
+>N/A
+
+**-Input Example-**  
+>materials:  
+>&nbsp; Fuel.1:  
+>&nbsp; &nbsp; comp: natural_uranium  
+>&nbsp; &nbsp; dens: 10.26  
+>&nbsp; &nbsp; temp: 950.0  
+>&nbsp; &nbsp; fueltype: True  
+
+or  
+
+>materials:  
+>&nbsp; COOL.1:  
+>&nbsp; &nbsp; comp: WATER  
+>&nbsp; &nbsp; dens: 0.7373   
 
 # **Decision Variables Block** 
 The 'decision_variables' block is used to provide MIDAS with information regarding the decision variables and  
