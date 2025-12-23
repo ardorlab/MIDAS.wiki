@@ -1155,7 +1155,7 @@ or
 The 'decision_variables' block is used to provide MIDAS with information regarding the decision variables and  
 the solution space of the problem being solved.  
  
-## _parameters_
+## _assembly\_parameters_
 This setting is used for loading pattern optimizations and allows the user to define the valid locations in  
 which a defined assembly can be placed within the core geometry and the maximum number of each assembly type  
 within the loading pattern.
