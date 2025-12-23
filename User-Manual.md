@@ -1189,7 +1189,7 @@ elements.
 
 **-Input Example-**  
 >decision_variables:  
->&nbsp; parameters:  
+>&nbsp; assembly_parameters:  
 >&nbsp; &nbsp; fuel_name:  
 >&nbsp; &nbsp; &nbsp; map:  
 >&nbsp; &nbsp; &nbsp; [1,  
@@ -1261,6 +1261,56 @@ a previous batch as shown in the example.
 >&nbsp; &nbsp; &nbsp; constraint:  
 >&nbsp; &nbsp; &nbsp; &nbsp; type: less_than_variable  
 >&nbsp; &nbsp; &nbsp; &nbsp; value: batch_0  
+
+## _lattice\_parameters_
+This setting is used for lattice physics optimizations and allows the user to define the valid locations in  
+which a defined fuel rods can be placed within the lattice geometry and the maximum number of each rod type  
+within the lattice.
+
+When defining the parameters for a particular assembly type, the name of the parameter must be the same as the  
+assembly type of interest. Location maps are provided by the user as a list where 0 represents an invalid  
+location and 1 represents a valid location. The number of elements in the list is determined by the solution  
+space defined in the 'code_data' block and the 'solution_symmetry' setting found in the 'optimization' block.  
+MIDAS is capable of interpreting and handling BWR and PWR lattice geometries (note that the example below shows  
+a 17x17 PWR lattice with SE symmetry) The user can provide different location maps for each assembly type but  
+they must ensure that each map has the same number of elements.  
+
+**-Options-**  
+>name:  
+>&nbsp; strings   
+>map:  
+>&nbsp; list of 1s and 0s  
+>constraint:  
+>&nbsp; type:   
+>&nbsp; &nbsp; max_quantity  
+>&nbsp; &nbsp; less_than_variable  
+>&nbsp; value:
+>&nbsp; &nbsp; integers      
+
+**-Default-**    
+>None
+
+**-Notes-**  
+>The value setting in the constraints should always be the full lattice value regardless of the defined symmetry.  
+
+**-Input Example-**  
+>decision_variables:  
+>&nbsp; lattice_parameters:  
+>&nbsp; &nbsp; rod_name:  
+>&nbsp; &nbsp; &nbsp; map:  
+>&nbsp; &nbsp; &nbsp; [1,  
+>&nbsp; &nbsp; &nbsp; 1, 1,  
+>&nbsp; &nbsp; &nbsp; 1, 1, 1,  
+>&nbsp; &nbsp; &nbsp; 1, 1, 1, 1,  
+>&nbsp; &nbsp; &nbsp; 1, 1, 1, 1, 1,  
+>&nbsp; &nbsp; &nbsp; 1, 1, 1, 1, 1, 1,   
+>&nbsp; &nbsp; &nbsp; 1, 1, 1, 1, 1, 1, 1,   
+>&nbsp; &nbsp; &nbsp; 1, 1, 1, 1, 1, 1, 1, 1,    
+>&nbsp; &nbsp; &nbsp; 1, 1, 1, 1, 1, 1, 1, 1, 1,    
+>&nbsp; &nbsp; &nbsp; 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]   
+>&nbsp; &nbsp; &nbsp; constraint:  
+>&nbsp; &nbsp; &nbsp; &nbsp; type: max_quantity  
+>&nbsp; &nbsp; &nbsp; &nbsp; value: 100 
 
 # **Calculation Block**
 The 'calculation' block is used to provide MIDAS with information needed to run the physics simulator that is  
