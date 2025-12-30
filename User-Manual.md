@@ -1386,13 +1386,14 @@ generated loading patterns. This setting must always be the full core value rega
 
 ## _num\_cols_
 This setting is used in the 'parcs_data' initialization and specifies the number of columns in the generated  
-loading patterns. This setting must always be the full core value regardless of solution symmetries.  
+loading patterns. This setting must always be the full core value regardless of solution symmetries. If no  
+value is provided, the num_cols will be set to the same value as num_rows.  
 
 **-Options-**  
 >integers  
 
 **-Default-**  
->17  
+>num_rows  
 
 **-Notes-**  
 >N/A  
