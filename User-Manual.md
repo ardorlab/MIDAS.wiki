@@ -920,7 +920,7 @@ reflectors.
 >&nbsp; all  
 >&nbsp; radial  
 >&nbsp; top  
->&nbsp; bot  
+>&nbsp; bottom  
 >serial:  
 >&nbsp; strings
 
@@ -948,7 +948,7 @@ or
 >&nbsp; &nbsp; &nbsp; refl_type: top  
 >&nbsp; &nbsp; &nbsp; serial: top_refl_file  
 >&nbsp; &nbsp; bot_refl_name:  
->&nbsp; &nbsp; &nbsp; refl_type: bot  
+>&nbsp; &nbsp; &nbsp; refl_type: bottom  
 >&nbsp; &nbsp; &nbsp; serial: bot_refl_file  
 
 ## _blankets_
