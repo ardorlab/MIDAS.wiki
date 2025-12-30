@@ -954,8 +954,8 @@ or
 
 ## _blankets_
 This setting is unique to the 'assembly_options' initialization and allows the user to define axial blankets in  
-the defined assemblies. Axial blankets occupy one node (TODO: confirm this) on the top and bottom of the assembly  
-geometry between the axial reflectors and the main fuel region.  
+the defined assemblies. Axial blankets occupy one node on the top and bottom of the assembly geometry between  
+the axial reflectors and the main fuel region.  
 
 When defining the blankets, the user must define the blanket name and the associated cross-section file name  
 (serial). Optionally, the enrichment and heavy metal loading of the blanket may be defined here if needed for  
