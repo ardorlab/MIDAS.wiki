@@ -1332,7 +1332,8 @@ Note that when utilizing PARCS-TRACE coupled simulations, a 'parcs_data' and a '
 
 ## _core\_type_
 The core_type option is used in the 'parcs_data' initialization and specifies the type of core which is being  
-be optimized for loading pattern optimizations. This informs MIDAS on how to handle core symmetries.  
+be optimized for loading pattern optimizations. This, along with the number of rows and columns, informs MIDAS  
+on how to handle core symmetries.  
 
 **-Options-**  
 >PWR  
