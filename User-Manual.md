@@ -928,14 +928,15 @@ reflectors.
 >None    
 
 **-Notes-**  
->N/A  
+>All three types of reflectors must be defined in a core optimization either through the 'all' option or by defining  
+>each individually   
 
 **-Input Example-**  
 >assembly_options:  
 >&nbsp; reflectors:  
->&nbsp; &nbsp; rad_refl_name:  
->&nbsp; &nbsp; &nbsp; refl_type: radial  
->&nbsp; &nbsp; &nbsp; serial: rad_refl_file  
+>&nbsp; &nbsp; refl_name:  
+>&nbsp; &nbsp; &nbsp; refl_type: all  
+>&nbsp; &nbsp; &nbsp; serial: refl_file  
 
 or  
 
