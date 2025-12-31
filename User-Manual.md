@@ -1594,7 +1594,6 @@ or
 >&nbsp; &nbsp; apply: False  
 >&nbsp; &nbsp; loc: ./directory/paths.inp  
 
-
 ## _pin\_power\_recon_
 This setting is used in the 'parcs_data' initialization and is used to enable or disable PARCS' pin  
 power reconstruction functionality.     
@@ -1612,6 +1611,41 @@ power reconstruction functionality.
 **-Input Example-**  
 >parcs_data:  
 >&nbsp; pin_power_recon: True  
+
+## _assembly\_pins_
+This setting is used in the 'parcs_data' initialization and is used to specify the number of fuel pins  
+per assembly for use in the pin power reconstruction.  
+
+**-Options-**  
+>integers  
+
+**-Default-**  
+>264  
+
+**-Notes-**  
+>N/A  
+
+**-Input Example-**  
+>parcs_data:  
+>&nbsp; assembly_pins: 264  
+
+## _assembly\_guide\_tubes_
+This setting is used in the 'parcs_data' initialization and is used to specify the number of guide    
+tubes per assembly for use in the pin power reconstruction. This value includes guide tubes and  
+instrumentation tubes.  
+
+**-Options-**  
+>integers  
+
+**-Default-**  
+>25  
+
+**-Notes-**  
+>N/A  
+
+**-Input Example-**  
+>parcs_data:  
+>&nbsp; assembly_guide_tubes: 25  
 
 ## _num\_axial\_nodes_
 This setting is used in the 'parcs_data' initialization and is used to tell MIDAS the number of axial  
