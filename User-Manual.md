@@ -1382,7 +1382,8 @@ generated loading patterns. This setting must always be the full core value rega
 
 **-Input Example-**  
 >parcs_data:  
->&nbsp; num\_rows: 17  
+>&nbsp; map:  
+>&nbsp; &nbsp; num\_rows: 17  
 
 ## _num\_cols_
 This setting is used in the 'parcs_data' initialization and specifies the number of columns in the generated  
@@ -1400,7 +1401,8 @@ value is provided, the num_cols will be set to the same value as num_rows.
 
 **-Input Example-**  
 >parcs_data:  
->&nbsp; num\_cols: 17  
+>&nbsp; map:  
+>&nbsp; &nbsp; num\_cols: 17  
 
 ## _number\_assemblies_
 This setting is used in the 'parcs_data' initialization and specifies the total number of assemblies in the  
@@ -1419,7 +1421,8 @@ based on standard LWR cores.
 
 **-Input Example-**  
 >parcs_data:  
->&nbsp; num\_cols: 193  
+>&nbsp; map:  
+>&nbsp; &nbsp; num\_assemblies: 193  
 
 ## _core\_symmetry_
 This setting is used in the 'parcs_data' initialization and specifies the core symmetry used when MIDAS  
@@ -1437,7 +1440,8 @@ constructs the input file for the user selected core simulator.
 
 **-Input Example-**  
 >parcs_data:  
->&nbsp; core\_symmetry: quarter  
+>&nbsp; map:  
+>&nbsp; &nbsp; core\_symmetry: quarter  
 
 ## _xs\_library\_path_
 This setting is used in the 'parcs_data' initialization and specifies the path to the cross-section library  
