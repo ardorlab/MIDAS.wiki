@@ -1424,6 +1424,23 @@ based on standard LWR cores.
 >&nbsp; map:  
 >&nbsp; &nbsp; num\_assemblies: 193  
 
+## _assembly\_pitch_
+This setting is used in the 'parcs_data' initialization and specifies the assembly pitch.    
+
+**-Options-**  
+>floats
+
+**-Default-**  
+>21.50  
+
+**-Notes-**  
+>N/A  
+
+**-Input Example-**  
+>parcs_data:  
+>&nbsp; map:  
+>&nbsp; &nbsp; assembly\_pitch: 25.0  
+
 ## _core\_symmetry_
 This setting is used in the 'parcs_data' initialization and specifies the core symmetry used when MIDAS  
 constructs the input file for the user selected core simulator. 
