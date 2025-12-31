@@ -1530,7 +1530,8 @@ This setting is used in the 'parcs_data' initialization and specifies the core m
 >&nbsp; flow: 10000.0  
 
 ## _inlet\_temperature_
-This setting is used in the 'parcs_data' initialization and specifies the coolant inlet temperature.      
+This setting is used in the 'parcs_data' initialization and specifies the coolant inlet temperature in  
+kelvin.      
 
 **-Options-**  
 >floats  
@@ -1544,6 +1545,41 @@ This setting is used in the 'parcs_data' initialization and specifies the coolan
 **-Input Example-**  
 >parcs_data:  
 >&nbsp; inlet_temperature: 565.0  
+
+## _coolant\_density_
+This setting is used in the 'parcs_data' initialization and specifies the coolant density in g/cm^3.  
+This setting is needed when running parcs with uniform state conditions.      
+
+**-Options-**  
+>floats  
+
+**-Default-**  
+>0.740  
+
+**-Notes-**  
+>N/A
+
+**-Input Example-**  
+>parcs_data:  
+>&nbsp; coolant_density: 1.000  
+
+
+## _fuel\_temperature_
+This setting is used in the 'parcs_data' initialization and specifies the fuel temperature in kelvin.  
+This setting is needed when running parcs with uniform state conditions.      
+
+**-Options-**  
+>floats  
+
+**-Default-**  
+>900.0  
+
+**-Notes-**  
+>N/A
+
+**-Input Example-**  
+>parcs_data:  
+>&nbsp; fuel_temperature: 1000.0  
 
 ## _th\_fdbk_
 This setting is used in the 'parcs_data' initialization and is used to enable or disable thermal hydraulic  
