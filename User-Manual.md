@@ -1647,6 +1647,26 @@ instrumentation tubes.
 >parcs_data:  
 >&nbsp; assembly_guide_tubes: 25  
 
+## _pin\_dimensions_
+This setting is used in the 'parcs_data' initialization and is used to specify the pin dimensions  
+for use in the pin power reconstruction. For simplicity, the values are provided all together as a  
+string which is pasted directly into the input file. The values in order are the fuel pellet radius,  
+cladding outter radius, cladding thickness, and guide tube outer radius. Each value is in mm.  
+More information can be found in the PARCS user manual.  
+
+**-Options-**  
+>strings   
+
+**-Default-**  
+>4.1 4.75 0.58 6.13  
+
+**-Notes-**  
+>N/A  
+
+**-Input Example-**  
+>parcs_data:  
+>&nbsp; pin_dimensions: 4.1 4.75 0.58 6.13  
+
 ## _num\_axial\_nodes_
 This setting is used in the 'parcs_data' initialization and is used to tell MIDAS the number of axial  
 nodes to define when constructing a PARCS input file. The number of nodes should include the main fuel  
