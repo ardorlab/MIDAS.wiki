@@ -1810,5 +1810,25 @@ is being be optimized for lattice physics optimizations. This informs MIDAS on h
 >N/A  
 
 **-Input Example-**  
->parcs_data:  
+>polaris_data:  
 >&nbsp; system\_type: BWR  
+
+## _lattice\_symmetry_
+This setting is used in the 'polaris_data' initialization and specifies the lattice symmetry used when MIDAS  
+constructs the input file for the user selected lattice physics simulator. Due to the nature of the different  
+systems, 'se' is only availble for PWR lattices and 'diagonal' is oly available for BWR lattices.  
+
+**-Options-**  
+>full  
+>se  
+>diagonal    
+
+**-Default-**  
+>se  
+
+**-Notes-**  
+>N/A  
+
+**-Input Example-**  
+>polaris_data:  
+>&nbsp; lattice\_symmetry: quarter  
