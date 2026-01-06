@@ -1938,7 +1938,6 @@ in Kelvin.
 >polaris_data:  
 >&nbsp; bulk_temperatures: 550.0  
 
-
 ## _fuel\_temperatures_
 This setting is used in the 'polaris_data' initialization and specifies the fuel material temperatures  
 in Kelvin.  
@@ -1955,4 +1954,22 @@ in Kelvin.
 **-Input Example-**  
 >polaris_data:  
 >&nbsp; bulk_temperatures: 950.0  
+
+## _controlrods\_inserted_
+This setting is used in the 'polaris_data' initialization and informs MIDAS if control rods are insterted  
+into the lattice during the optimization.  
+
+**-Options-**  
+>booleans  
+
+**-Default-**  
+>False  
+
+**-Notes-**  
+>N/A  
+
+**-Input Example-**  
+>polaris_data:  
+>&nbsp; controlrods_inserted: False  
+  
   
