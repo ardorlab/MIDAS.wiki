@@ -1971,5 +1971,23 @@ into the lattice during the optimization.
 **-Input Example-**  
 >polaris_data:  
 >&nbsp; controlrods_inserted: False  
-  
-  
+
+## _borated\_material_
+This setting is used in the 'polaris_data' initialization and is used to define if liquid materials contain  
+soluable boron. Two inputs are required from the user, the first being the name of the liquid material and  
+the boron concentration in ppm. The name of the liquid material should have already been defined in the  
+materials section of 'rod_options'.  
+
+**-Options-**  
+>strings  
+
+**-Default-**  
+>None  
+
+**-Notes-**  
+>N/A  
+
+**-Input Example-**  
+>polaris_data:  
+>&nbsp; borated_material: COOL, 500  
+
