@@ -1991,3 +1991,21 @@ materials section of 'rod_options'.
 >polaris_data:  
 >&nbsp; borated_material: COOL, 500  
 
+## _num\_mesh\_rings_
+This setting is used in the 'polaris_data' initialization and specifies the numner of rings per fuel pin  
+used in the Polaris simulation. The number of rings affects the radial nodalization of the simulation  
+affecting simulation times.
+
+**-Options-**  
+>integers  
+
+**-Default-**  
+>3  
+
+**-Notes-**  
+>A good balance of rings should be used when conduction optimizations as the number of rings is incredibly  
+>imporatant for modeling accuracy but will drastically slow down optimizations.  
+
+**-Input Example-**  
+>polaris_data:  
+>&nbsp; num\_mesh\_rings: 10
