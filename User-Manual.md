@@ -1330,6 +1330,24 @@ below:
 
 Note that when utilizing PARCS-TRACE coupled simulations, a 'parcs_data' and a 'trace_data' block is required.  
 
+## _exec\_walltime_
+The executive walltime setting option can be used with any initialization and specifies the expected duration  
+(in seconds) of a solution evaluation using the user specified code/simulator. When running MIDAS, it is best  
+practice to overestimate the executive walltime.  
+
+**-Options-**  
+>integers  
+
+**-Default-**  
+>600  
+
+**-Notes-**  
+>N/A  
+
+**-Input Example-**  
+>parcs_data:  
+>&nbsp; exec\_walltime: 100  
+
 ## _core\_type_
 The core_type option is used in the 'parcs_data' initialization and specifies the type of core which is being  
 be optimized for loading pattern optimizations. This, along with the number of rows and columns, informs MIDAS  
@@ -1348,24 +1366,6 @@ on how to handle core symmetries.
 **-Input Example-**  
 >parcs_data:  
 >&nbsp; core\_type: BWR  
-
-## _exec\_walltime_
-The executive walltime setting option is used in the 'parcs_data' initialization and specifies the expected  
-duration (in seconds) of a solution evaluation using the user specified code/simulator. When running MIDAS,  
-it is best practice to overestimate the executive walltime.  
-
-**-Options-**  
->integers  
-
-**-Default-**  
->600  
-
-**-Notes-**  
->N/A  
-
-**-Input Example-**  
->parcs_data:  
->&nbsp; exec\_walltime: 100  
 
 ## _num\_rows_
 This setting option is used in the 'parcs_data' initialization and specifies the number of rows in the  
