@@ -1849,7 +1849,7 @@ the SCALE user manual.
 
 **-Input Example-**  
 >polaris_data:  
->&nbsp; xs\_library: fine_therm  
+>&nbsp; xs\_library: broad_therm  
 
 ## _pin\_pitch_
 This setting is used in the 'polaris_data' initialization and specifies the pin pitch.    
@@ -1902,3 +1902,23 @@ information about the hgap setting can be found in the SCALE user manual.
 **-Input Example-**  
 >polaris_data:   
 >&nbsp; hgap: 0.50  
+
+## _powdens_
+This setting is used in the 'polaris_data' initialization and specifies the power density of the assembly  
+to be used by the lattice physics simulator for material depletions. The power density should be provided  
+in units of Watts / gram of initial heavy metal loading.  
+
+**-Options-**  
+>floats  
+
+**-Default-**  
+>36  
+
+**-Notes-**  
+>N/A  
+
+**-Input Example-**  
+>polaris_data:  
+>&nbsp; powdens: 20  
+
+  
