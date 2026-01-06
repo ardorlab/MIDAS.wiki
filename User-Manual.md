@@ -1388,8 +1388,8 @@ solution symmetries.
 
 ## _num\_cols_
 This setting option is shared by the 'parcs_data' and 'polaris_data'initializations and specifies the number of  
-rows in the generated loading patterns / lattices. This setting must always be the full core value regardless of  
-solution symmetries. If no value is provided, the num_cols will be set to the same value as num_rows.  
+rows in the generated loading patterns / lattices. This setting must always be the full core / lattice value  
+regardless of solution symmetries. If no value is provided, the num_cols will be set to the same value as num_rows.  
 
 **-Options-**  
 >integers  
@@ -1407,9 +1407,9 @@ solution symmetries. If no value is provided, the num_cols will be set to the sa
 
 ## _number\_assemblies_
 This setting is used in the 'parcs_data' initialization and specifies the total number of assemblies in the  
-generated loading patterns. This setting must always be the full core value regardless of solution symmetries.  
-The 'number\_assemblies' along with 'num\_cols' and 'num\_rows' allows MIDAS to construct the core shape  
-based on standard LWR cores.
+generated loading patterns. This setting must always be the full core / lattice value regardless of solution  
+symmetries. The 'number\_assemblies' along with 'num\_cols' and 'num\_rows' allows MIDAS to construct the core  
+shape based on standard LWR cores.  
 
 **-Options-**  
 >integers  
