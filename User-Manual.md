@@ -1866,3 +1866,39 @@ This setting is used in the 'polaris_data' initialization and specifies the pin 
 **-Input Example-**  
 >polaris_data:   
 >&nbsp; pin\_pitch: 1.26  
+
+## _box_
+This setting is used in the 'polaris_data' initialization and is used to define a assembly channel typically  
+seen with BWR lattices. The required inputs can be provided exactly as they would in a polaris input file.  
+More information about the box setting can be found in the SCALE user manual.  
+
+**-Options-**  
+>strings
+
+**-Default-**  
+>0  
+
+**-Notes-**  
+>strings are taken as inputs because mutliple values can be provided in the box setting in Polaris.    
+
+**-Input Example-**  
+>polaris_data:   
+>&nbsp; box: 0.203  
+
+## _hgap_
+This setting is used in the 'polaris_data' initialization and is used to define a the half distance between  
+assemblies. The required inputs can be provided exactly as they would in a polaris input file. More  
+information about the hgap setting can be found in the SCALE user manual.  
+
+**-Options-**  
+>strings
+
+**-Default-**  
+>0  
+
+**-Notes-**  
+>strings are taken as inputs because mutliple values can be provided in the hgap setting in Polaris.    
+
+**-Input Example-**  
+>polaris_data:   
+>&nbsp; hgap: 0.50  
