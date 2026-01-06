@@ -1775,12 +1775,12 @@ cycle core exposure (MWD/MTU) used when constucting the PARCS input files.
 >&nbsp; boc_core_exposure: 0.0  
 
 ## _depletion\_steps_
-This setting is used in the 'parcs_data' initialization and is used to tell MIDAS the number of  
-depletion steps and the duration of each step in days. Users must present the depeltion steps  
-using a comman separated string simimlar to the 'axial_nodes' setting. The shorthand for repeated  
-strings can be utilized similar to the 'axial_nodes' setting.  
+This setting is shared by the 'parcs_data' and 'polaris_data' initializations and is used to tell MIDAS  
+the number of depletion steps and the duration of each step in days. Users must present the depeltion steps  
+using a comma separated string simimlar to the 'axial_nodes' setting. The shorthand for repeated strings  
+can be utilized similar to the 'axial_nodes' setting.  
 
-TODO I believe the default may not work. check  
+The shorthand for repeated strings can only be used for optimizations using PARCS simulations.  
 
 **-Options-**  
 >strings  
