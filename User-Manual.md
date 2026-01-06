@@ -1921,4 +1921,38 @@ in units of Watts / gram of initial heavy metal loading.
 >polaris_data:  
 >&nbsp; powdens: 20  
 
+## _bulk\_temperatures_
+This setting is used in the 'polaris_data' initialization and specifies the non-fuel material temperatures  
+in Kelvin.  
+
+**-Options-**  
+>floats  
+
+**-Default-**  
+>566.0  
+
+**-Notes-**  
+>N/A  
+
+**-Input Example-**  
+>polaris_data:  
+>&nbsp; bulk_temperatures: 550.0  
+
+
+## _fuel\_temperatures_
+This setting is used in the 'polaris_data' initialization and specifies the fuel material temperatures  
+in Kelvin.  
+
+**-Options-**  
+>floats  
+
+**-Default-**  
+>900.0  
+
+**-Notes-**  
+>N/A  
+
+**-Input Example-**  
+>polaris_data:  
+>&nbsp; bulk_temperatures: 950.0  
   
