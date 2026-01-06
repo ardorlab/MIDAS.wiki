@@ -1832,3 +1832,22 @@ systems, 'se' is only availble for PWR lattices and 'diagonal' is only available
 **-Input Example-**  
 >polaris_data:  
 >&nbsp; lattice\_symmetry: quarter  
+
+## _xs\_library_
+This setting is used in the 'polaris_data' initialization and specifies the cross-section library to be used   
+by the lattice physics simulator for material properties. The options available for polaris can be found in  
+the SCALE user manual.
+
+**-Options-**  
+>strings  
+
+**-Default-**  
+>fine_therm  
+
+**-Notes-**  
+>N/A  
+
+**-Input Example-**  
+>polaris_data:  
+>&nbsp; xs\_library: fine_therm  
+
