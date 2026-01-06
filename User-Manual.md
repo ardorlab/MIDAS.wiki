@@ -1851,3 +1851,18 @@ the SCALE user manual.
 >polaris_data:  
 >&nbsp; xs\_library: fine_therm  
 
+## _pin\_pitch_
+This setting is used in the 'polaris_data' initialization and specifies the pin pitch.    
+
+**-Options-**  
+>floats
+
+**-Default-**  
+>1.26  
+
+**-Notes-**  
+>N/A  
+
+**-Input Example-**  
+>polaris_data:   
+>&nbsp; pin\_pitch: 1.26  
