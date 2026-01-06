@@ -1793,3 +1793,21 @@ TODO I believe the default may not work. check
 **-Input Example-**  
 >parcs_data:  
 >&nbsp; depletion_steps: 1, 1, 2\*14, 3\*30, 4\*60, 2\*120, 100  
+
+## _system\_type_
+The system_type option is used in the 'polaris_data' initialization and specifies the type of lattice which  
+is being be optimized for lattice physics optimizations. This informs MIDAS on how to handle lattice symmetries.    
+
+**-Options-**  
+>PWR  
+>BWR  
+
+**-Default-**
+>PWR  
+
+**-Notes-**  
+>N/A  
+
+**-Input Example-**  
+>parcs_data:  
+>&nbsp; system\_type: BWR  
