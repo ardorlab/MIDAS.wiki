@@ -1368,8 +1368,9 @@ on how to handle core symmetries.
 >&nbsp; core\_type: BWR  
 
 ## _num\_rows_
-This setting option is used in the 'parcs_data' initialization and specifies the number of rows in the  
-generated loading patterns. This setting must always be the full core value regardless of solution symmetries.  
+This setting option is shared by the 'parcs_data' and 'polaris_data'initializations and specifies the number of  
+rows in the generated loading patterns / lattices. This setting must always be the full core value regardless of  
+solution symmetries.  
 
 **-Options-**  
 >integers  
@@ -1386,9 +1387,9 @@ generated loading patterns. This setting must always be the full core value rega
 >&nbsp; &nbsp; num\_rows: 17  
 
 ## _num\_cols_
-This setting is used in the 'parcs_data' initialization and specifies the number of columns in the generated  
-loading patterns. This setting must always be the full core value regardless of solution symmetries. If no  
-value is provided, the num_cols will be set to the same value as num_rows.  
+This setting option is shared by the 'parcs_data' and 'polaris_data'initializations and specifies the number of  
+rows in the generated loading patterns / lattices. This setting must always be the full core value regardless of  
+solution symmetries. If no value is provided, the num_cols will be set to the same value as num_rows.  
 
 **-Options-**  
 >integers  
