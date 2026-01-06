@@ -1957,7 +1957,7 @@ in Kelvin.
 
 ## _controlrods\_inserted_
 This setting is used in the 'polaris_data' initialization and informs MIDAS if control rods are insterted  
-into the lattice during the optimization.  
+into the lattice during the optimization. This setting is currently only avialble for PWR lattices.   
 
 **-Options-**  
 >booleans  
