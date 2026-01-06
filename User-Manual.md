@@ -1816,7 +1816,7 @@ is being be optimized for lattice physics optimizations. This informs MIDAS on h
 ## _lattice\_symmetry_
 This setting is used in the 'polaris_data' initialization and specifies the lattice symmetry used when MIDAS  
 constructs the input file for the user selected lattice physics simulator. Due to the nature of the different  
-systems, 'se' is only availble for PWR lattices and 'diagonal' is oly available for BWR lattices.  
+systems, 'se' is only availble for PWR lattices and 'diagonal' is only available for BWR lattices.  
 
 **-Options-**  
 >full  
