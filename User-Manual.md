@@ -1849,7 +1849,7 @@ the SCALE user manual.
 
 **-Input Example-**  
 >polaris_data:  
->&nbsp; xs\_library: broad_therm  
+>&nbsp; xs\_library: broad_lwr  
 
 ## _pin\_pitch_
 This setting is used in the 'polaris_data' initialization and specifies the pin pitch.    
