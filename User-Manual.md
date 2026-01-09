@@ -882,6 +882,156 @@ made. The maximum number of replacements that can take place in one buffer updat
 >algorithm:  
 >&nbsp; buffer_size: 15  
 
+## acquisition\_function (BO)
+This setting tells MIDAS which acquisition function to use in the bayesian optimization algorithm. In BO, the acquisition function serves as the method of evaluating prospective new solutions based on their predictive output from the gaussian process surrogate model and choosing the next candidate solutions to evaluate. The equations for all are shown below:
+
+Let the Gaussian Process surrogate model at a candidate point \( x \) have
+- predictive mean: $\mu(x)$
+- predictive standard deviation: $\sigma(x)$
+
+Let
+- $f^+$ be the best observed objective value so far  
+- $\Phi(\cdot)$ be the CDF of the standard normal distribution  
+- $\phi(\cdot)$ be the PDF of the standard normal distribution  
+
+Probability of Improvement (PI)
+
+$$
+PI(x) = \Phi\\left(
+\frac{\mu(x) - f^+ - \kappa}{\sigma(x)}
+\right)
+$$
+
+PI measures the probability that sampling at x will improve upon the
+current best value.
+
+Expected Improvement (EI)
+
+Define
+
+$$
+Z(x) = \frac{\mu(x) - f^+ - \kappa}{\sigma(x)}
+$$
+
+Then
+
+$$
+EI(x) = (\mu(x) - f^+ - \kappa)\,\Phi(Z(x)) + \sigma(x)\,\phi(Z(x))
+$$
+
+EI measures the probability that sampling at x will improve upon the
+current best value, as well as the statistically expected magnitude of improvement.
+
+Upper Confidence Bound (UCB)
+
+$$
+UCB(x) = \mu(x) + \kappa*\sigma(x)
+$$
+
+UCB explicitly trades off exploitation (mean) and exploration (uncertainty)
+through $\kappa$, and searches explicitly for the best point based on predictive means and standard deviation. It is typically an optimistic evaluation for a maximization problem, or pessimistic for a minimization problem.
+
+Lower Confidence Bound (LCB)
+
+$$
+LCB(x) = \mu(x) - \kappa*\sigma(x)
+$$
+
+LCB explicitly trades off exploitation (mean) and exploration (uncertainty)
+through $\kappa$, and searches explicitly for the best point based on predictive means and standard deviation. It is typically a pessimistic evaluation for a maximization problem, or optimistic for a minimization problem.
+
+**-Options-**  
+>upper confidence bound (UCB)  
+>lower confidence bound (LCB)  
+>probability of improvement (PI)  
+>expected improvement (EI)  
+
+**-Default-**  
+>Lower confidence bound 
+
+**-Notes-**  
+> BO solves using minimization, despite more positive fitness being represented by MIDAS as better, by inverting fitness values. Therefore, LCB is the optimistic evaluation and UCB is the pessimistic
+
+**-Input Example-**  
+>algorithm:  
+>&nbsp; acquisition\_function: lcb
+
+## exploration\_exploitation\_factor (BO)
+This setting tells MIDAS how to balance the exploration-exploitation tradeoff when using the Bayesian Optimization (BO) algorithm. It is used in the acquisition function directly, shown as $\kappa$ in the acquisition function equations, described under the acquisition function section.
+
+**-Options-**  
+>Positive real numbers
+
+**-Default-**  
+>1.96 for Upper/lower confidence bound acquisition functions  
+>0.0 for Probability of Improvement (PI) or Expected Improvement (EI) acquisition functions  
+
+**-Notes-**  
+> It is recommended to have this value set at 0 if using the PI or EI acquisition functions
+
+**-Input Example-**  
+>algorithm:  
+>&nbsp; exploration\_exploitation\_factor: 1.96
+
+## kernel\_smoothness\_factor (BO)
+This setting is used for the kernel function in the gaussian process surrogate used by BO to control the expected smoothness of the fitness function. The kernel function used by BO is the Matern covariance function, shown below:
+
+$$
+k_{\nu}(r) =
+\frac{2^{1-\nu}}{\Gamma(\nu)}
+\left( \frac{\sqrt{2\nu}r}{\ell} \right)^{\nu}
+K_{\nu}\\left( \frac{\sqrt{2\nu}r}{\ell} \right)
+$$
+
+Where $$\nu$$ is the smoothness factor. The covariance/kernel function is then used to shape the predictive mean and standard deviation of the gaussian process surrogate model.
+
+**-Options-**  
+>0.5  
+>1.5  
+>2.5
+
+**-Default-**  
+>0.5    
+
+**-Notes-**  
+> It is recommended to have this value set at 0.5 for discrete problems are problems where the fitness function is expected to be rough, and recommended to be 1.5 or 2.5 for a continuous problem or a problem with a smoother fitness function
+
+**-Input Example-**  
+>algorithm:  
+>&nbsp; kernel\_smoothness\_factor: 0.5
+
+## hyperparameter\_convergence\_criteria (BO)
+This setting is used for improving the speed of the gaussian process training, especially in later generations. This criteria is a fraction, and should be the amount of change after 10 generations that is acceptable to consider kernel hyperparameters to be converged, and to stop tuning the kernel hyperparameters. 
+
+**-Options-**  
+>(0 < factor < 1.0)  
+
+**-Default-**  
+>0.01 (1% change over 10 generations)    
+
+**-Notes-**  
+> None
+
+**-Input Example-**  
+>algorithm:  
+>&nbsp; hyperparameter\_convergence\_criteria: 0.01
+
+## surrogate\_off\_generation (BO)
+This setting is used for improving computational time spent in the gaussian process, particularly in later generations. This represents the generation on which the gaussian process will cease to train on new data, and only predict new points, reducing the total computational cost.
+
+**-Options-**  
+>Integer between 1 and number of generations  
+
+**-Default-**  
+>0.5*num_generations    
+
+**-Notes-**  
+> None
+
+**-Input Example-**  
+>algorithm:  
+>&nbsp; surrogate\_off\_generation: 50
+
 # **Options Block**
 The options block provides MIDAS with information regarding the user defined genes which can be utilized during  
 the optimizations.  
