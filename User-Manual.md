@@ -1945,6 +1945,23 @@ The shorthand for repeated strings can only be used for optimizations using PARC
 >parcs_data:  
 >&nbsp; depletion_steps: 1, 1, 2\*14, 3\*30, 4\*60, 2\*120, 100  
 
+## _equilibrium\_cycles_
+This setting is used by the 'parcs_data' initialization and is used to determine how many cycles an  
+equilibirum core will be run for during equilbirum cycle optimizations.   
+
+**-Options-**  
+>integers  
+
+**-Default-**  
+>10  
+
+**-Notes-**  
+>N/A  
+
+**-Input Example-**  
+>parcs_data:  
+>&nbsp; quilibrium_cycles: 6  
+
 ## _system\_type_
 The system_type option is used in the 'polaris_data' initialization and specifies the type of lattice which  
 is being be optimized for lattice physics optimizations. This informs MIDAS on how to handle lattice symmetries.    
