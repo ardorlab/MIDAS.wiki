@@ -36,7 +36,8 @@ The code type option specifies which code MIDAS will interface with during an op
 **-Options-**  
 >parcs342  
 >parcs343  
->nuscale_database, nuscale_database_legacy  
+>nuscale_database  
+>nuscale_database_legacy  
 >trace50p5  
 >polaris624
 
