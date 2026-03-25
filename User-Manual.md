@@ -36,8 +36,8 @@ The code type option specifies which code MIDAS will interface with during an op
 **-Options-**  
 >parcs342  
 >parcs343  
->nuscale_database  
->nuscale_database_legacy  
+>ipwr_database  
+>ipwr_database_legacy  
 >trace50p5  
 >polaris624
 
@@ -416,7 +416,7 @@ generations then the optimization will be canceled.
 >termination_generations: 0  
 
 **-Notes-**  
-> The spearman termination criteria is only available for the nuscale_database and is generally not  
+> The spearman termination criteria is only available for the ipwr_database and is generally not  
 > recommended  by the developers.
 
 **-Input Example-**  
@@ -471,11 +471,11 @@ $$
 $$
 
 **-Options-**   
-> max_boron &nbsp; &nbsp; &nbsp; (parcs343, parcs342, nuscale_database)  
-> pinpowerpeaking &nbsp; &nbsp; &nbsp; (parcs343, parcs342, polaris624, nuscale_database)  
-> fdeltah &nbsp; &nbsp; &nbsp; (parcs343, parcs342, nuscale_database)  
-> cycle_length &nbsp; &nbsp; &nbsp; (parcs343, parcs342, nuscale_database)  
-> assembly_burnup &nbsp; &nbsp; &nbsp; (nuscale_database)  
+> max_boron &nbsp; &nbsp; &nbsp; (parcs343, parcs342, ipwr_database)  
+> pinpowerpeaking &nbsp; &nbsp; &nbsp; (parcs343, parcs342, polaris624, ipwr_database)  
+> fdeltah &nbsp; &nbsp; &nbsp; (parcs343, parcs342, ipwr_database)  
+> cycle_length &nbsp; &nbsp; &nbsp; (parcs343, parcs342, ipwr_database)  
+> assembly_burnup &nbsp; &nbsp; &nbsp; (ipwr_database)  
 > cost_fuelcycle &nbsp; &nbsp; &nbsp; (parcs343, parcs342)  
 > av_fuelenrichment &nbsp; &nbsp; &nbsp; (parcs343, parcs342)  
 > maxcladtemp &nbsp; &nbsp; &nbsp; (trace50p5)  
