@@ -1946,6 +1946,27 @@ The shorthand for repeated strings can only be used for optimizations using PARC
 >parcs_data:  
 >&nbsp; depletion_steps: 1, 1, 2\*14, 3\*30, 4\*60, 2\*120, 100  
 
+## _eoc\_extrapolate_
+This setting is used in the 'parcs_data' initialization and is used to tell MIDAS if the true core cycle  
+length will be estimated by extraploating from the parcs outputs.  
+
+If extrapolation is toggled, MIDAS will extrapolate from the last instance of non-zero boron concentration  
+to estimate the cycle length. If the extrapolation is turned off, then MIDAS will use the last instance of  
+non-zero boron as the efpd.  
+
+**-Options-**  
+>boolean  
+
+**-Default-**  
+>True
+
+**-Notes-**  
+>If set to False, the cycle length will be slightly under represented.  
+
+**-Input Example-**  
+>parcs_data:  
+>&nbsp; eoc_extrapolate: False
+
 ## _equilibrium\_cycles_
 This setting is used by the 'parcs_data' initialization and is used to determine how many cycles an  
 equilibirum core will be run for during equilbirum cycle optimizations.   
