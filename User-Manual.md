@@ -1,6 +1,6 @@
 # Introduction 
 
-**As of 6/10/2025, the user manual is valid only for the 'devel' branch of MIDAS**
+**As of 6/29/2026, the user manual is valid for MIDAS v2.0.0  (main branch)**
 
 Settings provided as strings are automatically converted to lowercase and whitespaces will be changed to   
 underscores by the MIDAS input parser. For example, if the optimizer setting is set to "Genetic Algorithm",  
