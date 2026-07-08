@@ -39,6 +39,7 @@ The figure below illustrates how full and diagonal symmetries for a 10x10 BWR la
   <alt="bwr_sym" src="https://github.com/user-attachments/assets/48647410-02d9-4fa4-842a-596ce7452928" width="450">
 </p>
 
+<img width="1378" height="644" alt="bwr_sym" src="https://github.com/user-attachments/assets/5ec5804d-671e-4874-a21c-5d05ecb0e44f" />
 
 # IPWR Database 
 
