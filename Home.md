@@ -83,7 +83,6 @@ C Howard, J Hou,
 Conference: International Conference on Physics of Reactors (PHYSOR), https://doi.org/10.5281/zenodo.20803421, 2026.
 
 <a id="11">[11]</a> 
-
 J Edney, N Rollins, C Parisi, R Christian, S Lawrence, J Hou,
 *Optimization of Equilibrium Core Shuffling Scheme for Extended Power Uprate Scenarios*,
 Conference: International Conference on Physics of Reactors (PHYSOR), https://doi.org/10.5281/zenodo.20803326, 2026.
