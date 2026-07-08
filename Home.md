@@ -5,9 +5,10 @@ engineering optimization problems. It was first conceived in 2018 for LWR fuel l
 it grew in both optimization approaches and application space as it as it expanded to PWR loading pattern  
 optimization problems. It adopted its current name, MIDAS, and has since been continuously developed, with  
 new techniques and applications added regularly. Currently, it supports optimizations for LWR fuel lattices  
-and core designs. The optimization suite has several algorithms currently available including traditional meta  
-heuristic, and machine learning techniques. MIDAS can interface with widely used reactor design tools, such as  
-PARCS and Polaris, and due to the modular design of the code new interfaces can be easily implemented. 
+and core designs. MIDAS can also handle generic categorical and numerical optimization problems (devel). The  
+optimization suite has several algorithms currently available including traditional meta heuristic, and machine  
+learning techniques. MIDAS can interface with widely used reactor design tools, such as PARCS and Polaris,  
+and due to the modular design of the code new interfaces can be easily implemented. 
 
 # MIDAS Flowchart 
 
@@ -29,7 +30,7 @@ algorithmic generation of solutions is clearly separated.
 <img src="https://github.com/user-attachments/assets/632c3eba-240b-4bae-83cf-a3d721e7afb2" style="display: block; margin: 0 auto;">
 <!-- <img src="https://github.com/user-attachments/assets/75294057-8af6-4704-b7f4-e84280f22997" width="500"> -->
 
-# References
+# MIDAS Publications
 
 <a id="1">[1]</a> 
 B. Andersen, G. Delipei, D. Kropaczek, and J. Hou,
