@@ -10,7 +10,18 @@ MIDAS can natively handle common core symmetries to reduce the design space and 
 
 # Equilibrium Cycle LWR
 
+The equilibrium cycle optimization is an extension of the fresh fuel optimization where both fresh and burned fuel types are present in the loading pattern. When evaluating the effectiveness of a solution the core is created in PARCS and run for several operational cycles until the operating conditions do not change from the N-1 to the Nth cycle. When generating solutions, MIDAS generates a fresh fuel loading pattern
+and a shuffling scheme. To generate the shuffling scheme, MIDAS first distributes fresh fuel across the core in a fashion similar to during fresh fuel optimizations, it then adds the locations of the fresh fuel into a bin to represent the fuel inventory available for the once burned fuel. MIDAS
+then distributes the assemblies from this bin into the core and these new locations are added to another bin for the subsequent batch of burned assemblies. This process repeats until the core is full and the user specified number of batches has been distributed. This method ensures that physically correct designs are created where each assembly can always be traced back to a fresh fuel assembly. Each gene (assembly) in the chromosome that represents the loading pattern contains two pieces of information. The first being what batch this assembly belongs to and the second being the location that the assembly existed in during the previous operational cycle. If the assembly is fresh then the second data point is replaced by the assembly type. The multiplicity map is again used for fresh fuel limitations and also to meet user imposed batch size limitations During an optimization process, when a perturbation occurs MIDAS will swap out assemblies using the previously created bins to ensure that continuity is maintained in the new design.
+
+The figure below illustrates how MIDAS internally represents the genes to encode the equilibrium cycle loading pattern and perform the optimization.
+<p align="center">
+  <img alt="eq_cycle_encoding" src="https://github.com/user-attachments/assets/01048c33-1078-4c3b-a127-abfadbdaf5bc" width="450">
+</p>
+
 # Lattice Physics 
+
+# IPWR Database 
 
 # Categorical (devel)
 
