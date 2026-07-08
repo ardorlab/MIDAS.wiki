@@ -41,7 +41,17 @@ The figure below illustrates how full and diagonal symmetries for a 10x10 BWR la
 
 # IPWR Database 
 
+The IPWR database is a database of all possible solutions for a fresh fuel integrated pressurized water reactor. The design of the IPWR is based on the NuScale US600 core. The model contains 6 unique fuel assembly designs and 37 total assemblies. The IPWR was modeled using the Polaris to PARCS workflow both of which require licenses to use, however because neither code is run when using the database anybody can use it for their optimizations. The performance parameters of each core configuration with octant symmetry is stored in the database totaling 1,679,616 unique designs. While the design space is relatively large, it is small enough that the global optimum can be identified for a given set of design objectives. This allows for the database to act as a test problem to validate the performance of the available optimization algorithms.  
 
+The tables below overview the assembly designs and the modeling parameters. 
+
+<p align="center">
+  <img alt="ipwr_assemb" src="https://github.com/user-attachments/assets/2f3e1429-c538-460d-b1ec-c1ba364aa72b" width="700">
+</p>
+
+<p align="center">
+  <img alt="ipwr_params" src="https://github.com/user-attachments/assets/bf2b4147-fefa-4b28-a93f-2963e793519e" width="325">
+</p>
 
 
 
