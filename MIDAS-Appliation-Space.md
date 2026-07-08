@@ -53,8 +53,11 @@ The tables below overview the assembly designs and the modeling parameters.
   <img alt="ipwr_params" src="https://github.com/user-attachments/assets/bf2b4147-fefa-4b28-a93f-2963e793519e" width="325">
 </p>
 
-
-
 # Categorical (devel)
+Categorical optimization problems are are a class of optimization where the genes used to populate a chromosome are composed of discrete non-ordered variables. MIDAS has built in functionality to handle categorical optimizations which can be fully defined using the yaml input file. MIDAS contains a traveling salesman problem module to demonstrate its categorical optimization capabilities. The Tabu search sample input optimizes over this problem. More categorical optimization problems can easily be added to MIDAS through additional modules.
+
+Loading pattern and lattice physics optimizations are both forms of categorical optimizations. These get special treatment over other problems due to the solution symmetries.
+
 
 # Numerical (devel)
+Numerical optimizations are problems that optimize over a range of numbers to find the values which maximize performance. MIDAS has built in functionality to handle both fully continuous and discrete numeric values during the optimization. MIDAS can even conduct an optimization between mixed continuous and discrete variables. There are several modules available in MIDAS demonstrating these capabilities including: list sums, the Styblinski-Tang function, and the Levy Function. When conducting optimizations, MIDAS encodes the variables by normalizing all of the genes to exist within a range of 0 and 1 which allows for MIDAS to easily make perturbations without worrying about valid gene values. The true gene values are realized only when reporting solutions to the user and when interfacing with the problem modules.
