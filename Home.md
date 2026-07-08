@@ -71,3 +71,10 @@ https://doi.org/10.3390/eng3040036, 2022.
 K Ogujiuba, J Mikouchi-Lopez, G Delipei, J Hou,
 *C3-LPO:A Machine Learning Based Surrogate Model for Reactor Design Evaluation and Optimization*,
 Conference: International Conference on Physics of Reactors (PHYSOR),  https://doi.org/10.3390/eng3040036, 2024.
+
+
+<a id="9">[9]</a> 
+K Nguyen, G Delipei, J Kim, M Abdo, C Wang, J Hou,
+*Deep Neural Operator Surrogate Models for Light Water Reactor Design Optimization*,
+Conference: International Conference on Physics of Reactors (PHYSOR), https://doi.org/10.5281/zenodo.20803310, 2026.
+
