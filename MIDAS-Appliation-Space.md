@@ -8,7 +8,7 @@ MIDAS can natively handle common core symmetries to reduce the design space and 
   <img alt="157_pwr" src="https://github.com/user-attachments/assets/d9fae4be-776a-4bed-9ee4-bd019f504d02" width="850">
 </p>
 
-Core shapes that are natively compatible with MIDAS fresh fuel optimizations are: 
+Core shapes that are natively supported by MIDAS for fresh fuel optimizations are: 
 
 * 193 assembly PWR
 * 157 assembly PWR
@@ -26,6 +26,8 @@ The figure below illustrates how MIDAS internally represents the genes to encode
 <p align="center">
   <img alt="eq_cycle_encoding" src="https://github.com/user-attachments/assets/01048c33-1078-4c3b-a127-abfadbdaf5bc" width="450">
 </p>
+
+All core shapes that are compatible for fresh fuel optimizations are also compatible with equilibrium core optimizations, however octant symmetry PWRs are not natively supported as it is impossible to conduct this optimization without introducing biases (octant symmetry BWRs can be conducted without bias).
 
 # Lattice Physics 
 
