@@ -29,8 +29,10 @@ The figure below illustrates how MIDAS internally represents the genes to encode
 
 All core shapes that are compatible for fresh fuel optimizations are also compatible with equilibrium core optimizations, however octant symmetry PWRs are not natively supported as it is impossible to conduct this optimization without introducing biases (octant symmetry BWRs can be conducted without bias).
 
+
 # Lattice Physics 
 
+Lattice physics optimizations are similar to the previous two optimizations swapping out assemblies for fuel pins which are now distributed across a single assembly lattice. During the optimization, MIDAS selects from a set of user defined fuel pins and distributes them across the lattice. MIDAS then perturbs the lattice designs in search of an improved performance solution. Just like the other optimizations, users can define limitations on the number of fuel pin instances and on the locations a fuel pin can exist. Common fuel lattice design objectives are natively available through the polaris642 module which can be used to evaluate the effectiveness of a lattice. These can include the peaking factor, maximum reactivity, and burnup at which the reactivity becomes sub critical. MIDAS supports both PWR and BWR optimizations with different symmetry options depending on the system. For PWRs full, quarter, and octant symmetries are available. For BWRs full and diagonal symmetries are available. The diagonal asymmetry makes the assembly symmetric across the main diagonal splitting the lattice into an upper and lower triangle which is common for BWR lattice design.
 # IPWR Database 
 
 # Categorical (devel)
