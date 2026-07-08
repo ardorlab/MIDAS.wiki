@@ -61,3 +61,8 @@ American Nuclear Society Advances in Nuclear Fuel Management conference (accepte
 B Andersen, 
 *Development and assessment of multi-objective optimization utilizing genetic algorithms for nuclear fuel assembly design*,
 M.S. thesis, North Carolina State University, Department of Nuclear Engineering, 2018.
+
+<a id="7">[7]</a> 
+B Andersen, J Hou, A Godfrey, D Kropaczek,
+*A Novel Method for Controlling Crud Deposition in Nuclear Reactors Using Optimization Algorithms and Deep Neural Network Based Surrogate Models*
+https://doi.org/10.3390/eng3040036 
