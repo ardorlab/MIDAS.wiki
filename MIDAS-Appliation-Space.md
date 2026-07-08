@@ -4,7 +4,9 @@ These optimizations include the distribution of fresh fuel assemblies across a L
 
 MIDAS can natively handle common core symmetries to reduce the design space and constrain the solutions to loading patterns resembling standard practices. MIDAS is able to keep track of the number of assembly instances with core symmetries through multiplicity maps which are stored internally allowing MIDAS to keep track of full core values while continuing to optimize on higher symmetries. The figure below shows the full, quarter, and octant core symmetries for a 157 assembly PWR that MIDAS is able to optimize over. It also shows the multiplicity maps that MIDAS uses for each symmetry type.
 
- 
+<p align="center">
+  <img alt="157_pwr" src="https://github.com/user-attachments/assets/d9fae4be-776a-4bed-9ee4-bd019f504d02" width="850">
+</p>
 
 # Equilibrium Cycle LWR
 
