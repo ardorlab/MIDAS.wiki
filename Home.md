@@ -72,9 +72,29 @@ K Ogujiuba, J Mikouchi-Lopez, G Delipei, J Hou,
 *C3-LPO:A Machine Learning Based Surrogate Model for Reactor Design Evaluation and Optimization*,
 Conference: International Conference on Physics of Reactors (PHYSOR),  https://doi.org/10.3390/eng3040036, 2024.
 
-
 <a id="9">[9]</a> 
 K Nguyen, G Delipei, J Kim, M Abdo, C Wang, J Hou,
 *Deep Neural Operator Surrogate Models for Light Water Reactor Design Optimization*,
 Conference: International Conference on Physics of Reactors (PHYSOR), https://doi.org/10.5281/zenodo.20803310, 2026.
+
+<a id="10">[10]</a> 
+C Howard, J Hou,
+*Design Optimization of a Heat-Pipe Microreactor Design using Bayesian Optimization*,
+Conference: International Conference on Physics of Reactors (PHYSOR), https://doi.org/10.5281/zenodo.20803421, 2026.
+
+<a id="11">[11]</a> 
+
+J Edney, N Rollins, C Parisi, R Christian, S Lawrence, J Hou,
+*Optimization of Equilibrium Core Shuffling Scheme for Extended Power Uprate Scenarios*,
+Conference: International Conference on Physics of Reactors (PHYSOR), https://doi.org/10.5281/zenodo.20803326, 2026.
+
+<a id="12">[12]</a> 
+C Howard, 
+*Design Optimization of a Heat-Pipe Microreactor Using Bayesian Optimization*,
+M.S. thesis, North Carolina State University, Department of Nuclear Engineering, 2026.
+
+<a id="13">[13]</a> 
+N Rollins, 
+*Development of an Advanced Framework for PWR Power Uprates and Equilibrium Cycle Optimization*,
+PhD thesis, North Carolina State University, Department of Nuclear Engineering, 2025.
 
