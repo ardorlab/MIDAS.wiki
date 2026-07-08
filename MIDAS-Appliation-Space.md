@@ -8,6 +8,14 @@ MIDAS can natively handle common core symmetries to reduce the design space and 
   <img alt="157_pwr" src="https://github.com/user-attachments/assets/d9fae4be-776a-4bed-9ee4-bd019f504d02" width="850">
 </p>
 
+Core shapes that are natively compatible with MIDAS fresh fuel optimizations are: 
+
+* 193 assembly PWR
+* 157 assembly PWR
+* 764 assembly BWR
+
+All core shapes are compatible with full, quarter, and octant symmetries, and additional core shapes can easily be added to this catalog.
+
 # Equilibrium Cycle LWR
 
 The equilibrium cycle optimization is an extension of the fresh fuel optimization where both fresh and burned fuel types are present in the loading pattern. When evaluating the effectiveness of a solution the core is created in PARCS and run for several operational cycles until the operating conditions do not change from the N-1 to the Nth cycle. When generating solutions, MIDAS generates a fresh fuel loading pattern
