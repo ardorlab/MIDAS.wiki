@@ -66,3 +66,8 @@ M.S. thesis, North Carolina State University, Department of Nuclear Engineering,
 B Andersen, J Hou, A Godfrey, D Kropaczek,
 *A Novel Method for Controlling Crud Deposition in Nuclear Reactors Using Optimization Algorithms and Deep Neural Network Based Surrogate Models*,
 https://doi.org/10.3390/eng3040036, 2022.
+
+<a id="8">[8]</a> 
+K Ogujiuba, J Mikouchi-Lopez, G Delipei, J Hou,
+*C3-LPO:A Machine Learning Based Surrogate Model for Reactor Design Evaluation and Optimization*,
+Conference: International Conference on Physics of Reactors (PHYSOR),  https://doi.org/10.3390/eng3040036, 2024.
