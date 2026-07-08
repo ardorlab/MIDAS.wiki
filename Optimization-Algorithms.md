@@ -13,5 +13,11 @@ future work
 # Parallel Simulated Annealing (PSA)
 future work 
 
+# Gradient Descent (GD)
+future work 
+
+# Tabu Search (TS)
+future work 
+
 # Reinforcement Learning (RL)
 future work
