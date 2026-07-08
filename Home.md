@@ -64,5 +64,5 @@ M.S. thesis, North Carolina State University, Department of Nuclear Engineering,
 
 <a id="7">[7]</a> 
 B Andersen, J Hou, A Godfrey, D Kropaczek,
-*A Novel Method for Controlling Crud Deposition in Nuclear Reactors Using Optimization Algorithms and Deep Neural Network Based Surrogate Models*
-https://doi.org/10.3390/eng3040036 
+*A Novel Method for Controlling Crud Deposition in Nuclear Reactors Using Optimization Algorithms and Deep Neural Network Based Surrogate Models*,
+https://doi.org/10.3390/eng3040036, 2022.
