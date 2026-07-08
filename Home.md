@@ -7,19 +7,27 @@ optimization problems. It adopted its current name, MIDAS, and has since been co
 new techniques and applications added regularly. Currently, it supports optimizations for LWR fuel lattices  
 and core designs. The optimization suite has several algorithms currently available including traditional meta  
 heuristic, and machine learning techniques. MIDAS can interface with widely used reactor design tools, such as  
-PARCS and Polaris, and due to the modular design of the code new interfaces can be easily implemented. More  
-information about MIDAS and its applications can be found in our references.
+PARCS and Polaris, and due to the modular design of the code new interfaces can be easily implemented. 
 
-# MIDAS Flowchart and Architecture
+# MIDAS Flowchart 
 
 MIDAS aims at allowing a flexible management of optimization algorithms, optimization problems and codes.  
 All classes in MIDAS are modular allowing for easy implementation of new optimization algorithms and  
 applications.
 
+A unique aspect of MIDAS' architecture is that the performance evaluation of solutions and the algorithmic   
+generation of individuals is separated. This greatly enhances the modularity of the code as the algorithm  
+modules are required to perform fewer functions and a single module is needed for the performance evaluations.  
+To facilitate this, the input to the algorithm modules is the population of solution objects which include all  
+aspects of the solutions including the chromosome and affiliated fitness value and the output of the modules  
+are the new chromosomes themselves. 
+
+Below is the general flowchart of an optimization executed through MIDAS where the solution evaluation and the  
+algorithmic generation of solutions is clearly separated. 
 
 <!-- ![mof](https://github.com/ardorlab/MOF/assets/61293473/9b537c25-4377-47f5-a927-2054c1a2da8d) -->
 <img src="https://github.com/user-attachments/assets/632c3eba-240b-4bae-83cf-a3d721e7afb2" style="display: block; margin: 0 auto;">
-<img src="https://github.com/user-attachments/assets/75294057-8af6-4704-b7f4-e84280f22997" width="500">
+<!-- <img src="https://github.com/user-attachments/assets/75294057-8af6-4704-b7f4-e84280f22997" width="500"> -->
 
 # References
 
