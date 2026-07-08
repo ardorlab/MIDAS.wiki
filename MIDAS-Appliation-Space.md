@@ -33,7 +33,18 @@ All core shapes that are compatible for fresh fuel optimizations are also compat
 # Lattice Physics 
 
 Lattice physics optimizations are similar to the previous two optimizations swapping out assemblies for fuel pins which are now distributed across a single assembly lattice. During the optimization, MIDAS selects from a set of user defined fuel pins and distributes them across the lattice. MIDAS then perturbs the lattice designs in search of an improved performance solution. Just like the other optimizations, users can define limitations on the number of fuel pin instances and on the locations a fuel pin can exist. Common fuel lattice design objectives are natively available through the polaris642 module which can be used to evaluate the effectiveness of a lattice. These can include the peaking factor, maximum reactivity, and burnup at which the reactivity becomes sub critical. MIDAS supports both PWR and BWR optimizations with different symmetry options depending on the system. For PWRs full, quarter, and octant symmetries are available. For BWRs full and diagonal symmetries are available. The diagonal asymmetry makes the assembly symmetric across the main diagonal splitting the lattice into an upper and lower triangle which is common for BWR lattice design.
+
+The figure below illustrates how full and diagonal symmetries for a 10x10 BWR lattice.
+<p align="center">
+  <alt="bwr_sym" src="https://github.com/user-attachments/assets/48647410-02d9-4fa4-842a-596ce7452928" width="450">
+</p>
+
+
 # IPWR Database 
+
+
+
+
 
 # Categorical (devel)
 
