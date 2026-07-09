@@ -30,8 +30,19 @@ A flow chart of SA is shown below.
 
 
 # Parallel Simulated Annealing (PSA)
-PSA is an optimization algorithm which expands upon SA and removes its biggest weakness which is being restricted to serial computations. PSA also makes improvements elsewhere through the use of a solution buffer, global and local temperatures, and the use of parallel threads. PSA has been shown to greatly improve the balance of exploration and exploitation as compared to SA and lead to considerably better optimization results. 
+PSA is an optimization algorithm which expands upon SA and removes its biggest weakness which is being restricted to serial computations. PSA also makes improvements elsewhere through the use of a solution buffer, global and local temperatures, and the use of parallel threads. PSA has been shown to greatly improve the balance of exploration and exploitation as compared to SA and leads to considerably better optimization results. 
 
+PSA is initialized by generating a number of solutions to populate the solution buffer. This buffer is used to store high performing solutions which can be used later during the optimization process. From here multiple SA threads are initialized; the number of threads depending on the number of processors used in the calculation. Each thread selects a solution from the buffer using fitness weighted random probability. This solution is then used as a starting point for the independent SA optimizations. The temperature value in each SA thread is also initialized by the global temperature value. Each SA thread is then allowed to optimize the solution independently updating its local temperature values along the way. Once each SA thread has iterated for the required number of iterations, the best performing solution from each thread is used to update the buffer. During the buffer update process, the oldest and worst performing solutions are replaced by the new solutions. The global temperature is then updated using the same methods as typical SA algorithms. In the next iteration the SA threads will select solutions from the updated buffer and initialize the temperature from the new global temperature value. This process iterates until a termination criteria is met.
+
+While PSA is a parallel algorithm, its parallel implementation is vastly different from other algorithms. All other algorithms in MIDAS are parallelized only in the evaluation step of the optimization where computationally expensive external codes are used. For PSA, entire SA threads are run in parallel 
+where all aspects of the SA optimization are done within the thread including the solution evaluations. This unfortunately means that increasing the number of processors will not speed up the optimization. Increasing the number of processors will instead result in no change in computation time, but the optimization dynamics will greatly change as there are more independent SA threads and subsequently more opportunities for exploration.
+
+In the MIDAS yaml input files, the population size determines the number of iterations per SA thread, and the number of generations determines the number of buffer update iterations. The number of SA threads is determined using the *--cpus* options when running MIDAS. Note that the total number of code executions is the multiplication of the population size, number of generations, and number of threads.
+
+A flow chart of PSA is shown below.  
+<p align="center">
+  <img alt="PSA" src="https://github.com/user-attachments/assets/cfe27e02-f7c0-4bf1-9665-5be715c05e85" width="550">
+</p>
 
 
 # Bayesian Optimization (BO)
