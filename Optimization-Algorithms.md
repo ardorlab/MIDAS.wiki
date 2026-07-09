@@ -1,7 +1,15 @@
 # Genetic Algorithm (GA)
-GA is based on the process of natural selection and the survival of the fittest. Initially, a population $N$ of random solutions $x^0_1 \dots x^0_N$ is generated. These solutions are considered the Generation 0 and can be seen as a chromosome with every $x^0_i \in \mathcal{X}^d$ having $d$ genes. The GA optimization continues with an iterative procedure between *Evaluation*, *Selection* and *Reproduction*. In the *Evaluation* step, every solution is evaluated to compute the corresponding fitness. In the *Selection* step, based on their fitness some solutions are selected to become parents for the next generation. A tournament selection approach is used for this step. In the *Reproduction* step, the selected parent solutions mate using a cross-over operator to produce a child. Mutation of one of the child genes can occur with some probability to allow for increased randomness in the process. A total of $N$ children are obtained that constitute the next Generation $x^1_1 \dots x^1_N$. This procedure is repeated until a predefined number of generations G is reached. The total number of code evaluations, excluding the initial population, is $N \times G$. 
+GA is an optimization algorithm based on the process of natural selection and the survival of the fittest. GA works by encoding a solution to a problem into a 'chromosome' which is a list of the attributes being optimized, and each attribute is known as a 'gene'. By encoding a number of solutions, GA can create more optimal solutions by iterating through a process of *Evaluation*, *Selection* and *Reproduction*. Note that a set of chromosomes is a 'population' and each iteration of the optimization is a 'generation'. 
+
+During the evaluation step, the algorithm will evaluate the performance of each chromosome through the fitness function. The fitness function is a mathematical function taking into account each of the optimization objectives which is used to compute the scalar fitness value. The fitness value is then used to represent the performance of a chromosome, i.e., how good the chromosome is.
+
+Selection follows evaluation and is the method of pairing chromosome together for reproduction. Many different selection methods exist, all of which rely on the fitness value of each chromosome. The most common method is the tournament method where two chromosome are randomly selected from the population of chromosomes. From these two, the chromosome with a higher fitness value is selected to be a 'parent'. This process is then repeated with the remaining chromosomes to select the second parent. This particular method leans towards paring high performing chromosomes together as parents while also enabling chromosome of different performances to mix. MIDAS contains a number of different selection methods each with unique ways of handling exploration and exploitation.
+
+Once the parent pairs are found, reproduction can occur. During reproduction, the parent chromosomes are mixed to create 'children' which will contain attributes of both parents. Like selection, many different reproduction methods occur which are typically referred to as 'crossover' methods. A popular crossover method is the uniform crossover which sequentially compares the parents chromosomes one gene at a time. When comparing the genes, if two genes at the same location in chromosome are found to be different, then they have a chance to be swapped between the two chromosomes. This chance depends on the user defined crossover rate. After comparing the parent chromosomes and swapping genes, there are now two unique chromosomes which are distinct from the parents and are called 'children'. After all of the children are created, the children become the parents of the next generation and the cycle repeats.
+
+By repeating evaluation, selection, and reproduction over many generations, there is an evolutionary push causing the overall performance of the chromosomes to improve. This process enables GA to create and identify optimal solutions to a problem.
   
-A flow chart of the GA in MIDAS is shown below.  
+A flow chart of GA is shown below.  
 <img src="https://github.com/user-attachments/assets/e378f22b-1d63-4af4-b035-cc39fde12b90" width="250">
 
 
@@ -13,11 +21,11 @@ future work
 # Parallel Simulated Annealing (PSA)
 future work 
 
-# Gradient Descent (GD)
+# Gradient Descent (GD) (devel)
 future work 
 
-# Tabu Search (TS)
+# Tabu Search (TS) (devel)
 future work 
 
-# Reinforcement Learning (RL)
+# Reinforcement Learning (RL) (devel)
 future work
