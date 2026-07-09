@@ -29,9 +29,8 @@ A flow chart of SA is shown below.
 </p>
 
 
-
 # Parallel Simulated Annealing (PSA)
-future work 
+PSA is an optimization algorithm which expands upon SA and removes its biggest weakness which is being restricted to serial computations. PSA also makes improvements elsewhere through the use of a solution buffer, global and local temperatures, and the use of parallel threads. PSA has been shown to greatly improve the balance of exploration and exploitation as compared to SA and lead to considerably better optimization results. 
 
 
 
