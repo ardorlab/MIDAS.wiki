@@ -21,6 +21,9 @@ SA is initialized either using a provided starting solution or by randomly gener
 
 In MIDAS multiple temperature update methods are available which can be used to change the balance of exploration and exploitation. Note that typically SA is used to minimize a 'Cost' function rather than maximizing a fitness function. This change was made in support of MIDAS' modularity where the fitness function module is shared across all of the algorithms. This means that this SA is used slightly different than typical implementations however the optimization dynamics are effectively equivalent.   
 
+Due to the sequential nature of the SA algorithm, this optimization methodology is the only methodology in MIDAS which cannot be used in parallel optimizations.
+
+A flow chart of SA is shown below.  
 <p align="center">
   <img alt="SA" src="https://github.com/user-attachments/assets/6c3995d5-e625-4769-95f0-ce5029c6d78f" width="600">
 </p>
