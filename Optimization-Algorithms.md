@@ -10,8 +10,9 @@ Once the parent pairs are found, reproduction can occur. During reproduction, th
 By repeating evaluation, selection, and reproduction over many generations, there is an evolutionary push causing the overall performance of the chromosomes to improve. This process enables GA to create and identify optimal solutions to a problem.
   
 A flow chart of GA is shown below.  
-<img src="https://github.com/user-attachments/assets/e378f22b-1d63-4af4-b035-cc39fde12b90" width="250">
-
+<p align="center">
+  <img alt="GA" src="https://github.com/user-attachments/assets/e378f22b-1d63-4af4-b035-cc39fde12b90" width="350">
+</p>
 
 # Bayesian Optimization (BO)
 
