@@ -14,6 +14,24 @@ A flow chart of GA is shown below.
   <img alt="GA" src="https://github.com/user-attachments/assets/e378f22b-1d63-4af4-b035-cc39fde12b90" width="350">
 </p>
 
+# Simulated Annealing (SA) 
+SA is an optimization method taking inspiration from the annealing metallurgy process where metal is heated to a high temperature and slowly allowed to cool resulting in lower energy crystalline structures. SA mimics this process through the use of a 'temperature' value which determines the randomness of exploration in a design space. The temperature decreases as the optimization progresses which effectively transitions the algorithm from exploration based to exploitation. 
+
+SA is initialized either using a provided starting solution or by randomly generating one. This solution is designated as the 'active' solution. At this point the temperature starts at its initialized value. SA then perturbs the active solution and compares its fitness to the fitness of the newly generated solution. This new solution is designated as the 'challenger' solution. From here, three potential pathways emerge. The first being that the challenger is better than the active solution. In this case the challenger becomes the new active solution. The second and third pathways occur only if the challenger is worse than the active solution. In this scenario a probability function is used to determine the percent chance of the challenger replacing the active solution. The probability function depends on the fitness of both solutions as well as the temperature value. If, based on the probability, the challenger solution does not replace the active solution then no changes are made. At this point, regardless of pathway taken, the temperature value is lowered using a temperature update method and the process iterates until a termination criteria is met.      
+
+In MIDAS multiple temperature update methods are available which can be used to change the balance of exploration and exploitation. Note that typically SA is used to minimize a 'Cost' function rather than maximizing a fitness function. This change was made in support of MIDAS' modularity where the fitness function module is shared across all of the algorithms. This means that this SA is used slightly differently than typical implementations however the optimization dynamics are effectively equivalent.   
+
+<p align="center">
+  <img alt="SA" src="https://github.com/user-attachments/assets/6c3995d5-e625-4769-95f0-ce5029c6d78f" width="600">
+</p>
+
+
+
+# Parallel Simulated Annealing (PSA)
+future work 
+
+
+
 # Bayesian Optimization (BO)
 BO is a machine learning based optimization method which leverages a surrogate model to explore the design space of the optimization problem and identify high performance solutions. In particular BO samples the design space to generate data and train a surrogate model. A sampling criterion known as the 'acquisition function' is then optimized to create a new set of samples which are evaluated and added to the training data. After sufficient iterations, the surrogate model becomes accurate enough that the acquisition function can reliably guide sampling toward high-performing regions of the design space.
 
@@ -25,15 +43,6 @@ A flow chart of BO is shown below.
 </p>
 
 
-
-
-
-
-# Simulated Annealing (SA) 
-future work
-
-# Parallel Simulated Annealing (PSA)
-future work 
 
 # Gradient Descent (GD) (devel)
 future work 
