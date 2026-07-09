@@ -15,6 +15,19 @@ A flow chart of GA is shown below.
 </p>
 
 # Bayesian Optimization (BO)
+BO is a machine learning based optimization method which leverages a surrogate model to explore the design space of the optimization problem and identify high performance solutions. In particular BO samples the design space to generate data and train a surrogate model. A sampling criterion known as the 'acquisition function' is then optimized to create a new set of samples which are evaluated and added to the training data. After sufficient iterations, the surrogate model becomes accurate enough that the acquisition function can reliably guide sampling toward high-performing regions of the design space.
+
+The MIDAS implementation employs the Gaussian Process machine learning technique as the surrogate model used during the optimization. A number of acquisition functions are available to users, and the gradient based optimization technique L-BFGS-B is used to sample the new evaluation points. MIDAS employs an encoding/decoding scheme to represent discrete categorical solution spaces as continuous spaces allowing the algorithm to optimize over all kinds of optimization problems. 
+
+A flow chart of BO is shown below.  
+<p align="center">
+  <img alt="BO" src="https://github.com/user-attachments/assets/6cafabb2-6641-4c0d-9e4f-26430b3fca28" width="350">
+</p>
+
+
+
+
+
 
 # Simulated Annealing (SA) 
 future work
