@@ -70,7 +70,11 @@ A flow chart of GD and SGD is shown below.
 </p>
 
 # Tabu Search (TS) (devel)
-future work 
+TS is a local search algorithm which is enhanced to conduct global optimizations through the use of a 'tabu list'. It does this by generating 'tabu' moves during the optimization, which constrains the design space exploration and forces the underlying local search algorithm to escape sub-optimal regions. Tabu moves are specific solution perturbations that are blacklisted and cannot be used to update the 'active' solution unless the 'aspiration' criteria is met. The tabu list is a set of tabu moves which is dynamically updated during the optimization.
+
+TS is initialized either using a provided starting solution or by randomly generating one. This starting point is designated as the 'active' solution. After initializing, a population is created by perturbing the active solution. The fitness of these new solutions are then evaluated and the individual with the best fitness is selected to be the new active. Note that when selecting the new active solution, the individual with the best fitness is always selected to be the new active even if the previous active solution has a higher fitness value. As it has been described so far, the optimization process is purely a local search. This process forms the basis of TS. 
+
+After every local search iteration, a tabu move is added to the tabu list. The tabu move added is the inverse of the move used going from the previous active solution to the new active solution. 
 
 # Reinforcement Learning (RL) (devel)
 future work
