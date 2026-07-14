@@ -2,7 +2,7 @@
 
 Internally and Externally MIDAS will employ genetic algorithm nomenclature across all algorithms to ensure consistency and improve readability. Some interchangeable words are: 
 * iteration <-> generation 
-* set of solutions created during generation <-> population 
+* set of solutions created during a generation <-> population 
 * solution <-> chromosome 
 * cost <-> fitness
 
