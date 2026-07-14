@@ -11,7 +11,7 @@ By repeating evaluation, selection, and reproduction over many generations, ther
   
 A flow chart of GA is shown below.  
 <p align="center">
-  <img alt="GA" src="https://github.com/user-attachments/assets/e378f22b-1d63-4af4-b035-cc39fde12b90" width="350">
+  <img alt="GA" src="https://github.com/user-attachments/assets/be385928-868c-45c0-ab79-9dce84b7429e" width="350">
 </p>
 
 # Simulated Annealing (SA) 
@@ -25,9 +25,8 @@ Due to the sequential nature of the SA algorithm, this optimization methodology 
 
 A flow chart of SA is shown below.  
 <p align="center">
-  <img alt="SA" src="https://github.com/user-attachments/assets/6c3995d5-e625-4769-95f0-ce5029c6d78f" width="600">
+  <img alt="SA" src="https://github.com/user-attachments/assets/7c8711d2-c594-4852-9f21-88b975386eb2" width="600">
 </p>
-
 
 # Parallel Simulated Annealing (PSA)
 PSA is an optimization algorithm which expands upon SA and removes its biggest weakness which is being restricted to serial computations. PSA also makes improvements elsewhere through the use of a solution buffer, global and local temperatures, and the use of parallel threads. PSA has been shown to greatly improve the balance of exploration and exploitation as compared to SA and leads to considerably better optimization results. 
@@ -41,9 +40,8 @@ In the MIDAS yaml input files, the population size determines the number of iter
 
 A flow chart of PSA is shown below.  
 <p align="center">
-  <img alt="PSA" src="https://github.com/user-attachments/assets/cfe27e02-f7c0-4bf1-9665-5be715c05e85" width="550">
+  <img alt="PSA" src="https://github.com/user-attachments/assets/be16525b-d2a7-42e2-a6e0-626a437998e6" width="550">
 </p>
-
 
 # Bayesian Optimization (BO)
 BO is a machine learning based optimization method which leverages a surrogate model to explore the design space of the optimization problem and identify high performance solutions. In particular BO samples the design space to generate data and train a surrogate model. A sampling criterion known as the 'acquisition function' is then optimized to create a new set of samples which are evaluated and added to the training data. After sufficient iterations, the surrogate model becomes accurate enough that the acquisition function can reliably guide sampling toward high-performing regions of the design space.
@@ -52,10 +50,8 @@ The MIDAS implementation employs the Gaussian Process machine learning technique
 
 A flow chart of BO is shown below.  
 <p align="center">
-  <img alt="BO" src="https://github.com/user-attachments/assets/6cafabb2-6641-4c0d-9e4f-26430b3fca28" width="350">
+  <img alt="BO" src="https://github.com/user-attachments/assets/f23d1898-6d21-4d4e-963c-b75005d7dd0d" width="350">
 </p>
-
-
 
 # Gradient Descent (GD) (devel)
 GD is a gradient based iterative method for minimizing differentiable multivariate functions. GD optimizes by computing the first-order derivative in each dimension and moving in the direction of steepest descent. GD can be run in two modes, the first being the standard GD configuration and the second being Stochastic Gradient Descent (SGD). SGD differentiates itself from GD by computing the first-order derivatives in a random subset of dimensions rather than all of the available dimensions. This change enables global exploration in the design space rather than a strict local search.  
