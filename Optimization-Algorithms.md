@@ -66,7 +66,7 @@ Because numerical derivatives are required to perform these optimizations, the G
 
 A flow chart of GD and SGD is shown below.  
 <p align="center">
-  <img alt="BO" src="https://github.com/user-attachments/assets/6cafabb2-6641-4c0d-9e4f-26430b3fca28" width="350">
+  <img alt="GD" src="https://github.com/user-attachments/assets/72bad669-dc6e-4d2d-8c81-c3c2d5fd1bb1" width="350">
 </p>
 
 # Tabu Search (TS) (devel)
@@ -80,7 +80,7 @@ When iterating, tabu moves are not used to restrict the perturbations used to cr
 
 A flow chart of TS is shown below.  
 <p align="center">
-  <img alt="BO" src="https://github.com/user-attachments/assets/6cafabb2-6641-4c0d-9e4f-26430b3fca28" width="350">
+  <img alt="TS" src="https://github.com/user-attachments/assets/f9aee8e3-aade-48bb-b81c-b318b39f982c" width="500">
 </p>
 
 # Reinforcement Learning (RL) (devel)
@@ -99,6 +99,7 @@ PPO is an on-policy technique that optimizes directly the policy function $\pi$.
 SAC is an off-policy algorithm that tries to incorporate the benefits of both DQN and PPO, where the former have a better sample efficiency since they can use past experiences, while the later are more stable and have a better convergence. SAC modifies the typical RL objective function of maximizing future rewards to also maximize the entropy of the policy. The entropy can be seen as a measure of randomness in the policy allowing the exploration to be embedded in the RL objective. SAC can be used for only continuous actions. In this work, the SAC implementation in stable-baselines3 is used with main hyperparameters being: the DNN architecture for the actor ($Net_{a}$) and critic ($Net_{c}$) networks; the learning rate ($\eta$); the discount factor ($\gamma$); the minibatch size ($B$); the number of steps that are collected before the learning starts ($N_{start}$); and the number of steps before each model update ($F_{train}$).
 
 ## Deep Q Networks (DQN) 
+
 
 DQN is an off-policy technique that combines Q-Learning with Deep Neural Networks (DNN). In Q-learning, the goal is not to learn the policy but the Q function instead. For every policy $\pi$, the Q function is defined as $Q^{\pi}(a, s)$ and gives a value to every action $a$ at a specific state $s$. This value represents the discounted rewards obtained starting from state $s$, selecting the action $a$ and following the policy $\pi$ thereafter. In DQN, the Q function is approximated by a DNN that is updated along the optimization at specific intervals. Additional techniques such as Experience Replay, that re-use some of the previous interactions, can further improve the DNN learning. DQN can be used for discrete actions only. In this work, the vanilla DQN in stable-baselines3 is used with main hyperparameters being: the DNN architecture ($Net_q$); the learning rate ($\eta$); the discount factor ($\gamma$); the minibatch size ($B$); the number of steps that are collected before the learning starts ($N_{start}$); the number of steps before each model update ($F_{train}$); and the number of steps before the target network is updated ($N_{target}$).
 -->
