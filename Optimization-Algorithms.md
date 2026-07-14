@@ -58,7 +58,16 @@ A flow chart of BO is shown below.
 
 
 # Gradient Descent (GD) (devel)
-future work 
+GD is a gradient based iterative method for minimizing differentiable multivariate functions. GD optimizes by computing the first-order derivative in each dimension and moving in the direction of steepest descent. GD can be run in two modes, the first being the standard GD configuration and the second being Stochastic Gradient Descent (SGD). SGD differentiates itself from GD by computing the first-order derivatives in a random subset of dimensions rather than all of the available dimensions. This change enables global exploration in the design space rather than a strict local search.  
+
+The MIDAS implementation of GD uses numerical differentiation to compute the first-order derivatives. This requires that two evaluations be performed per dimension to compute the gradient. For GD, to ensure that the gradient is computed correctly, any user supplied population size is overwritten to __2d+1__ where __d__ is the number of dimensions. SGD leaves more room for flexibility but still requires that the population size be an odd number less than __d__. 
+
+Because numerical derivatives are required to perform these optimizations, the GD module in MIDAS is restricted only to numeric optimization types. Like SA, GD is typically formulated as a minimization algorithm. However, since MIDAS only supports maximization problems, the MIDAS implementation of GD is more accurately a 'Gradient Ascent' algorithm.
+
+A flow chart of GD and SGD is shown below.  
+<p align="center">
+  <img alt="BO" src="https://github.com/user-attachments/assets/6cafabb2-6641-4c0d-9e4f-26430b3fca28" width="350">
+</p>
 
 # Tabu Search (TS) (devel)
 future work 
