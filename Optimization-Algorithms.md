@@ -70,11 +70,18 @@ A flow chart of GD and SGD is shown below.
 </p>
 
 # Tabu Search (TS) (devel)
-TS is a local search algorithm which is enhanced to conduct global optimizations through the use of a 'tabu list'. It does this by generating 'tabu' moves during the optimization, which constrains the design space exploration and forces the underlying local search algorithm to escape sub-optimal regions. Tabu moves are specific solution perturbations that are blacklisted and cannot be used to update the 'active' solution unless the 'aspiration' criteria is met. The tabu list is a set of tabu moves which is dynamically updated during the optimization.
+TS is a local search algorithm which is enhanced to conduct global optimizations through the use of a 'tabu list'. It does this by generating 'tabu' moves during the optimization, which constrain the design space exploration and forces the underlying local search algorithm to escape sub-optimal regions. Tabu moves are specific solution perturbations that are blacklisted and cannot be used to update the 'active' solution unless the 'aspiration' criteria is met. The tabu list is a set of tabu moves which is dynamically updated during the optimization.
 
 TS is initialized either using a provided starting solution or by randomly generating one. This starting point is designated as the 'active' solution. After initializing, a population is created by perturbing the active solution. The fitness of these new solutions are then evaluated and the individual with the best fitness is selected to be the new active. Note that when selecting the new active solution, the individual with the best fitness is always selected to be the new active even if the previous active solution has a higher fitness value. As it has been described so far, the optimization process is purely a local search. This process forms the basis of TS. 
 
-After every local search iteration, a tabu move is added to the tabu list. The tabu move added is the inverse of the move used going from the previous active solution to the new active solution. 
+After every local search iteration, a tabu move is added to the tabu list. The added tabu move is the inverse of the perturbation used go to from the previous active solution to the new active solution. Any tabu moves that have been identified cannot be used to go from the current active solution to the next. Each additional tabu move constrains the solution space and forces the algorithm to explore new solution types. The number of elements in the tabu list is a user defined hyperparameter, and once the list has reached the maximum size the oldest tabu moves will be replaced by new moves.
+
+When iterating, tabu moves are not used to restrict the perturbations used to create new populations of individuals. it is instead used to restrict the valid perturbations when moving from one active solution to the next. In some instances, a tabu move can be bypassed if a potential solution meets the aspiration criteria. A common aspiration criteria allows a tabu perturbed solution to replace the active solution if the fitness value of the challenger is the highest fitness seen up to this point in the optimization. 
+
+A flow chart of TS is shown below.  
+<p align="center">
+  <img alt="BO" src="https://github.com/user-attachments/assets/6cafabb2-6641-4c0d-9e4f-26430b3fca28" width="350">
+</p>
 
 # Reinforcement Learning (RL) (devel)
 future work
