@@ -1,3 +1,12 @@
+## Note 
+
+Internally and Externally MIDAS will employ genetic algorithm nomenclature across all algorithms to ensure consistency and improve readability. Some interchangeable words are: 
+* iteration <-> generation 
+* set of solutions created during generation <-> population 
+* solution <-> chromosome 
+* cost <-> fitness
+
+
 # Genetic Algorithm (GA)
 GA is an optimization algorithm based on the process of natural selection and the survival of the fittest. GA works by encoding a solution to a problem into a 'chromosome' which is a list of the attributes being optimized, and each attribute is known as a 'gene'. By encoding a number of solutions, GA can create more optimal solutions by iterating through a process of *Evaluation*, *Selection* and *Reproduction*. Note that a set of chromosomes is a 'population' and each iteration of the optimization is a 'generation'. 
 
