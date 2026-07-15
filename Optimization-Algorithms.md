@@ -8,7 +8,7 @@ Internally and Externally MIDAS will employ genetic algorithm nomenclature acros
 
 
 # Genetic Algorithm (GA)
-GA is an optimization algorithm based on the process of natural selection and the survival of the fittest. GA works by encoding a solution to a problem into a 'chromosome' which is a list of the attributes being optimized, and each attribute is known as a 'gene'. By encoding a number of solutions, GA can create more optimal solutions by iterating through a process of *Evaluation*, *Selection* and *Reproduction*. Note that a set of chromosomes is a 'population' and each iteration of the optimization is a 'generation'. 
+GA is an optimization algorithm based on the process of natural selection and the survival of the fittest. GA works by encoding a solution to a problem into a 'chromosome' which is a list of the attributes being optimized. Where each attribute is known as a 'gene'. By encoding a number of solutions, GA can create more optimal solutions by iterating through a process of *Evaluation*, *Selection* and *Reproduction*. Note that a set of chromosomes is a 'population' and each iteration of the optimization is a 'generation'. 
 
 During the evaluation step, the algorithm will evaluate the performance of each chromosome through the fitness function. The fitness function is a mathematical function taking into account each of the optimization objectives which is used to compute the scalar fitness value. The fitness value is then used to represent the performance of a chromosome, i.e., how good the chromosome is.
 
