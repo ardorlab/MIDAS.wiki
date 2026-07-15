@@ -4,7 +4,6 @@ Internally and Externally MIDAS will employ genetic algorithm nomenclature acros
 * iteration <-> generation 
 * set of solutions created during a generation <-> population 
 * solution <-> chromosome 
-* cost <-> fitness
 
 
 # Genetic Algorithm (GA)
