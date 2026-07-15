@@ -28,3 +28,6 @@ The output of every algorithm is a list containing each newly generated chromoso
 1. Add new module to import block of optimizer.py.
 1. Define new alogrithm in build_optimizer function of optimizer.py.
 1. (optional) Add new algorithm module to list of available codes in input_parser.py.
+
+
+# Adding New core sizes 
