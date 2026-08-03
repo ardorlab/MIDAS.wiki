@@ -1079,7 +1079,7 @@ factor of ± epsilon. The fitness values of the children are then used to comput
 
 ## _learning_rate (GD) (devel)_
 This setting allows the user to define the learning rate which controls the size of the step taken during each  
-iteration as the algorithm moves toward an optimia.  
+iteration as the algorithm moves toward an optima.  
 
 **-Options-**  
 >floats  
@@ -1093,6 +1093,24 @@ iteration as the algorithm moves toward an optimia.
 **-Input Example-**  
 >algorithm:  
 >&nbsp; learning_rate: 0.005  
+
+## _stochastic (GD) (devel)_
+This setting enables or disables the stochastic variant of gradient descent (SGD). When stochastic is set to false,  
+the population_size is overwritten and set to 2*n+1 where n is the number of genes per chromosome. If stochastic is  
+true, then any value can be used as long as it is odd and is less than 2*n+1.       
+
+**-Options-**  
+>boolean  
+
+**-Default-**  
+>False      
+
+**-Notes-**  
+>While similar, GD and SGD have unique behaviors leading to differnt optimization dynamics.   
+
+**-Input Example-**  
+>algorithm:  
+>&nbsp; stochastic: True  
 
 # **Options Block**
 The options block provides MIDAS with information regarding the user defined genes which can be utilized during  
