@@ -1060,25 +1060,39 @@ predict new points, reducing the total computational cost.
 >&nbsp; surrogate\_off\_generation: 50
 
 ## _epsilon (GD) (devel)_
-This setting allows the user to define how individuals are mutated in the genetic algorithm optimizer. "Mutate by  
-gene" will randomly select a gene index within the chromosome and randomly change the gene at that position into  
-one of the other available gene options.  
-
-Currently "mutate by gene" is the only available mutation type option.
+This setting allows the user to define the perturbation factor used to generate children and compute the gradient.  
+For each dimension, two children are created. This is done by perturbing the corresponding gene of the parent by a  
+factor of ± epsilon. The fitness values of the children are then used to compute the gradient.  
 
 **-Options-**  
->mutate_by_gene  
+>floats  
 
 **-Default-**  
->mutate_by_gene    
+>0.05      
 
 **-Notes-**  
 >N/A  
 
 **-Input Example-**  
 >algorithm:  
->&nbsp; mutation_type: mutate_by_gene  
+>&nbsp; epsilon: 0.05  
 
+## _learning_rate (GD) (devel)_
+This setting allows the user to define the learning rate which controls the size of the step taken during each  
+iteration as the algorithm moves toward an optimia.  
+
+**-Options-**  
+>floats  
+
+**-Default-**  
+>0.005      
+
+**-Notes-**  
+>N/A  
+
+**-Input Example-**  
+>algorithm:  
+>&nbsp; learning_rate: 0.005  
 
 # **Options Block**
 The options block provides MIDAS with information regarding the user defined genes which can be utilized during  
