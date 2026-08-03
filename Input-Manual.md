@@ -19,6 +19,8 @@ The optimizer option specifies the optimization method.
 >genetic_algorithm  
 >bayesian_optimization  
 >simulated_annealing  
+>tabu_search (devel)  
+>gradient_descent (devel)  
 
 **-Default-**
 >genetic_algorithm  
@@ -31,7 +33,9 @@ The optimizer option specifies the optimization method.
 >&nbsp; optimizer: genetic_algorithm
 
 ## _code\_type_
-The code type option specifies which code MIDAS will interface with during an optimization.  
+The code type option specifies which code MIDAS will interface with during an optimization. Several test  
+problems are natively available in MIDAS such as **styblinski_tang** and **traveling_salesman** for  
+benchmarking.  
 
 **-Options-**  
 >parcs342  
@@ -39,7 +43,11 @@ The code type option specifies which code MIDAS will interface with during an op
 >ipwr_database  
 >ipwr_database_legacy  
 >trace50p5  
->polaris624
+>polaris624  
+>list_sum (devel)  
+>styblinski_tang (devel)  
+>levy_function (devel)  
+>traveling_salesman (devel)  
 
 **-Default-**
 >parcs343  
@@ -60,6 +68,8 @@ The calc type option specifies the type of optimization problem to be conducted 
 >single_cycle   
 >eq_cycle  
 >lattice_physics  
+>numeric_variable (devel)  
+>categorical (devel)  
 
 **-Default-**  
 >single_cycle  
@@ -884,7 +894,10 @@ made. The maximum number of replacements that can take place in one buffer updat
 >&nbsp; buffer_size: 15  
 
 ## acquisition\_function (BO)
-This setting tells MIDAS which acquisition function to use in the bayesian optimization algorithm. In BO, the acquisition function serves as the method of evaluating prospective new solutions based on their predictive output from the gaussian process surrogate model and choosing the next candidate solutions to evaluate. The equations for all are shown below:
+This setting tells MIDAS which acquisition function to use in the bayesian optimization algorithm. In BO, the  
+acquisition function serves as the method of evaluating prospective new solutions based on their predictive output  
+from the gaussian process surrogate model and choosing the next candidate solutions to evaluate. The equations for  
+all are shown below:
 
 Let the Gaussian Process surrogate model at a candidate point \( x \) have
 - predictive mean: $\mu(x)$
@@ -930,7 +943,8 @@ UCB(x) = \mu(x) + \kappa*\sigma(x)
 $$
 
 UCB explicitly trades off exploitation (mean) and exploration (uncertainty)
-through $\kappa$, and searches explicitly for the best point based on predictive means and standard deviation. It is typically an optimistic evaluation for a maximization problem, or pessimistic for a minimization problem.
+through $\kappa$, and searches explicitly for the best point based on predictive means and standard deviation. It  
+is typically an optimistic evaluation for a maximization problem, or pessimistic for a minimization problem.  
 
 Lower Confidence Bound (LCB)
 
@@ -939,7 +953,8 @@ LCB(x) = \mu(x) - \kappa*\sigma(x)
 $$
 
 LCB explicitly trades off exploitation (mean) and exploration (uncertainty)
-through $\kappa$, and searches explicitly for the best point based on predictive means and standard deviation. It is typically a pessimistic evaluation for a maximization problem, or optimistic for a minimization problem.
+through $\kappa$, and searches explicitly for the best point based on predictive means and standard deviation. It   
+is typically a pessimistic evaluation for a maximization problem, or optimistic for a minimization problem.  
 
 **-Options-**  
 >upper confidence bound (UCB)  
@@ -951,14 +966,17 @@ through $\kappa$, and searches explicitly for the best point based on predictive
 >Lower confidence bound 
 
 **-Notes-**  
-> BO solves using minimization, despite more positive fitness being represented by MIDAS as better, by inverting fitness values. Therefore, LCB is the optimistic evaluation and UCB is the pessimistic
+> BO solves using minimization, despite more positive fitness being represented by MIDAS as better, by inverting   
+fitness values. Therefore, LCB is the optimistic evaluation and UCB is the pessimistic  
 
 **-Input Example-**  
 >algorithm:  
 >&nbsp; acquisition\_function: lcb
 
 ## exploration\_exploitation\_factor (BO)
-This setting tells MIDAS how to balance the exploration-exploitation tradeoff when using the Bayesian Optimization (BO) algorithm. It is used in the acquisition function directly, shown as $\kappa$ in the acquisition function equations, described under the acquisition function section.
+This setting tells MIDAS how to balance the exploration-exploitation tradeoff when using the Bayesian Optimization  
+(BO) algorithm. It is used in the acquisition function directly, shown as $\kappa$ in the acquisition function  
+equations, described under the acquisition function section.  
 
 **-Options-**  
 >Positive real numbers
@@ -975,7 +993,8 @@ This setting tells MIDAS how to balance the exploration-exploitation tradeoff wh
 >&nbsp; exploration\_exploitation\_factor: 1.96
 
 ## kernel\_smoothness\_factor (BO)
-This setting is used for the kernel function in the gaussian process surrogate used by BO to control the expected smoothness of the fitness function. The kernel function used by BO is the Matern covariance function, shown below:
+This setting is used for the kernel function in the gaussian process surrogate used by BO to control the expected  
+smoothness of the fitness function. The kernel function used by BO is the Matern covariance function, shown below:  
 
 $$
 k_{\nu}(r) =
@@ -984,7 +1003,8 @@ k_{\nu}(r) =
 K_{\nu}\\left( \frac{\sqrt{2\nu}r}{\ell} \right)
 $$
 
-Where $$\nu$$ is the smoothness factor. The covariance/kernel function is then used to shape the predictive mean and standard deviation of the gaussian process surrogate model.
+Where $$\nu$$ is the smoothness factor. The covariance/kernel function is then used to shape the predictive mean  
+and standard deviation of the gaussian process surrogate model.  
 
 **-Options-**  
 >0.5  
@@ -995,14 +1015,18 @@ Where $$\nu$$ is the smoothness factor. The covariance/kernel function is then u
 >0.5    
 
 **-Notes-**  
-> It is recommended to have this value set at 0.5 for discrete problems are problems where the fitness function is expected to be rough, and recommended to be 1.5 or 2.5 for a continuous problem or a problem with a smoother fitness function
+> It is recommended to have this value set at 0.5 for discrete problems are problems where the fitness function is  
+expected to be rough, and recommended to be 1.5 or 2.5 for a continuous problem or a problem with a smoother  
+fitness function
 
 **-Input Example-**  
 >algorithm:  
 >&nbsp; kernel\_smoothness\_factor: 0.5
 
 ## hyperparameter\_convergence\_criteria (BO)
-This setting is used for improving the speed of the gaussian process training, especially in later generations. This criteria is a fraction, and should be the amount of change after 10 generations that is acceptable to consider kernel hyperparameters to be converged, and to stop tuning the kernel hyperparameters. 
+This setting is used for improving the speed of the gaussian process training, especially in later generations.  
+This criteria is a fraction, and should be the amount of change after 10 generations that is acceptable to consider  
+kernel hyperparameters to be converged, and to stop tuning the kernel hyperparameters.  
 
 **-Options-**  
 >(0 < factor < 1.0)  
@@ -1018,7 +1042,9 @@ This setting is used for improving the speed of the gaussian process training, e
 >&nbsp; hyperparameter\_convergence\_criteria: 0.01
 
 ## surrogate\_off\_generation (BO)
-This setting is used for improving computational time spent in the gaussian process, particularly in later generations. This represents the generation on which the gaussian process will cease to train on new data, and only predict new points, reducing the total computational cost.
+This setting is used for improving computational time spent in the gaussian process, particularly in later  
+generations. This represents the generation on which the gaussian process will cease to train on new data, and only  
+predict new points, reducing the total computational cost.  
 
 **-Options-**  
 >Integer between 1 and number of generations  
@@ -1032,6 +1058,27 @@ This setting is used for improving computational time spent in the gaussian proc
 **-Input Example-**  
 >algorithm:  
 >&nbsp; surrogate\_off\_generation: 50
+
+## _epsilon (GD) (devel)_
+This setting allows the user to define how individuals are mutated in the genetic algorithm optimizer. "Mutate by  
+gene" will randomly select a gene index within the chromosome and randomly change the gene at that position into  
+one of the other available gene options.  
+
+Currently "mutate by gene" is the only available mutation type option.
+
+**-Options-**  
+>mutate_by_gene  
+
+**-Default-**  
+>mutate_by_gene    
+
+**-Notes-**  
+>N/A  
+
+**-Input Example-**  
+>algorithm:  
+>&nbsp; mutation_type: mutate_by_gene  
+
 
 # **Options Block**
 The options block provides MIDAS with information regarding the user defined genes which can be utilized during  
