@@ -1087,7 +1087,7 @@ position into one of the other available gene options.
 
 ## _num_tabu (TS)_
 This setting allows the user to define how the number of tabu moves that are stored in the tabu list during a  
-TS optimization
+TS optimization.
 
 **-Options-**  
 >integers  
@@ -1101,6 +1101,29 @@ TS optimization
 **-Input Example-**  
 >algorithm:  
 >&nbsp; num_tabu: 10  
+
+## _tabu_bands (TS)_
+This setting allows the user to define ranges for tabu moves when conducting continous variable optimizations  
+using TS. Because the probability of a gene repeating the same exact value after being perturbed is extremely  
+low for continous variables, the user can define tabu_bands. The bands create a range of values which become tabu  
+rather than a singular value. A factor of ± tabu_band is applied to gene value to create the tabu range.  
+
+This setting is only needed when conducting numeric_variable optimizations where the genes have a continous  
+range.
+
+**-Options-**  
+>floats  
+
+**-Default-**  
+>0.1  
+
+**-Notes-**  
+>Remember that continuous variables are internally encoded as value between 0 and 1. The tabu band is applied  
+to the encoded genes, so the user should define the tabu band with this in mind.  
+
+**-Input Example-**  
+>algorithm:  
+>&nbsp; tabu_bands: 0.05  
 
 ## _epsilon (GD) (devel)_
 This setting allows the user to define the perturbation factor used to generate children and compute the gradient.  
