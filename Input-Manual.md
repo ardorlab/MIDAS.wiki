@@ -1566,6 +1566,38 @@ or
 >&nbsp; &nbsp; discrete_range: [-10, 10]  
 >&nbsp; &nbsp; increment: [-10, -9, -7, -4, 0, 5, 10]
 
+## _categorical_variable (devel)_
+This setting is unique to the 'gene_options' initialization and allows the user to define categorical or combinatorial  
+variable types.
+
+When defining a categorical variable, the user must define the variable name and the user must also provide a defining  
+attrtribute of the categorical variable. The defining attribute can have any name and can be any type of pythonic  
+object. How the defining atttribute is used is dependnet on the code interface. An example of a defining attribute is  
+a coordinate used to define the location of a city for the traveling salesman problem.   
+
+**-Options-**  
+>name:  
+>&nbsp; strings   
+>defining_attribute:  
+>&nbsp; pythonic object
+
+**-Default-**    
+>None
+
+**-Notes-**  
+>  
+
+**-Input Example-**  
+>gene_options:  
+>&nbsp; City1:   
+>&nbsp; &nbsp; coordinate: [4,9]  
+
+or   
+
+>gene_options:  
+>&nbsp; banana:   
+>&nbsp; &nbsp; cost: 5  
+
 # **Decision Variables Block** 
 The 'decision_variables' block is used to provide MIDAS with information regarding the decision variables and  
 the solution space of the problem being solved.  
