@@ -1103,12 +1103,12 @@ TS optimization.
 >&nbsp; num_tabu: 10  
 
 ## _tabu_bands (TS) (devel)_
-This setting allows the user to define ranges for tabu moves when conducting continous variable optimizations  
+This setting allows the user to define ranges for tabu moves when conducting continuous variable optimizations  
 using TS. Because the probability of a gene repeating the same exact value after being perturbed is extremely  
-low for continous variables, the user can define tabu_bands. The bands create a range of values which become tabu  
+low for continuous variables, the user can define tabu_bands. The bands create a range of values which become tabu  
 rather than a singular value. A factor of ± tabu_band is applied to gene value to create the tabu range.  
 
-This setting is only needed when conducting numeric_variable optimizations where the genes have a continous  
+This setting is only needed when conducting numeric_variable optimizations where the genes have a continuous  
 range.
 
 **-Options-**  
@@ -1223,6 +1223,7 @@ by MIDAS are listed below:
 
 * 'assembly_options'  
 * 'rod_options'  
+* 'gene_options' (devel)  
 
 For loading pattern optimizations, the 'assembly_options' initialization must be used. Each type of assembly  
 used in the optimization must be explicitly defined within this block and cross-section files must be provided by  
@@ -1233,6 +1234,8 @@ For assembly lattice optimizations, the 'rod_options' initialization must be use
 the user must have access to a lattice physics solver and ENDFs. Currently only Polaris is supported in MIDAS.  
 TODO fill out lattice optimization options.  
 
+The 'gene_options' initializations is used for all generic optimization types including, numeric optimizations with  
+either continuous variables, discrete variables, or a combination of the two, and combinatorial optimizations.  
 
 ## _reflectors_
 This setting is unique to the 'assembly_options' initialization and allows the user to define reflectors in the core   
@@ -1480,7 +1483,88 @@ or
 >materials:  
 >&nbsp; COOL.1:  
 >&nbsp; &nbsp; comp: WATER  
->&nbsp; &nbsp; dens: 0.7373   
+>&nbsp; &nbsp; dens: 0.7373 
+
+## _continuous_range_
+This setting is unique to the 'gene_options' initialization and allows the user to define a numeric variable with  
+a continuous range of values. 
+
+continuous range variables can have any value between the user defined upper and lower bounds. Internally, any  
+realization of the variable is encoded as an inclusive number between 0 and 1 with with 53-bit precision. The encoded  
+variable is convereted to its true value when printing in any generated input files, the midas.out file, and the csv  
+files. When printing the value, the variable is rounded for enhanced readibility. 
+
+When defining a continuous range variable, the user must define the variable name and the user must also provide the  
+lower and upper bounds for the variable. The variable name can be anything the user wishes with the only requirement  
+being that there is a corresponding set of variable parameters defined with the same name in the 'decision_variables'  
+block.  
+
+**-Options-**  
+>name:  
+>&nbsp; strings   
+>conitnuous_range:  
+>&nbsp; list of two numbers    
+
+**-Default-**    
+>None
+
+**-Notes-**  
+>  
+
+**-Input Example-**  
+>gene_options:  
+>&nbsp; variable_1:  
+>&nbsp; &nbsp; continuous_range: [-10, 10]  
+
+## _discrete_range_
+This setting is unique to the 'gene_options' initialization and allows the user to define a numeric variable with  
+a discrete range of values. 
+
+discrete range variables are similar to continuous range variables however they are restricted to a set of potential  
+values between the user defined upper and lower bounds. Internally, any realization of the variable is encoded as an  
+inclusive number between 0 and 1 with with 53-bit precision. The encoded variable is convereted to its true value  
+when printing in any generated input files, the midas.out file, and the csv files.  
+
+When defining a discrete range variable, the user must define the variable name and the user must also provide the  
+lower and upper bounds for the variable. The variable name can be anything the user wishes with the only requirement  
+being that there is a corresponding set of variable parameters defined with the same name in the 'decision_variables'  
+block. 
+
+To define the valid discrete values, the user must provide a single float/integer called the 'increment'. This  
+allows the discrete variable to have any value between the upper and lower bounds with equal spacing determined  
+by the increment. For example, a discrete variable with bounds [0, 2] and increment of 0.5 can have values of 0,  
+0.5, 1.0, 1.5, and 2.0.  If the increment does not cleanly divide both boundaries than the range of values will  
+extend from the lower bound up to the closest value to the upper bound. Fore example, a discrete variable with  
+bounds [0, 2] and increment of 0.6 can have values of 0, 0.6, 1.2, and 1.8. Alternatively, The user can provide  
+a list of valid values between the bounds that can be used by the discrete variable. This method allows for the  
+valid variable options to have different spacings between the values.  
+
+**-Options-**  
+>name:  
+>&nbsp; strings   
+>discrete_range:  
+>&nbsp; list of two numbers    
+>increment:  
+>&nbsp; float, integer, or list   
+
+**-Default-**    
+>None
+
+**-Notes-**  
+>  
+
+**-Input Example-**  
+>gene_options:  
+>&nbsp; variable_1:   
+>&nbsp; &nbsp; discrete_range: [-10, 10]  
+>&nbsp; &nbsp; increment: 1
+
+or   
+
+>gene_options:  
+>&nbsp; variable_1:   
+>&nbsp; &nbsp; discrete_range: [-10, 10]  
+>&nbsp; &nbsp; increment: [-10, -9, -7, -4, 0, 5, 10]
 
 # **Decision Variables Block** 
 The 'decision_variables' block is used to provide MIDAS with information regarding the decision variables and  
