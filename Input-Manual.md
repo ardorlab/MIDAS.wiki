@@ -1125,6 +1125,40 @@ to the encoded genes, so the user should define the tabu band with this in mind.
 >algorithm:  
 >&nbsp; tabu_bands: 0.05  
 
+## _aspiration (TS)_
+This setting allows the user to define aspiration criteria to be used during a TS optimization. Aspiration criteria  
+allow for a child chromosome to become the 'active' chromosome only if the aspiration criteria is met. This is only  
+required if moving from the child chromosome into the active chromosome requires a tabu move. If a tabu move  
+is not required to transition, then the aspiration criteria is not called and the child will automatically become the  
+active.  
+
+The 'improved_best' aspiration criteria allows for the child to become the active chromosome only if the fitness  
+value of the child chromosome is the highest value achieved thus far in the optimization. The 'relative_increase'  
+criteria allows the child chromosome to become the active if the fitness value of the child chromosome improves  
+apon the fitness of the previous active chromosome by some threshold. This fitness threshold is defined using the  
+'increase' parameter. 
+
+**-Options-**  
+>method:  
+>&nbsp; improved_best  
+>&nbsp; relative_increase  
+>increase:  
+>&nbsp; floats  
+
+**-Default-**  
+>method:  
+>&nbsp; improved_best  
+
+**-Notes-**  
+>Because the aspiration criteria depends on fitness values, the value for the 'increase' parameter is highly problem  
+dependent. Users should take care to determine a best value for this parameter.    
+
+**-Input Example-**  
+>algorithm:  
+>&nbsp; aspiration:  
+>&nbsp; &nbsp; method: relative_increase  
+>&nbsp; &nbsp; increase: 50  
+
 ## _epsilon (GD) (devel)_
 This setting allows the user to define the perturbation factor used to generate children and compute the gradient.  
 For each dimension, two children are created. This is done by perturbing the corresponding gene of the parent by a  
