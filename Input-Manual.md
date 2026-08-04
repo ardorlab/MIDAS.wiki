@@ -1059,7 +1059,7 @@ predict new points, reducing the total computational cost.
 >algorithm:  
 >&nbsp; surrogate\_off\_generation: 50
 
-## _construct_neightbors (TS)_
+## _construct_neightbors (TS) (devel)_
 This setting allows the user to define how chromosomes are perturbed to create children in the tabu search  
 optimizer. "flip" will randomly select a gene index within the chromosome and randomly change the gene at that  
 position into one of the other available gene options. 
@@ -1085,7 +1085,7 @@ position into one of the other available gene options.
 >&nbsp; &nbsp; method: flip  
 >&nbsp; &nbsp; num_flips: 2  
 
-## _num_tabu (TS)_
+## _num_tabu (TS) (devel)_
 This setting allows the user to define how the number of tabu moves that are stored in the tabu list during a  
 TS optimization.
 
@@ -1102,7 +1102,7 @@ TS optimization.
 >algorithm:  
 >&nbsp; num_tabu: 10  
 
-## _tabu_bands (TS)_
+## _tabu_bands (TS) (devel)_
 This setting allows the user to define ranges for tabu moves when conducting continous variable optimizations  
 using TS. Because the probability of a gene repeating the same exact value after being perturbed is extremely  
 low for continous variables, the user can define tabu_bands. The bands create a range of values which become tabu  
@@ -1125,7 +1125,7 @@ to the encoded genes, so the user should define the tabu band with this in mind.
 >algorithm:  
 >&nbsp; tabu_bands: 0.05  
 
-## _aspiration (TS)_
+## _aspiration (TS) (devel)_
 This setting allows the user to define aspiration criteria to be used during a TS optimization. Aspiration criteria  
 allow for a child chromosome to become the 'active' chromosome only if the aspiration criteria is met. This is only  
 required if moving from the child chromosome into the active chromosome requires a tabu move. If a tabu move  
