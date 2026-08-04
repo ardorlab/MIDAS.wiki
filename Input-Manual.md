@@ -1059,6 +1059,32 @@ predict new points, reducing the total computational cost.
 >algorithm:  
 >&nbsp; surrogate\_off\_generation: 50
 
+## _construct_neightbors (TS)_
+This setting allows the user to define how chromosomes are perturbed to create children in the tabu search  
+optimizer. "flip" will randomly select a gene index within the chromosome and randomly change the gene at that  
+position into one of the other available gene options. 
+
+**-Options-**  
+>method:  
+>&nbsp; construct_neightbors  
+>num_flips:  
+>&nbsp; integers  
+
+**-Default-**  
+>method:  
+>&nbsp; construct_neightbors  
+>num_flips:  
+>&nbsp; 1  
+
+**-Notes-**  
+>N/A  
+
+**-Input Example-**  
+>algorithm:  
+>&nbsp; construct_neightbors:  
+>&nbsp; &nbsp; method: flip  
+>&nbsp; &nbsp; num_flips: 2  
+
 ## _epsilon (GD) (devel)_
 This setting allows the user to define the perturbation factor used to generate children and compute the gradient.  
 For each dimension, two children are created. This is done by perturbing the corresponding gene of the parent by a  
