@@ -1085,6 +1085,23 @@ position into one of the other available gene options.
 >&nbsp; &nbsp; method: flip  
 >&nbsp; &nbsp; num_flips: 2  
 
+## _num_tabu (TS)_
+This setting allows the user to define how the number of tabu moves that are stored in the tabu list during a  
+TS optimization
+
+**-Options-**  
+>integers  
+
+**-Default-**  
+>10  
+
+**-Notes-**  
+>N/A  
+
+**-Input Example-**  
+>algorithm:  
+>&nbsp; num_tabu: 10  
+
 ## _epsilon (GD) (devel)_
 This setting allows the user to define the perturbation factor used to generate children and compute the gradient.  
 For each dimension, two children are created. This is done by perturbing the corresponding gene of the parent by a  
