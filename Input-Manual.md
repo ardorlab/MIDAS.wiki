@@ -1772,7 +1772,11 @@ below:
 * 'parcs_data'  
 * 'polaris_data'  
 * 'trace_data'  
-* 'nucale_data'  
+* 'nucale_data'
+* 'optimization_data'  
+
+The 'optimization_data' initialization is used for all problems that do not require a specific code to conduct  
+the optimization (i.e. styblinski tang or traveling salesman).  
 
 Note that when utilizing PARCS-TRACE coupled simulations, a 'parcs_data' and a 'trace_data' block is required.  
 
@@ -2493,3 +2497,22 @@ affecting simulation times.
 **-Input Example-**  
 >polaris_data:  
 >&nbsp; num\_mesh\_rings: 10
+
+## _chromosome\_length (devel)_
+This setting is used in the 'optimization_data' initialization and informs MIDAS on the length of a  
+chromosome when running numeric or categorical optimizations. If a value is not provided then it will  
+be infered from the map sizes defined in 'decision_variables'.   
+
+**-Options-**  
+>integers
+
+**-Default-**  
+>0  
+
+**-Notes-**  
+>N/A  
+
+**-Input Example-**  
+>optimization_data:  
+>&nbsp; chromosome_length: 10  
+
