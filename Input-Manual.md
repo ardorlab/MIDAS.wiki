@@ -1485,7 +1485,7 @@ or
 >&nbsp; &nbsp; comp: WATER  
 >&nbsp; &nbsp; dens: 0.7373 
 
-## _continuous_range_
+## _continuous_range (devel)_
 This setting is unique to the 'gene_options' initialization and allows the user to define a numeric variable with  
 a continuous range of values. 
 
@@ -1516,7 +1516,7 @@ block.
 >&nbsp; variable_1:  
 >&nbsp; &nbsp; continuous_range: [-10, 10]  
 
-## _discrete_range_
+## _discrete_range (devel)_
 This setting is unique to the 'gene_options' initialization and allows the user to define a numeric variable with  
 a discrete range of values. 
 
