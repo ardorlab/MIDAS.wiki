@@ -40,6 +40,7 @@ benchmarking.
 **-Options-**  
 >parcs342  
 >parcs343  
+>parcs343_axial  
 >ipwr_database  
 >ipwr_database_legacy  
 >trace50p5  
@@ -67,6 +68,7 @@ The calc type option specifies the type of optimization problem to be conducted 
 **-Options-**  
 >single_cycle   
 >eq_cycle  
+>axial_zones  
 >lattice_physics  
 >numeric_variable (devel)  
 >categorical (devel)  
