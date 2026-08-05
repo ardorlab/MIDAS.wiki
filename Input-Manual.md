@@ -86,8 +86,15 @@ The calc type option specifies the type of optimization problem to be conducted 
 ## _input\_template_
 This option is available for single cycle, equilibrium cycle, and axial assembly optimizations through  
 the parcs343 and parcs343_axial modules. Detailed explanations are available in the 'Template file  
-tutorial' tab of this wiki. The path to the template file is relative to the location of the yaml file.  
-If the template file is in the same directory as the yaml file then './template.inp' is sufficient.  
+tutorial' tab of this wiki. The path to the template file is relative to the location of the yaml file. If the  
+template file is in the same directory as the yaml file then './template.inp' is sufficient.  
+
+Some calcaulation types can be run without input templates while others require a template to effectively  
+execute the optimization. The optimization problems that require templates are:  
+
+* single_cyle, BWR
+* eq_cycle, BWR
+* axial_zones
 
 **-Options-**  
 >apply:  
