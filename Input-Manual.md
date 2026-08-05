@@ -82,29 +82,10 @@ The calc type option specifies the type of optimization problem to be conducted 
 >&nbsp; calc_type: single_cycle
 
 ## _input\_template_
-This option is only available for PARCS343 calculations and currently only supports single cycle  
-optimizations.   
-
-This option allows the user to provide a template input file for PARCS343 optimizations. This gives the  
-users the ability to run any PARCS343 related optimization they wish even if MIDAS is unable to handle  
-the specific calculation type. Minimal edits are made to the template file except for when writing the  
-core configuration or when updating the th_fdbk option. The th_fdbk option should be provided in the  
-YAML file regardless if a template is used. All other information regarding the problem being solved that  
-has been provided in the YAML file is ignored. IT IS UP TO THE USER TO ENSURE THAT THE TEMPLATE HAS  
-BEEN SET UP CORRECTLY.  
-
-To set up the template file for an optimization the core map which is usually provided under the  
-'RAD_CONF' flag in PARCS should be left blank. At least one line should be left between the 'RAD_CONF'  
-flag and the next flag in the input.  An example is shown below: 
-
-"""  
-GEOM  
-...  
-&nbsp; RAD_CONF  
-
-&nbsp;  assy_type ...  
-"""  
-
+This option is available for single cycle, equilibrium cycle, and axial assembly optimizations through  
+the parcs343 and parcs343_axial modules. Detailed explanations are available in the 'Template file  
+tutorial' tab of this wiki. The path to the template file is relative to the location of the yaml file.  
+If the template file is in the same directory as the yaml file then './template.inp' is sufficient.  
 
 **-Options-**  
 >apply:  
@@ -120,7 +101,7 @@ GEOM
 >&nbsp; ''  
 
 **-Notes-**  
->MIDAS checks for basic PARCS input rewuirements but does not check the accuracy of the PARCS input.    
+>MIDAS checks for basic input requirements but does not check the accuracy of the input file.    
 
 **-Input Example-**  
 >general:  
