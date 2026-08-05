@@ -1759,6 +1759,77 @@ they must ensure that each map has the same number of elements.
 >&nbsp; &nbsp; &nbsp; &nbsp; type: max_quantity  
 >&nbsp; &nbsp; &nbsp; &nbsp; value: 100 
 
+## _parameters (devel)_
+This setting is used for generic numerical and categorical optimizations and allows the user to define valid  
+locations in which a defined variable can be placed within the generated chromosomes.  
+
+When defining the parameters for a variable, the name of the parameter must have a corresponding variable under  
+'gene_options'. Maps are provided by the user to desginate positions in the chromosome where the variable exists.  
+Each map must be the length of the desired chromosomes and the elements must be either a 0 or a 1.  
+
+For numerical optimizations, each 1 on the map designates an independent realization of the variable. This allows  
+for a varible to be defined once but used multiple times in the optimization. For example, if 'length' is defined  
+under gene_options and has a continous range from 0 to 10, the corresponding map can be defined as [1,1,1] so that  
+there are 3 independent realizations of the 'length' variable. Each independent realization is completely separate  
+from the others and will be optimized uniquely. Any 0 values on the map means that this particular variable does  
+not populate the corresponding position in the chromosome. Only one variable may populate a position in the map,  
+if multiple variables are defined is a single position then MIDAS will error out.  
+
+For categorical optimizations, each 1 on the map designates a valid position where the 'category' (variable) may  
+exist in the chromosome. For example, if 'blue' has a map of [1,1,1] then each element of the chromosomes can be  
+'blue'. Additionally, more variables can have overlapping positions on the map ('red': [1,0,1]). When optimizating,  
+MIDAS will populate each position of a chromosome based on what variables are valid at that position. 0 elements  
+show that a variable is not valid at that position. Users can define constraints for categorical optimizations.  
+
+Numeric and catergorical variables work in different ways. Numeric variables always exist at a defined position in  
+a chromosome (gene), and they designate a range of potential values that are valid at that position. When optimizing,  
+the algorithm can choose any valid value within the defined range, but the algorithm cannot change variable itself.  
+Categorical variables do not have a set position in the chromosome. They instead define a 'state' in which a gene  
+may exist. Any state can be used to populate a gene as long as it is valid for the particular gene. When optimizaing,  
+the algorithm can select from the set states and change and pertub the gene.    
+
+**-Options-**  
+>name:  
+>&nbsp; strings   
+>map:  
+>&nbsp; list of 1s and 0s  
+>constraint:  
+>&nbsp; type:   
+>&nbsp; &nbsp; max_quantity  
+>&nbsp; &nbsp; less_than_variable  
+>&nbsp; value:
+>&nbsp; &nbsp; integers      
+
+**-Default-**    
+>None
+
+**-Notes-**  
+>Constraints are not valid for numerical optimizations  
+
+**-Input Example-**  
+>decision_variables:  
+>&nbsp; parameters:  
+>&nbsp; &nbsp; length:  
+>&nbsp; &nbsp; &nbsp; map: [1,0,0]   
+>&nbsp; &nbsp; height:  
+>&nbsp; &nbsp; &nbsp; map: [0,1,0]   
+>&nbsp; &nbsp; width:  
+>&nbsp; &nbsp; &nbsp; map: [0,0,1]   
+
+or 
+
+>decision_variables:  
+>&nbsp; parameters:  
+>&nbsp; &nbsp; raleigh:  
+>&nbsp; &nbsp; &nbsp; map: [1,1,1]   
+>&nbsp; &nbsp; durham:  
+>&nbsp; &nbsp; &nbsp; map: [1,1,1]   
+>&nbsp; &nbsp; chapel_hill:  
+>&nbsp; &nbsp; &nbsp; map: [1,1,1]   
+>&nbsp; &nbsp; &nbsp; constraint:  
+>&nbsp; &nbsp; &nbsp; &nbsp; type: max_quantity  
+>&nbsp; &nbsp; &nbsp; &nbsp; value: 1 
+
 # **Calculation Block**
 The 'calculation' block is used to provide MIDAS with information needed to run the physics simulator that is  
 utilized  during the optimization. Any code specific information that is not provided in the 'decision_variable'  
