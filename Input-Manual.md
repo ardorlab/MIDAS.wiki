@@ -1865,7 +1865,7 @@ on how to handle core symmetries.
 >PWR  
 
 **-Notes-**  
->N/A  
+>BWR optimizations require a PARCS input template while PWR optimizations do not.    
 
 **-Input Example-**  
 >parcs_data:  
