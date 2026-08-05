@@ -24,8 +24,10 @@ information provided in the options_block is ignored when using template files. 
 ENSURE THAT THE TEMPLATE HAS BEEN SET UP WITHOUT ERRORS. The cross-section pointers in PARCS  
 template files are not updated by MIDAS and should be set with this in mind.   
 
-To set up the template file for an optimization the core map which is usually provided under the  
-'RAD_CONF' flag in PARCS should be left blank. At least one line should be left between the 'RAD_CONF'  
+## _single_cycle_
+
+To set up the template file for a single_cycle optimization the core map which is usually provided under  
+the 'RAD_CONF' flag in PARCS should be left blank. At least one line should be left between the 'RAD_CONF'  
 flag and the next flag in the input.  An example is shown below: 
 
 """  
@@ -33,6 +35,54 @@ GEOM
 ...  
 &nbsp; RAD_CONF  
 
-&nbsp;  assy_type ...  
+
+...
+"""  
+
+
+## _eq_cycle_
+
+Setting up the template file for eq_cycle optimizations is similar to single_cycle templates with a few  
+additions. To set up the template file the core map which is provided under the 'RAD_CONF' flag in PARCS  
+should be left blank. At least one line should be left between the 'RAD_CONF' flag and the next flag in  
+the input. Similarly, the 'LOCATION' and 'SHUF_MAP' flags should be left blank with at least one line  
+between it and the next flag. Both the 'LOCATION' and 'SHUF_MAP' flags require additional settings by  
+parcs, these can be left in the template and will not be written in by MIDAS. An example is shown below:  
+
+"""  
+GEOM  
+...  
+&nbsp; RAD_CONF  
+
+...
+
+MCYCLE  
+...  
+&nbsp; LOCATION 0  
+  
+&nbsp; SHUF_MAP 1 1  
+  
+...
+  
+"""  
+
+## _axial_zones_
+
+PARCS template files for axial zone optimizations is slightly different to LP based optimizations. For  
+these templates, it is assumed that the initial LP as well as the location map and shuffling maps do not  
+change during the optimization and already exist in the template. To set up the template file the axial  
+assembly definitions must be removed except for assembly 10 which is assumed to be the radial reflector  
+assembly. MIDAS uses assembly 10 as a flag to know where to print the generated assembly definitions.  
+MIDAS will automatically insert the generated number of assembly definitions and only requires that a  
+space be left after assembly 10. The user must check that the cross-section designations in the template  
+file and the YAML file are consistent to ensure a successful optimization
+
+"""  
+GEOM  
+...  
+&nbsp; assy_type    10  1 2 3 4 5  REFL  
+  
+...
+  
 """  
 
