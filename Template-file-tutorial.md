@@ -13,7 +13,7 @@ This functionality enhances user flexibility by giving users the ability to run 
 wish even if MIDAS is unable to handle the specific requirements of the code executions. An example  
 use case is maximizing shutdown margins. Currently, MIDAS is unable to construct PARCS input files to  
 compute shutdown margins, but a template file can be provided instead allowing the user to conduct an  
-optimization not natively available in MIDAS. calculation type.
+optimization not natively available in MIDAS. 
 
 During the optimization, minimal edits are made to the template files and only required changes are made  
 which is usually limited to inserting the chromosomes into the into the template. For PARCS inputs, the  
