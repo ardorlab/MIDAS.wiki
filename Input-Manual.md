@@ -1481,7 +1481,8 @@ This setting is unique to the 'axial_assembly_options' initialization and allows
 lattices that can be used to populate the axial zones of an assembly during an axial assembly optimization.  
 
 When defining the lattices, the user must define the lattice name, the corresponding axial region, and the  
-corresponding numeric cross-section designation which is used in PARCS. 
+corresponding numeric cross-section designation which is used in PARCS. Any axial regions which are used in the  
+lattice definitions must be defined under 'axial_assembly_parameters' in the decision variables block.  
 
 **-Options-**  
 >name:  
@@ -1803,6 +1804,10 @@ they must ensure that each map has the same number of elements.
 >&nbsp; &nbsp; &nbsp; constraint:  
 >&nbsp; &nbsp; &nbsp; &nbsp; type: max_quantity  
 >&nbsp; &nbsp; &nbsp; &nbsp; value: 100 
+
+## _axial_assembly\_parameters_
+This setting is used for axial assembly optimizations and allows the user to define the
+TODO
 
 ## _parameters (devel)_
 This setting is used for generic numerical and categorical optimizations and allows the user to define valid  
