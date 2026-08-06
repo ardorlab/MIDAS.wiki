@@ -77,6 +77,12 @@ MIDAS will automatically insert the generated number of assembly definitions and
 space be left after assembly 10. The user must check that the cross-section designations in the template  
 file and the YAML file are consistent to ensure a successful optimization
 
+When defining assembly types, MIDAS starts at designation of 100 and for each new assembly the designation  
+increases by 10. If two assemblies are being optimized then the two assemblies will be designated as 100  
+and 110 in the parcs input files. If a single assembly definition is intended to be used in multiple  
+locations in the LP, then the LP in the template file must reflect this. MIDAS will not change the LPs in  
+the input file for this optimization type.  
+
 """  
 GEOM  
 ...  
