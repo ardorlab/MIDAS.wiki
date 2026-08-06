@@ -1213,6 +1213,7 @@ by MIDAS are listed below:
 
 * 'assembly_options'  
 * 'rod_options'  
+* 'axial_assembly_options'
 * 'gene_options' (devel)  
 
 For loading pattern optimizations, the 'assembly_options' initialization must be used. Each type of assembly  
@@ -1474,6 +1475,60 @@ or
 >&nbsp; COOL.1:  
 >&nbsp; &nbsp; comp: WATER  
 >&nbsp; &nbsp; dens: 0.7373 
+
+## _zone_xs (devel)_
+This setting is unique to the 'axial_assembly_options' initialization and allows the user to define the assembly  
+lattices that can be used to populate the axial zones of an assembly during an axial assembly optimization.  
+
+When defining the lattices, the user must define the lattice name, the corresponding axial region, and the  
+corresponding numeric cross-section designation which is used in PARCS. 
+
+**-Options-**  
+>name:  
+>&nbsp; strings   
+>region:  
+>&nbsp; strings  
+>designation:  
+>&nbsp; integers   
+
+**-Default-**    
+>None
+
+**-Notes-**  
+>
+
+**-Input Example-**  
+>axial_assembly_options:  
+>&nbsp; zone_xs:  
+>&nbsp; &nbsp; dom_4.95:  
+>&nbsp; &nbsp; &nbsp; designation: 5  
+>&nbsp; &nbsp; &nbsp; region: dominant  
+
+## _constant_xs (devel)_
+This setting is unique to the 'axial_assembly_options' initialization and allows the user to define the assembly  
+axial regions and their lattices that are needed to construct assemblies during the optimization but are not  
+actively being optimized.  
+
+When defining the axial region, the user must define the region name and the corresponding numeric cross-section  
+designation which is used in PARCS. 
+
+**-Options-**  
+>name:  
+>&nbsp; strings  
+>designation:  
+>&nbsp; integers   
+
+**-Default-**    
+>None
+
+**-Notes-**  
+>
+
+**-Input Example-**  
+>axial_assembly_options:  
+>&nbsp; constant_xs:  
+>&nbsp; &nbsp; top_blanket:  
+>&nbsp; &nbsp; &nbsp; designation: 10    
 
 ## _continuous_range (devel)_
 This setting is unique to the 'gene_options' initialization and allows the user to define a numeric variable with  
