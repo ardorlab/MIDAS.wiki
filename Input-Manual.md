@@ -2468,6 +2468,39 @@ equilibirum core will be run for during equilbirum cycle optimizations.
 >parcs_data:  
 >&nbsp; quilibrium_cycles: 6  
 
+## _zone\_discretization_ (devel)  
+This setting is used by the 'parcs_data' initialization and is used to inform MIDAS on the assembly  
+discretization used during axial assembly optimizations. This input allows MIDAS to construct assembly  
+definitions in parcs and translate chromosomes into their parcs representations.  
+
+Through this setting, the user will provide the number of nodes used in parcs to define an axial region, and  
+the user will provide the order of each axial zone so that MIDAS can construct the assembly correctly.  
+
+**-Options-**  
+>name:  
+>&nbsp; strings  
+>num_nodes:  
+>&nbsp; integers  
+>order:  
+>&nbsp; integers   
+
+**-Default-**  
+>None  
+
+**-Notes-**  
+>N/A  
+
+**-Input Example-**  
+>optimization_data:  
+>&nbsp; zone_discretization:  
+>&nbsp; >&nbsp; dominant:  
+>&nbsp; >&nbsp; >&nbsp; num_nodes: 5  
+>&nbsp; >&nbsp; >&nbsp; order: 1  
+>&nbsp; >&nbsp; vanished:  
+>&nbsp; >&nbsp; >&nbsp; num_nodes: 4  
+>&nbsp; >&nbsp; >&nbsp; order: 2  
+
+
 ## _system\_type_
 The system_type option is used in the 'polaris_data' initialization and specifies the type of lattice which  
 is being be optimized for lattice physics optimizations. This informs MIDAS on how to handle lattice symmetries.    
