@@ -68,7 +68,7 @@ The calc type option specifies the type of optimization problem to be conducted 
 **-Options-**  
 >single_cycle   
 >eq_cycle  
->axial_zones  
+>axial_zones (devel)  
 >lattice_physics  
 >numeric_variable (devel)  
 >categorical (devel)  
@@ -1806,8 +1806,72 @@ they must ensure that each map has the same number of elements.
 >&nbsp; &nbsp; &nbsp; &nbsp; value: 100 
 
 ## _axial_assembly\_parameters_
-This setting is used for axial assembly optimizations and allows the user to define the
-TODO
+This setting is used for axial assembly optimizations and allows the user to define the axial zones which 
+comprise the assemblies that will undergo the optimization process.  
+
+When defining the zones, any axial regions which are used in the lattice definitions must have a corresponding  
+zone in this block. Location maps are provided by the user as a list where 0 represents an invalid assembly  
+location (usually used to denote once-burned or twice-burned assemblies) and non-zero values represent unique  
+assembly definitions. Non-zero elements can be repeated which allows for a single assembly definition to be used  
+in multiple positions in the core. Additionally, the zone number must be provided by the user. The zone number  
+allows MIDAS to construct the chromosome where each assembly is represented as a sub-list with each element being  
+an axial zone. The zone numbers must start from 1 and increase sequentially. Zone 1 represents the bottom axial  
+zone, and the last zone is the top.  
+
+When conducting an optimization, the product of the number of unique non-zero elements in the map as well as the  
+number of axial zones is equal to the chromosome length.  
+
+**-Options-**  
+>name:  
+>&nbsp; strings   
+>map:  
+>&nbsp; list  
+>zone:  
+>&nbsp; integers  
+
+
+**-Default-**    
+>None
+
+**-Notes-**  
+>  
+
+**-Input Example-**  
+>decision_variables:  
+>&nbsp; axial_assembly_parameters:  
+>&nbsp; &nbsp; dominant:  
+>&nbsp; &nbsp; &nbsp; zone: 1  
+>&nbsp; &nbsp; &nbsp; map:  
+>&nbsp; &nbsp; &nbsp; [0,  
+>&nbsp; &nbsp; &nbsp; 1, 0,  
+>&nbsp; &nbsp; &nbsp; 2, 3, 0,  
+>&nbsp; &nbsp; &nbsp; 4, 5]    
+>&nbsp; &nbsp; vanished:  
+>&nbsp; &nbsp; &nbsp; zone: 2  
+>&nbsp; &nbsp; &nbsp; map:  
+>&nbsp; &nbsp; &nbsp; [0,  
+>&nbsp; &nbsp; &nbsp; 1, 0,  
+>&nbsp; &nbsp; &nbsp; 2, 3, 0,  
+>&nbsp; &nbsp; &nbsp; 4, 5]    
+
+or  
+
+>decision_variables:  
+>&nbsp; axial_assembly_parameters:  
+>&nbsp; &nbsp; dominant:  
+>&nbsp; &nbsp; &nbsp; zone: 1  
+>&nbsp; &nbsp; &nbsp; map:  
+>&nbsp; &nbsp; &nbsp; [0,  
+>&nbsp; &nbsp; &nbsp; 1, 0,  
+>&nbsp; &nbsp; &nbsp; 2, 3, 0,  
+>&nbsp; &nbsp; &nbsp; 2, 3]    
+>&nbsp; &nbsp; vanished:  
+>&nbsp; &nbsp; &nbsp; zone: 2  
+>&nbsp; &nbsp; &nbsp; map:  
+>&nbsp; &nbsp; &nbsp; [0,  
+>&nbsp; &nbsp; &nbsp; 1, 0,  
+>&nbsp; &nbsp; &nbsp; 2, 3, 0,  
+>&nbsp; &nbsp; &nbsp; 2, 3]    
 
 ## _parameters (devel)_
 This setting is used for generic numerical and categorical optimizations and allows the user to define valid  
