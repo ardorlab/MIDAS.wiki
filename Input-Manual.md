@@ -1648,7 +1648,7 @@ or
 The 'decision_variables' block is used to provide MIDAS with information regarding the decision variables and  
 the solution space of the problem being solved.  
  
-## _assembly\_parameters_
+## _assembly\_parameters_  
 This setting is used for loading pattern optimizations and allows the user to define the valid locations in  
 which a defined assembly can be placed within the core geometry and the maximum number of each assembly type  
 within the loading pattern.
@@ -1805,8 +1805,8 @@ they must ensure that each map has the same number of elements.
 >&nbsp; &nbsp; &nbsp; &nbsp; type: max_quantity  
 >&nbsp; &nbsp; &nbsp; &nbsp; value: 100 
 
-## _axial_assembly\_parameters_
-This setting is used for axial assembly optimizations and allows the user to define the axial zones which 
+## _axial_assembly\_parameters_ (devel)  
+This setting is used for axial assembly optimizations and allows the user to define the axial zones which  
 comprise the assemblies that will undergo the optimization process.  
 
 When defining the zones, any axial regions which are used in the lattice definitions must have a corresponding  
