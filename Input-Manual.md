@@ -1970,6 +1970,9 @@ The executive walltime setting option can be used with any initialization and sp
 (in seconds) of a solution evaluation using the user specified code/simulator. When running MIDAS, it is best  
 practice to overestimate the executive walltime.  
 
+**-Valid Optimization Types-**  
+>All  
+
 **-Options-**  
 >integers  
 
@@ -1987,6 +1990,9 @@ practice to overestimate the executive walltime.
 The core_type option is used in the 'parcs_data' initialization and specifies the type of core which is being  
 be optimized for loading pattern optimizations. This, along with the number of rows and columns, informs MIDAS  
 on how to handle core symmetries.  
+
+**-Valid Optimization Types-**  
+>single_cycle, eq_cycle    
 
 **-Options-**  
 >PWR  
@@ -2007,6 +2013,9 @@ This setting option is shared by the 'parcs_data' and 'polaris_data'initializati
 rows in the generated loading patterns / lattices. This setting must always be the full core value regardless of  
 solution symmetries.  
 
+**-Valid Optimization Types-**  
+>single_cycle, eq_cycle, lattice_physics  
+
 **-Options-**  
 >integers  
 
@@ -2025,6 +2034,9 @@ solution symmetries.
 This setting option is shared by the 'parcs_data' and 'polaris_data'initializations and specifies the number of  
 rows in the generated loading patterns / lattices. This setting must always be the full core / lattice value  
 regardless of solution symmetries. If no value is provided, the num_cols will be set to the same value as num_rows.  
+
+**-Valid Optimization Types-**  
+>single_cycle, eq_cycle, lattice_physics  
 
 **-Options-**  
 >integers  
@@ -2046,6 +2058,9 @@ generated loading patterns. This setting must always be the full core / lattice 
 symmetries. The 'number\_assemblies' along with 'num\_cols' and 'num\_rows' allows MIDAS to construct the core  
 shape based on standard LWR cores.  
 
+**-Valid Optimization Types-**  
+>single_cycle, eq_cycle  
+
 **-Options-**  
 >integers  
 
@@ -2062,6 +2077,9 @@ shape based on standard LWR cores.
 
 ## _assembly\_pitch_
 This setting is used in the 'parcs_data' initialization and specifies the assembly pitch.    
+
+**-Valid Optimization Types-**  
+>single_cycle, eq_cycle  
 
 **-Options-**  
 >floats
@@ -2080,6 +2098,9 @@ This setting is used in the 'parcs_data' initialization and specifies the assemb
 ## _core\_symmetry_
 This setting is used in the 'parcs_data' initialization and specifies the core symmetry used when MIDAS  
 constructs the input file for the user selected core simulator. 
+
+**-Valid Optimization Types-**  
+>single_cycle, eq_cycle  
 
 **-Options-**  
 >full  
@@ -2101,6 +2122,9 @@ This setting is used in the 'parcs_data' initialization and specifies the path t
 to be used by the selected core simulator. The path provided must be the path relative to the location of  
 the constructed input file.  
 
+**-Valid Optimization Types-**  
+>single_cycle, eq_cycle, axial_zones  
+
 **-Options-**  
 >strings  
 
@@ -2118,6 +2142,9 @@ the constructed input file.
 This setting is used in the 'parcs_data' initialization and specifies the extension of the cross-section  
 libraries used. The type of extension is dependent on the core simulator used in the optimization.    
 
+**-Valid Optimization Types-**  
+>single_cycle, eq_cycle  
+
 **-Options-**  
 >strings  
 
@@ -2133,6 +2160,9 @@ libraries used. The type of extension is dependent on the core simulator used in
 
 ## _power_
 This setting is used in the 'parcs_data' initialization and specifies the core thermal power.  
+
+**-Valid Optimization Types-**  
+>single_cycle, eq_cycle  
 
 **-Options-**  
 >floats  
@@ -2150,6 +2180,9 @@ This setting is used in the 'parcs_data' initialization and specifies the core t
 
 ## _flow_
 This setting is used in the 'parcs_data' initialization and specifies the core mass flow rate.      
+
+**-Valid Optimization Types-**  
+>single_cycle, eq_cycle  
 
 **-Options-**  
 >floats  
@@ -2169,6 +2202,9 @@ This setting is used in the 'parcs_data' initialization and specifies the core m
 This setting is used in the 'parcs_data' initialization and specifies the coolant inlet temperature in  
 kelvin.      
 
+**-Valid Optimization Types-**  
+>single_cycle, eq_cycle  
+
 **-Options-**  
 >floats  
 
@@ -2185,6 +2221,9 @@ kelvin.
 ## _coolant\_density_
 This setting is used in the 'parcs_data' initialization and specifies the coolant density in g/cm^3.  
 This setting is needed when running parcs with uniform state conditions.      
+
+**-Valid Optimization Types-**  
+>single_cycle, eq_cycle  
 
 **-Options-**  
 >floats  
@@ -2203,6 +2242,9 @@ This setting is needed when running parcs with uniform state conditions.
 ## _fuel\_temperature_
 This setting is used in the 'parcs_data' initialization and specifies the fuel temperature in kelvin.  
 This setting is needed when running parcs with uniform state conditions.      
+
+**-Valid Optimization Types-**  
+>single_cycle, eq_cycle  
 
 **-Options-**  
 >floats  
@@ -2228,6 +2270,9 @@ INPUT IS CORRECT.
 If apply is set to 'False' no feedback is included to the calculation. If apply is set to 'True' and loc  
 is not provided, or is given as 'None', the PARCS internal solver is used.  If apply is set to 'True' and  
 loc is provided Paths will be used as the TH feedback solver.  
+
+**-Valid Optimization Types-**  
+>single_cycle, eq_cycle, axial_zones  
 
 **-Options-**  
 >apply:  
@@ -2270,6 +2315,9 @@ or
 This setting is used in the 'parcs_data' initialization and is used to enable or disable PARCS' pin  
 power reconstruction functionality.     
 
+**-Valid Optimization Types-**  
+>single_cycle, eq_cycle  
+
 **-Options-**  
 >True  
 >False  
@@ -2288,6 +2336,9 @@ power reconstruction functionality.
 This setting is used in the 'parcs_data' initialization and is used to specify the number of fuel pins  
 per assembly for use in the pin power reconstruction.  
 
+**-Valid Optimization Types-**  
+>single_cycle, eq_cycle  
+
 **-Options-**  
 >integers  
 
@@ -2305,6 +2356,9 @@ per assembly for use in the pin power reconstruction.
 This setting is used in the 'parcs_data' initialization and is used to specify the number of guide    
 tubes per assembly for use in the pin power reconstruction. This value includes guide tubes and  
 instrumentation tubes.  
+
+**-Valid Optimization Types-**  
+>single_cycle, eq_cycle  
 
 **-Options-**  
 >integers  
@@ -2326,6 +2380,9 @@ string which is pasted directly into the input file. The values in order are the
 cladding outter radius, cladding thickness, and guide tube outer radius. Each value is in mm.  
 More information can be found in the PARCS user manual.  
 
+**-Valid Optimization Types-**  
+>single_cycle, eq_cycle  
+
 **-Options-**  
 >strings   
 
@@ -2344,6 +2401,9 @@ This setting is used in the 'parcs_data' initialization and is used to tell MIDA
 nodes to define when constructing a PARCS input file. The number of nodes should include the main fuel  
 region of the assembly as well as the blankets and reflector regions.      
 
+**-Valid Optimization Types-**  
+>single_cycle, eq_cycle  
+
 **-Options-**  
 >integers  
 
@@ -2359,7 +2419,7 @@ region of the assembly as well as the blankets and reflector regions.
 
 ## _axial\_nodes_
 This setting is used in the 'parcs_data' initialization and is used to define the axial lengrh (cm) of  
-the axial nodes. Users must present the axial nodes using a comman separated string where each element  
+the axial nodes. Users must present the axial nodes using a comma separated string where each element  
 is the axial length of the corresponding node, and the number of nodes must be equal to the value of  
 'num_axial_nodes'. The first and last elements will correspond to the reflector regions of the assembly,  
 the second and second to last elemets will correspond to the blanket regions of the assembly, and  
@@ -2378,6 +2438,9 @@ the main fuel region is divided into 10 nodes of 10cm.
 
 TODO I believe the default may not work. check
 
+**-Valid Optimization Types-**  
+>single_cycle, eq_cycle  
+
 **-Options-**  
 >strings  
 
@@ -2395,6 +2458,9 @@ TODO I believe the default may not work. check
 ## _boc\_core\_exposure_
 This setting is used in the 'parcs_data' initialization and is used to tell MIDAS the begining of  
 cycle core exposure (MWD/MTU) used when constucting the PARCS input files.  
+
+**-Valid Optimization Types-**  
+>single_cycle, eq_cycle  
 
 **-Options-**  
 >floats  
@@ -2417,6 +2483,9 @@ can be utilized similar to the 'axial_nodes' setting.
 
 The shorthand for repeated strings can only be used for optimizations using PARCS simulations.  
 
+**-Valid Optimization Types-**  
+>single_cycle, eq_cycle, lattice_physics
+
 **-Options-**  
 >strings  
 
@@ -2438,6 +2507,9 @@ If extrapolation is toggled, MIDAS will extrapolate from the last instance of no
 to estimate the cycle length. If the extrapolation is turned off, then MIDAS will use the last instance of  
 non-zero boron as the efpd.  
 
+**-Valid Optimization Types-**  
+>single_cycle, eq_cycle, axial_zones  
+
 **-Options-**  
 >boolean  
 
@@ -2454,6 +2526,9 @@ non-zero boron as the efpd.
 ## _equilibrium\_cycles_
 This setting is used by the 'parcs_data' initialization and is used to determine how many cycles an  
 equilibirum core will be run for during equilbirum cycle optimizations.   
+
+**-Valid Optimization Types-**  
+>eq_cycle  
 
 **-Options-**  
 >integers  
@@ -2475,6 +2550,9 @@ definitions in parcs and translate chromosomes into their parcs representations.
 
 Through this setting, the user will provide the number of nodes used in parcs to define an axial region, and  
 the user will provide the order of each axial zone so that MIDAS can construct the assembly correctly.  
+
+**-Valid Optimization Types-**  
+>axial_zones  
 
 **-Options-**  
 >name:  
@@ -2505,6 +2583,9 @@ the user will provide the order of each axial zone so that MIDAS can construct t
 The system_type option is used in the 'polaris_data' initialization and specifies the type of lattice which  
 is being be optimized for lattice physics optimizations. This informs MIDAS on how to handle lattice symmetries.    
 
+**-Valid Optimization Types-**  
+>lattice_physics  
+
 **-Options-**  
 >PWR  
 >BWR  
@@ -2523,6 +2604,9 @@ is being be optimized for lattice physics optimizations. This informs MIDAS on h
 This setting is used in the 'polaris_data' initialization and specifies the lattice symmetry used when MIDAS  
 constructs the input file for the user selected lattice physics simulator. Due to the nature of the different  
 systems, 'se' is only availble for PWR lattices and 'diagonal' is only available for BWR lattices.  
+
+**-Valid Optimization Types-**  
+>lattice_physics  
 
 **-Options-**  
 >full  
@@ -2544,6 +2628,9 @@ This setting is used in the 'polaris_data' initialization and specifies the cros
 by the lattice physics simulator for material properties. The options available for polaris can be found in  
 the SCALE user manual.
 
+**-Valid Optimization Types-**  
+>lattice_physics  
+
 **-Options-**  
 >strings  
 
@@ -2559,6 +2646,9 @@ the SCALE user manual.
 
 ## _pin\_pitch_
 This setting is used in the 'polaris_data' initialization and specifies the pin pitch.    
+
+**-Valid Optimization Types-**  
+>lattice_physics  
 
 **-Options-**  
 >floats
@@ -2578,6 +2668,9 @@ This setting is used in the 'polaris_data' initialization and is used to define 
 seen with BWR lattices. The required inputs can be provided exactly as they would in a polaris input file.  
 More information about the box setting can be found in the SCALE user manual.  
 
+**-Valid Optimization Types-**  
+>lattice_physics  
+
 **-Options-**  
 >strings
 
@@ -2595,6 +2688,9 @@ More information about the box setting can be found in the SCALE user manual.
 This setting is used in the 'polaris_data' initialization and is used to define a the half distance between  
 assemblies. The required inputs can be provided exactly as they would in a polaris input file. More  
 information about the hgap setting can be found in the SCALE user manual.  
+
+**-Valid Optimization Types-**  
+>lattice_physics  
 
 **-Options-**  
 >strings
@@ -2614,6 +2710,9 @@ This setting is used in the 'polaris_data' initialization and specifies the powe
 to be used by the lattice physics simulator for material depletions. The power density should be provided  
 in units of Watts / gram of initial heavy metal loading.  
 
+**-Valid Optimization Types-**  
+>lattice_physics  
+
 **-Options-**  
 >floats  
 
@@ -2630,6 +2729,9 @@ in units of Watts / gram of initial heavy metal loading.
 ## _bulk\_temperatures_
 This setting is used in the 'polaris_data' initialization and specifies the non-fuel material temperatures  
 in Kelvin.  
+
+**-Valid Optimization Types-**  
+>lattice_physics  
 
 **-Options-**  
 >floats  
@@ -2648,6 +2750,9 @@ in Kelvin.
 This setting is used in the 'polaris_data' initialization and specifies the fuel material temperatures  
 in Kelvin.  
 
+**-Valid Optimization Types-**  
+>lattice_physics  
+
 **-Options-**  
 >floats  
 
@@ -2664,6 +2769,9 @@ in Kelvin.
 ## _controlrods\_inserted_
 This setting is used in the 'polaris_data' initialization and informs MIDAS if control rods are insterted  
 into the lattice during the optimization. This setting is currently only avialble for PWR lattices.   
+
+**-Valid Optimization Types-**  
+>lattice_physics  
 
 **-Options-**  
 >booleans  
@@ -2684,6 +2792,9 @@ soluable boron. Two inputs are required from the user, the first being the name 
 the boron concentration in ppm. The name of the liquid material should have already been defined in the  
 materials section of 'rod_options'.  
 
+**-Valid Optimization Types-**  
+>lattice_physics  
+
 **-Options-**  
 >strings  
 
@@ -2701,6 +2812,9 @@ materials section of 'rod_options'.
 This setting is used in the 'polaris_data' initialization and specifies the numner of rings per fuel pin  
 used in the Polaris simulation. The number of rings affects the radial nodalization of the simulation  
 affecting simulation times.
+
+**-Valid Optimization Types-**  
+>lattice_physics  
 
 **-Options-**  
 >integers  
@@ -2720,6 +2834,9 @@ affecting simulation times.
 This setting is used in the 'optimization_data' initialization and informs MIDAS on the length of a  
 chromosome when running numeric or categorical optimizations. If a value is not provided then it will  
 be infered from the map sizes defined in 'decision_variables'.   
+
+**-Valid Optimization Types-**  
+>numeric_variable, categorical  
 
 **-Options-**  
 >integers
