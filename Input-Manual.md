@@ -1213,7 +1213,8 @@ by MIDAS are listed below:
 
 * 'assembly_options'  
 * 'rod_options'  
-* 'axial_assembly_options'
+* 'axial_assembly_options' (devel)  
+* 'control_rod_options'
 * 'gene_options' (devel)  
 
 For loading pattern optimizations, the 'assembly_options' initialization must be used. Each type of assembly  
@@ -1222,8 +1223,13 @@ the user. For each axial fuel region or radial reflector defined in this block, 
 cross-section file must be provided in the 'serial' section (file extensions are provided in the 'calculation' block).  
 
 For assembly lattice optimizations, the 'rod_options' initialization must be used. To run lattice optimizations,  
-the user must have access to a lattice physics solver and ENDFs. Currently only Polaris is supported in MIDAS.  
-TODO fill out lattice optimization options.  
+the user must have access to a lattice physics solver and ENDFs. Currently only Polaris is supported in MIDAS.    
+
+For assembly bundle optimizations, the 'axial_assembly_options' initialization must be used. To run these  
+optimizations, the user must have access to a nodal diffusion solver. Currently only PARCS is supported in MIDAS.  
+
+For control rod pattern optimizations, the 'control_rod_options' initialization must be used. To run these  
+optimizations, the user must have access to a nodal diffusion solver. Currently only PARCS is supported in MIDAS.  
 
 The 'gene_options' initializations is used for all generic optimization types including, numeric optimizations with  
 either continuous variables, discrete variables, or a combination of the two, and combinatorial optimizations.  
