@@ -1539,10 +1539,10 @@ designation which is used in PARCS.
 
 ## _rod_type (devel)_
 This setting is unique to the 'control_rod_options' initialization and allows the user to define a control rod and the  
-range of notches (axial positions) with which it can exist whithin a core.  
+range of notches (axial positions) with which it can exist within a core.  
 
 Given that control rod positions are numeric decision variables, rod types can be defined using the discrete_range or  
-continous_range input formats. Users must only include a rod 'designation' so that multiple different rod ranges can  
+continous_range input formats. Users must also include a rod 'designation' so that multiple different rod types can  
 be included in a single core. See discrete_range or continous_range input formats for more information.  
 
 If a user is defining only one control rod type for the optimization, please use a designation > 1. If a designation  
