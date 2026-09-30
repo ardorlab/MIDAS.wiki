@@ -1537,6 +1537,41 @@ designation which is used in PARCS.
 >&nbsp; &nbsp; top_blanket:  
 >&nbsp; &nbsp; &nbsp; designation: 10    
 
+## _rod_type (devel)_
+This setting is unique to the 'control_rod_options' initialization and allows the user to define a control rod and the  
+range of notches (axial positions) with which it can exist whithin a core.  
+
+Given that control rod positions are numeric decision variables, rod types can be defined using the discrete_range or  
+continous_range input formats. Users must only include a rod 'designation' so that multiple different rod ranges can  
+be included in a single core. See discrete_range or continous_range input formats for more information.  
+
+If a user is defining only one control rod type for the optimization, please use a designation > 1. If a designation  
+of 1 is used, MIDAS will assume the associated rod maps are binary which will cause errors in the optimizations.  
+This will be fixed in a future update.  
+
+**-Options-**  
+>name:  
+>&nbsp; strings   
+>discrete_range:  
+>&nbsp; list of two numbers    
+>increment:  
+>&nbsp; float, integer, or list   
+
+**-Default-**    
+>None
+
+**-Notes-**  
+> The below example shows a BWR whose control rods can exist on notches between 1 and 30. A notch of 1 is a fully  
+> inserted rod and a notch of 30 is a fully extracted rod. The defined increment shows that during the optimization  
+> the control rods can only exist within the top third of the core or be fully extracted.  
+
+**-Input Example-**  
+>gene_options:  
+>&nbsp; rod_1:   
+>&nbsp; &nbsp; discrete_range: [1, 30]  
+>&nbsp; &nbsp; increment: [1,2,3,4,5,6,7,8,9,10,30]  
+>&nbsp; &nbsp; designation: 2  
+
 ## _continuous_range (devel)_
 This setting is unique to the 'gene_options' initialization and allows the user to define a numeric variable with  
 a continuous range of values. 
