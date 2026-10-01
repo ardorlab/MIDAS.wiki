@@ -2214,7 +2214,7 @@ to be used by the selected core simulator. The path provided must be the path re
 the constructed input file.  
 
 **-Valid Optimization Types-**  
->single_cycle, eq_cycle, axial_zones  
+>single_cycle, eq_cycle  
 
 **-Options-**  
 >strings  
@@ -2363,7 +2363,7 @@ is not provided, or is given as 'None', the PARCS internal solver is used.  If a
 loc is provided Paths will be used as the TH feedback solver.  
 
 **-Valid Optimization Types-**  
->single_cycle, eq_cycle, axial_zones  
+>single_cycle, eq_cycle, axial_zones, control_rod_pattern  
 
 **-Options-**  
 >apply:  
@@ -2599,7 +2599,7 @@ to estimate the cycle length. If the extrapolation is turned off, then MIDAS wil
 non-zero boron as the efpd.  
 
 **-Valid Optimization Types-**  
->single_cycle, eq_cycle, axial_zones  
+>single_cycle, eq_cycle, axial_zones, control_rod_pattern  
 
 **-Options-**  
 >boolean  
@@ -2662,12 +2662,12 @@ the user will provide the order of each axial zone so that MIDAS can construct t
 **-Input Example-**  
 >optimization_data:  
 >&nbsp; zone_discretization:  
->&nbsp; >&nbsp; dominant:  
->&nbsp; >&nbsp; >&nbsp; num_nodes: 5  
->&nbsp; >&nbsp; >&nbsp; order: 1  
->&nbsp; >&nbsp; vanished:  
->&nbsp; >&nbsp; >&nbsp; num_nodes: 4  
->&nbsp; >&nbsp; >&nbsp; order: 2  
+>&nbsp; &nbsp; dominant:  
+>&nbsp; &nbsp; >&nbsp; num_nodes: 5  
+>&nbsp; &nbsp; >&nbsp; order: 1  
+>&nbsp; &nbsp; vanished:  
+>&nbsp; &nbsp; >&nbsp; num_nodes: 4  
+>&nbsp; &nbsp; >&nbsp; order: 2  
 
 ## _bank\_pattern_ (devel)  
 This setting is used by the 'parcs_data' initialization and is used to inform MIDAS of the sequence of  
@@ -2691,6 +2691,40 @@ step considered in the optimization. As such, if the "bank_pattern" setting is p
 >parcs_data:  
 >&nbsp; bank_pattern: A1, A2, A1, A2
 
+## _partial\_sequence_ (devel)  
+This setting is used by the 'parcs_data' initialization and is used to inform MIDAS of a "partial"  
+optimization where only a portion of the reactor's operational cycle is considered. This is  
+particularly helpful for control rod pattern optimization as the patterns over a full cycle create  
+a very large design space with many decision variables that will overwhelm any applied algorithm.  
+Being able to split up the optimization into several parts both speeds up converegence and leads to  
+improved optimization results.
+
+Users must take caution to ensure that the depletion sequence of interest is bounded by the provided  
+partial sequence.  
+
+**-Valid Optimization Types-**  
+>control_rod_pattern  
+
+**-Options-**  
+>apply  
+>&nbsp; boolean  
+>steps  
+>&nbsp; one-indexed list  
+
+**-Default-**  
+>parcs_data:  
+>&nbsp; partial_sequence:  
+>&nbsp; &nbsp; apply: False  
+>&nbsp; &nbsp; steps: []  
+
+**-Notes-**  
+>N/A  
+
+**-Input Example-**  
+>parcs_data:  
+>&nbsp; partial_sequence:  
+>&nbsp; &nbsp; apply: True  
+>&nbsp; &nbsp; steps: [1, 5]  
 
 ## _system\_type_
 The system_type option is used in the 'polaris_data' initialization and specifies the type of lattice which  
