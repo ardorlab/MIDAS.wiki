@@ -70,6 +70,7 @@ The calc type option specifies the type of optimization problem to be conducted 
 >single_cycle   
 >eq_cycle  
 >axial_zones (devel)  
+>control_rod_pattern (devel)  
 >lattice_physics  
 >numeric_variable (devel)  
 >categorical (devel)  
@@ -95,7 +96,8 @@ execute the optimization. The optimization problems that require templates are:
 
 * single_cyle, BWR
 * eq_cycle, BWR
-* axial_zones
+* axial_zones  
+* control_rod_pattern  
 
 **-Options-**  
 >apply:  
