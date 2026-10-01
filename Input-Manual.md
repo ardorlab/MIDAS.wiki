@@ -2706,9 +2706,9 @@ partial sequence.
 >control_rod_pattern  
 
 **-Options-**  
->apply  
+>apply:  
 >&nbsp; boolean  
->steps  
+>steps:  
 >&nbsp; one-indexed list  
 
 **-Default-**  
@@ -2725,6 +2725,75 @@ partial sequence.
 >&nbsp; partial_sequence:  
 >&nbsp; &nbsp; apply: True  
 >&nbsp; &nbsp; steps: [1, 5]  
+
+
+## _control\_rod\_bounds_ (devel)  
+This setting is used by the 'parcs_data' initialization and is used to inform MIDAS of the fully  
+inserted and fully removed control rod positions.  
+
+The presence of this setting is needed as the  range of values that a control rod can possess during  
+an optimization may not encompass the fully inserted and fully extracted values.
+
+Additionally, different systems insert control rods in different ways. For example, PWRs insert  
+control rods from the top and BWRs insert control rods from the bottom. In the case where a rod is  
+at notch 0, a PWR would interpret this as fully removed while a BWR would interpret this as fully  
+inserted. 
+
+**-Valid Optimization Types-**  
+>control_rod_pattern  
+
+**-Options-**  
+>fully_inserted:  
+>&nbsp; integer  
+>fully_removed:  
+>&nbsp; integer  
+
+**-Default-**  
+>parcs_data:  
+>&nbsp; control_rod_bounds:  
+>&nbsp; &nbsp; fully_inserted: 0  
+>&nbsp; &nbsp; fully_removed: 50  
+
+**-Notes-**  
+>N/A  
+
+**-Input Example-**  
+>parcs_data:  
+>&nbsp; control_rod_bounds:  
+>&nbsp; &nbsp; fully_inserted: 0  
+>&nbsp; &nbsp; fully_removed: 30  
+
+## _control\_bank\_conf_ (devel)  
+This setting is used by the 'parcs_data' initialization and is used to inform MIDAS of the location  
+of each control rod bundle within the core.  
+
+This map enables MIDAS to translate the control rod pattern chromosome into a form that can be  
+interpreted by PARCS. The numeric name used to designate each bank location must match the scheme  
+used in the parcs input or else the translation from MIDAS to Parcs will be inaccurate. 
+
+**-Valid Optimization Types-**  
+>control_rod_pattern  
+
+**-Options-**  
+>list
+
+**-Default-**  
+>None  
+
+**-Notes-**  
+>N/A  
+
+**-Input Example-**  
+>parcs_data:  
+>&nbsp; control_bank_conf:  
+>&nbsp; &nbsp;  [1,  
+>&nbsp; &nbsp;  2,  9,  
+>&nbsp; &nbsp;  3, 10, 16,  
+>&nbsp; &nbsp;  4, 11, 17, 22,  
+>&nbsp; &nbsp;  5, 12, 18, 23, 27,  
+>&nbsp; &nbsp;  6, 13, 19, 24, 28, 30,   
+>&nbsp; &nbsp;  7, 14, 20, 25, 29,  
+>&nbsp; &nbsp;  8, 15, 21, 26]  
 
 ## _system\_type_
 The system_type option is used in the 'polaris_data' initialization and specifies the type of lattice which  
