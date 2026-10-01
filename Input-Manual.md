@@ -2669,6 +2669,28 @@ the user will provide the order of each axial zone so that MIDAS can construct t
 >&nbsp; >&nbsp; >&nbsp; num_nodes: 4  
 >&nbsp; >&nbsp; >&nbsp; order: 2  
 
+## _bank\_pattern_ (devel)  
+This setting is used by the 'parcs_data' initialization and is used to inform MIDAS of the sequence of  
+control rod maps utilized during the optimization. A control rod map must be defined for each depeltion  
+step considered in the optimization. As such, if the "bank_pattern" setting is provided by the user,  
+"depletion_steps" must also be provided and have an equivalent number of elements.  
+
+**-Valid Optimization Types-**  
+>control_rod_pattern  
+
+**-Options-**  
+>comma separated string
+
+**-Default-**  
+>None  
+
+**-Notes-**  
+>N/A  
+
+**-Input Example-**  
+>parcs_data:  
+>&nbsp; bank_pattern: A1, A2, A1, A2
+
 
 ## _system\_type_
 The system_type option is used in the 'polaris_data' initialization and specifies the type of lattice which  
