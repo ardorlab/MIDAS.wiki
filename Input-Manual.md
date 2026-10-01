@@ -41,6 +41,7 @@ benchmarking.
 >parcs342  
 >parcs343  
 >parcs343_axial  
+>parcs343_crp  
 >ipwr_database  
 >ipwr_database_legacy  
 >trace50p5  
