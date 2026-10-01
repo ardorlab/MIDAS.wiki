@@ -2769,7 +2769,10 @@ of each control rod bundle within the core.
 
 This map enables MIDAS to translate the control rod pattern chromosome into a form that can be  
 interpreted by PARCS. The numeric name used to designate each bank location must match the scheme  
-used in the parcs input or else the translation from MIDAS to Parcs will be inaccurate. 
+used in the parcs input or else the translation from MIDAS to Parcs will be inaccurate.  
+
+Only one input is needed to represent a rod bank if a single rod bank spans several assemblies  
+(BWRs). Similarly, one input is needed to represent partial rod banks.  
 
 **-Valid Optimization Types-**  
 >control_rod_pattern  
