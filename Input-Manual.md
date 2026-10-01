@@ -1917,6 +1917,53 @@ or
 >&nbsp; &nbsp; &nbsp; 2, 3, 0,  
 >&nbsp; &nbsp; &nbsp; 2, 3]    
 
+## _rod\_bank\_parameters_ (devel)  
+This setting is used for control rod pattern optimizations and allows the user to define control rod maps.  
+
+When defining the control rods in the "options" block, the maps are used to identify the valid locations for  
+the defined rods. The rod maps are provided by the user as a list where 0 represents an invalid rod location  
+and non-zero values represent a valid location for the defined control rods. The non-zero values should  
+correspond to the "designation" which is provided when defining the control rods. The number of elements  
+in the solution encoding is determined by the number of non-zero elements in the utilized rod maps and the  
+'bank_pattern' setting found in the 'optimization' block.  
+
+**-Options-**  
+>name:  
+>&nbsp; strings   
+>map:  
+>&nbsp; list  
+
+**-Default-**    
+>None  
+
+**-Notes-**  
+>For the control rod maps defined below, if bank_pattern was set to "A1,A2" the number of elements in the solution  
+>list would be 11.  
+
+**-Input Example-**  
+>decision_variables:  
+>&nbsp; rod_bank_parameters:  
+>&nbsp; &nbsp; A1:  
+>&nbsp; &nbsp; &nbsp; map:  
+>&nbsp; &nbsp; &nbsp; [0,  
+>&nbsp; &nbsp; &nbsp; 0, 2,  
+>&nbsp; &nbsp; &nbsp; 0, 0, 0,  
+>&nbsp; &nbsp; &nbsp; 0, 2, 0, 2,  
+>&nbsp; &nbsp; &nbsp; 0, 0, 0, 0, 0,  
+>&nbsp; &nbsp; &nbsp; 0, 2, 0, 2, 0, 0,   
+>&nbsp; &nbsp; &nbsp; 0, 0, 0, 0, 0,  
+>&nbsp; &nbsp; &nbsp; 0, 0, 0, 0]  
+>&nbsp; &nbsp; A2:  
+>&nbsp; &nbsp; &nbsp; map:  
+>&nbsp; &nbsp; &nbsp; [2,  
+>&nbsp; &nbsp; &nbsp; 0, 0,  
+>&nbsp; &nbsp; &nbsp; 2, 0, 2,  
+>&nbsp; &nbsp; &nbsp; 0, 0, 0, 0,  
+>&nbsp; &nbsp; &nbsp; 2, 0, 2, 0, 2,  
+>&nbsp; &nbsp; &nbsp; 0, 0, 0, 0, 0, 0,   
+>&nbsp; &nbsp; &nbsp; 0, 0, 0, 0, 0,  
+>&nbsp; &nbsp; &nbsp; 0, 0, 0, 0]  
+
 ## _parameters (devel)_
 This setting is used for generic numerical and categorical optimizations and allows the user to define valid  
 locations in which a defined variable can be placed within the generated chromosomes.  
