@@ -1052,31 +1052,22 @@ predict new points, reducing the total computational cost.
 >algorithm:  
 >&nbsp; surrogate\_off\_generation: 50
 
-## _construct_neightbors (TS) (devel)_
-This setting allows the user to define how chromosomes are perturbed to create children in the tabu search  
-optimizer. "flip" will randomly select a gene index within the chromosome and randomly change the gene at that  
-position into one of the other available gene options. 
+## _construct_neighbors (TS) (devel)_
+This setting allows the user to define how chromosomes are perturbed to create children and generate a neighborhood  
+in the tabu search optimizer. "mutate" will perform random mutations on the active solution to construct the children.  
 
 **-Options-**  
->method:  
->&nbsp; construct_neightbors  
->num_flips:  
->&nbsp; integers  
+>mutate  
 
 **-Default-**  
->method:  
->&nbsp; construct_neightbors  
->num_flips:  
->&nbsp; 1  
+>mutate  
 
 **-Notes-**  
 >N/A  
 
 **-Input Example-**  
 >algorithm:  
->&nbsp; construct_neightbors:  
->&nbsp; &nbsp; method: flip  
->&nbsp; &nbsp; num_flips: 2  
+>&nbsp; construct_neightbors: mutate  
 
 ## _num_tabu (TS) (devel)_
 This setting allows the user to define how the number of tabu moves that are stored in the tabu list during a  
